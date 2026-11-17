@@ -1,0 +1,148 @@
+set check_function_bodies = off;
+
+CREATE OR REPLACE FUNCTION public.check_user_can_access_app()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+DECLARE 
+    workspace_id UUID;
+    free_plan_pricing_plan_id UUID;
+    new_subscription_id UUID;
+    _campaign_credits integer;
+    _email_credits integer;
+    _customer_fit_credits integer;
+    _lead_enrichment_credits integer;
+    _lead_search_credits integer;
+    _video_credits integer;
+    _email_warmup_credits integer;
+    _workspace_credits integer;
+    _seat_credits integer;
+BEGIN
+    BEGIN
+        IF EXISTS (
+            SELECT 1
+            FROM public.user_app_access_permissions
+            WHERE email = NEW.email
+                AND allow_app_access = TRUE
+        )
+        OR (
+            NEW.raw_app_meta_data->>'provider' = 'google'
+            AND NOT (NEW.email ILIKE '%@gmail.com')
+        ) THEN
+            RAISE NOTICE 'User % has access to the app', NEW.email;
+
+            SELECT id INTO workspace_id FROM public.workspaces WHERE owner_id = NEW.id;
+
+            IF workspace_id IS NULL THEN
+                RAISE NOTICE 'Creating new workspace for user %', NEW.id;
+                
+                set session_replication_role to replica;
+                INSERT INTO public.workspaces (owner_id, name)
+                VALUES (NEW.id, 'My Workspace')
+                RETURNING id INTO workspace_id;
+               
+                INSERT INTO public.workspace_users (workspace_id, user_id, role)
+                VALUES (workspace_id, NEW.id, 'Owner');
+               
+                NEW.raw_app_meta_data := jsonb_set(
+                    NEW.raw_app_meta_data, 
+                    '{current_workspace_id}', 
+                    to_jsonb(workspace_id::TEXT)
+                );
+                
+                SELECT id
+                INTO free_plan_pricing_plan_id
+                FROM public.pricing_plans
+                WHERE plan_name = 'Free Plan';
+
+                IF free_plan_pricing_plan_id IS NULL THEN
+                    RAISE EXCEPTION 'No Free Plan pricing plan found';
+                END IF;
+                
+                INSERT INTO public.subscriptions (
+                    plan_id, end_date,
+                    renewal_date, renewal_period, start_date, status,
+                    threshold, topup_amount, is_default
+                ) VALUES (
+                    free_plan_pricing_plan_id,
+                    NOW() + INTERVAL '1 month',
+                    NOW() + INTERVAL '1 month',
+                    'monthly',
+                    NOW(),
+                    'active',
+                    90,
+                    0,
+                    true
+                ) RETURNING id INTO new_subscription_id;
+
+                SELECT 
+                    campaign_credits,
+                    email_credits,
+                    customer_fit_credits,
+                    lead_enrichment_credits,
+                    lead_search_credits,
+                    video_credits,
+                    email_warmup_credits,
+                    workspace_credits,
+                    seat_credits
+                INTO 
+                    _campaign_credits,
+                    _email_credits,
+                    _customer_fit_credits,
+                    _lead_enrichment_credits,
+                    _lead_search_credits,
+                    _video_credits,
+                    _email_warmup_credits,
+                    _workspace_credits,
+                    _seat_credits
+                FROM public.pricing_plans
+                WHERE id = free_plan_pricing_plan_id;
+
+                INSERT INTO public.subscription_credits (
+                    subscription_id,
+                    campaign_credits,
+                    email_credits,
+                    customer_fit_credits,
+                    lead_enrichment_credits,
+                    lead_search_credits,
+                    video_credits,
+                    email_warmup_credits,
+                    workspace_credits,
+                    seat_credits
+                ) VALUES (
+                    new_subscription_id,
+                    _campaign_credits,
+                    _email_credits,
+                    _customer_fit_credits,
+                    _lead_enrichment_credits,
+                    _lead_search_credits,
+                    _video_credits,
+                    _email_warmup_credits,
+                    _workspace_credits,
+                    _seat_credits
+                );
+
+                UPDATE public.workspaces
+                SET subscription_id = new_subscription_id
+                WHERE id = workspace_id;
+               
+            END IF;
+
+            set session_replication_role to default;
+            RETURN NEW;
+        END IF;
+
+        RAISE EXCEPTION
+        USING HINT = 'Email hasn''t got permission to access the app';
+
+    EXCEPTION
+        WHEN OTHERS THEN
+            set session_replication_role to default;
+            RAISE;
+    END;
+END;
+$function$
+;
+
+

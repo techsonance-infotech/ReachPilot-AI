@@ -1,0 +1,1 @@
+alter type campaign_status add value 'WaitingForMailboxes';

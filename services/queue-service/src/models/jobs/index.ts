@@ -1,0 +1,16 @@
+export enum JobTypes {
+    ScheduleCampaignProcessing = "scheduleCampaignProcessing",
+    GenerateCampaignLeads = "generateCampaignLeads",
+    EnrichCampaignLeads = "enrichCampaignLeads",
+    GenerateCampaignEmails = "generateCampaignEmails",
+    UpdateCampaignStatus = "updateCampaignStatus",
+    SubmitVideoBatchJob = "submitVideoBatchJob",
+    SendTestEmails = "sendTestEmails",
+    AddLeadsToExistingCampaign = "addLeadsToExistingCampaign",
+    AddContactToTriggerCampaign = "addContactToTriggerCampaign",
+    AddContactToCampaign = "addContactToCampaign",
+    ProcessWorkflow = "processWorkflow",
+    ScanCompletedContacts = "scanCompletedContacts",
+    ProcessVisitorListWorkflow = "processVisitorListWorkflow",
+    RotateMailboxEmails = "rotateMailboxEmails",
+}

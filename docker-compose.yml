@@ -1,0 +1,182 @@
+services:
+    queue:
+        image: localstack/localstack@sha256:811d4cd67e6cc833cd5849ddaac454abd90c0d0fc00d402f8f82ee47926c5e10
+        read_only: true
+        security_opt:
+            - no-new-privileges:true
+        tmpfs:
+            - /tmp
+            - /var/lib/localstack/logs
+            - /var/lib/localstack/cache
+            - /root/.cache
+        environment:
+            - SERVICES=sqs
+            - DEBUG=0
+            - LS_LOG=warn
+            - PERSISTENCE=1
+        volumes:
+            - "localstack_data:/var/lib/localstack"
+            - ./scripts/localstack-init.sh:/etc/localstack/init/ready.d/localstack-init.sh
+        networks:
+            localstack_network:
+                # Set the container IP address in the 10.0.2.0/24 subnet
+                ipv4_address: 10.0.2.20
+        healthcheck:
+            test:
+                - CMD
+                - bash
+                - -c
+                - awslocal sqs get-queue-url --queue-name launcher && awslocal sqs get-queue-url --queue-name follower && awslocal sqs get-queue-url --queue-name linker
+            interval: 1s
+            timeout: 10s
+            start_period: 1s
+
+    app:
+        build:
+            context: ./
+            dockerfile: ./app/dev.Dockerfile
+        ports:
+            - "3000:3000"
+        volumes:
+            - ./app:/app/app
+            - ./db:/app/db
+            - ./prompts:/app/prompts
+            - /app/app/node_modules
+            - /app/app/.next
+        env_file:
+            - ./app/.env.docker
+        dns:
+            - 10.0.2.20
+        networks:
+            - localstack_network
+
+    email-service:
+        build:
+            context: ./
+            dockerfile: ./services/email-service/dev.Dockerfile
+        read_only: true
+        security_opt:
+            - no-new-privileges:true
+        tmpfs:
+            - /tmp
+        ports:
+            - "3001:3001"
+        volumes:
+            - ./services/email-service:/app/services/email-service
+            - ./db:/app/db
+        env_file:
+            - ./services/email-service/.env.docker
+        dns:
+            - 10.0.2.20
+        networks:
+            - localstack_network
+        depends_on:
+            queue:
+                condition: service_healthy
+
+    queue-service:
+        build:
+            context: ./
+            dockerfile: ./services/queue-service/dev.Dockerfile
+        volumes:
+            - ./services/queue-service:/app/services/queue-service
+            - ./db:/app/db
+            - ./prompts:/app/prompts
+        env_file:
+            - ./services/queue-service/.env.docker
+        dns:
+            - 10.0.2.20
+        networks:
+            - localstack_network
+        depends_on:
+            queue:
+                condition: service_healthy
+
+    sync-service:
+        build:
+            context: ./
+            dockerfile: ./services/sync-service/dev.Dockerfile
+        read_only: true
+        security_opt:
+            - no-new-privileges:true
+        tmpfs:
+            - /tmp
+        volumes:
+            - ./services/sync-service:/app/services/sync-service
+            - ./db:/app/db
+        env_file:
+            - ./services/sync-service/.env.docker
+        dns:
+            - 10.0.2.20
+        networks:
+            - localstack_network
+        depends_on:
+            queue:
+                condition: service_healthy
+
+    landing-page-service:
+        build:
+            context: ./
+            dockerfile: ./services/landing-page-service/dev.Dockerfile
+        ports:
+            - "3002:3000"
+        volumes:
+            - ./services/landing-page-service:/app/services/landing-page-service
+            - /app/services/landing-page-service/.next
+        env_file:
+            - ./services/landing-page-service/.env.docker
+        dns:
+            - 10.0.2.20
+        networks:
+            - localstack_network
+
+    alert-service:
+        build:
+            context: ./
+            dockerfile: ./services/alert-service/dev.Dockerfile
+        read_only: true
+        security_opt:
+            - no-new-privileges:true
+        tmpfs:
+            - /tmp
+        volumes:
+            - ./services/alert-service:/app/services/alert-service
+        env_file:
+            - ./services/alert-service/.env.docker
+        dns:
+            - 10.0.2.20
+        networks:
+            - localstack_network
+        depends_on:
+            queue:
+                condition: service_healthy
+
+    video-service:
+        build:
+            context: ./
+            dockerfile: ./services/video-service/dev.Dockerfile
+        read_only: true
+        security_opt:
+            - no-new-privileges:true
+        tmpfs:
+            - /tmp
+            - /app/videos:uid=1001,gid=1001
+            - /home/nodeuser/.config:uid=1001,gid=1001
+            - /home/nodeuser/.cache:uid=1001,gid=1001
+        ports:
+            - "3003:3003"
+        volumes:
+            - ./services/video-service:/app/services/video-service
+        env_file:
+            - ./services/video-service/.env.docker
+
+networks:
+    localstack_network:
+        ipam:
+            config:
+                - subnet: 10.0.2.0/24
+    default:
+        name: instasdr_network
+
+volumes:
+    localstack_data:

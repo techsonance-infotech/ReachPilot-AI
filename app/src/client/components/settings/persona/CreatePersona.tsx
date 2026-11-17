@@ -1,0 +1,45 @@
+"use client";
+
+import { linkedAccountApi } from "@/client/api/query-keys/linkedinAccounts";
+import { mailboxApi } from "@/client/api/query-keys/mailbox";
+import SellerPersonaForm from "@/client/components/sellerPersona/SellerPersonaForm";
+import { useQuery } from "@tanstack/react-query";
+import React, { useMemo, type JSX } from "react";
+import Loader from "../../Loader";
+
+export default function CreatePersona(): JSX.Element {
+  const { data: mailboxList, isLoading: isMailboxLoading } = useQuery({
+    ...mailboxApi.all,
+    staleTime: 60000, // 1 minute stale time
+    refetchInterval: false, // Disable automatic refetching
+  });
+
+  const { data: linkedinAccounts, isLoading: isLinkedinLoading } = useQuery({
+    ...linkedAccountApi.all,
+    staleTime: 60000, // 1 minute stale time
+    refetchInterval: false, // Disable automatic refetching
+  });
+
+  const isLoading = isMailboxLoading || isLinkedinLoading;
+  const normalizedLinkedinAccounts = useMemo(() => {
+    return (linkedinAccounts ?? []).map((account) => ({
+      ...account,
+      linkedin_seller_personas: account.linkedin_seller_personas ?? [], // Convert null to an empty array
+    }));
+  }, [linkedinAccounts]);
+
+  if (isLoading) {
+    return (
+      <div className="mt-80 h-full w-full justify-center">
+        <Loader position="relative" size={50} />
+      </div>
+    );
+  }
+
+  return (
+    <SellerPersonaForm
+      mailboxes={mailboxList}
+      linkedinAccounts={normalizedLinkedinAccounts ?? []}
+    />
+  );
+}

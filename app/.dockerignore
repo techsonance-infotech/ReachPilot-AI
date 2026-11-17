@@ -1,0 +1,39 @@
+# Ignore development and version control files
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+.git
+.gitignore
+
+# Ignore environment files
+.env.*
+
+# Ignore build artifacts
+dist
+build
+*.log
+
+# Ignore Docker-specific files
+Dockerfile
+.dockerignore
+
+# Ignore editor-specific files
+.vscode
+.idea
+
+# Ignore test files
+__tests__
+*.test.js
+*.spec.js
+
+# Ignore documentation
+README.md
+docs
+
+# Ignore any other unnecessary files for the Docker image
+*.md
+*.yml
+*.yaml
+
+.next

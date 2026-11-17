@@ -1,0 +1,1 @@
+ALTER TYPE "contact_next_action" ADD VALUE 'unable_to_enrich';

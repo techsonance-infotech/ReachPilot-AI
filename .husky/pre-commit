@@ -1,0 +1,89 @@
+#!/bin/bash
+
+# Try to load NVM if it exists (without failing if it doesn't)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" >/dev/null 2>&1
+
+# Add common Node.js locations to PATH
+export PATH="$PATH:$HOME/.nvm/current/bin:$HOME/.nvm/versions/node/*/bin:/usr/local/bin:/usr/bin:/opt/homebrew/bin"
+
+# Run lint-staged from the project directory (where package.json is)
+PROJECT_ROOT=$(git rev-parse --show-toplevel)
+cd "$PROJECT_ROOT" || exit 1
+
+# First run TypeScript check
+echo ""
+echo "=== Running TypeScript check ==="
+echo ""
+
+# Run TypeScript check directly (without capturing output)
+if npm run ts; then
+  echo ""
+  echo "✅ TypeScript check passed"
+  echo ""
+else
+  # If TypeScript check failed, display error information
+  echo ""
+  echo "❌ TypeScript Check Failed"
+  echo ""
+  echo "Please fix the TypeScript errors shown above before committing:"
+  echo "  1. Review the errors in your code"
+  echo "  2. Fix the type issues"
+  echo "  3. Run 'npm run ts' to verify your fixes"
+  echo "  4. Try committing again"
+  echo ""
+  exit 1
+fi
+
+# Then run lint-staged
+echo "=== Running lint-staged ==="
+echo ""
+
+# Run lint-staged directly and capture its exit code
+npx --no-install lint-staged
+LINT_EXIT_CODE=$?
+
+# If lint-staged failed, provide helpful guidance
+if [ $LINT_EXIT_CODE -ne 0 ]; then
+  echo ""
+  echo "==========================================="
+  echo "❌ LINTING FAILED - COMMIT PREVENTED"
+  echo "==========================================="
+  echo ""
+  echo "The errors above show which files and lines have issues."
+  echo ""
+  echo "Common solutions for these errors:"
+  echo ""
+  
+  echo "🔹 For 'Unexpected console statement' errors:"
+  echo "   ✓ Remove console.log statements"
+  echo "   ✓ Or comment them out"
+  echo "   ✓ Or add // eslint-disable-next-line no-console before the line"
+  echo ""
+  
+  echo "🔹 For 'is defined/assigned but never used' errors:"
+  echo "   ✓ Remove unused variables/imports"
+  echo "   ✓ Or prefix them with underscore (_variableName)"
+  echo "   ✓ Example: 'const unusedVar' → 'const _unusedVar'"
+  echo ""
+  
+  echo "🔹 For semicolon and formatting issues:"
+  echo "   ✓ Add missing semicolons"
+  echo "   ✓ Fix indentation"
+  echo "   ✓ Run 'npm run format' to fix most formatting issues"
+  echo ""
+  
+  echo "To fix these issues automatically (when possible):"
+  echo "   npm run lint:fix"
+  echo ""
+  
+  echo "After fixing the issues, try committing again"
+  echo ""
+  exit 1
+fi
+
+# Success case
+echo ""
+echo "✅ All checks passed! Committing changes..."
+echo ""
+exit 0

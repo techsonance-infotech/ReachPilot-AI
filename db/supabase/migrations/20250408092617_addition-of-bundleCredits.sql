@@ -1,0 +1,1 @@
+alter table "public"."subscription_credits" add column "bundle_credits" integer default 0;

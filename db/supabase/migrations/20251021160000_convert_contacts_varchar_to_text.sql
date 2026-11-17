@@ -1,0 +1,18 @@
+ALTER TABLE public.contacts
+    ALTER COLUMN email TYPE text USING email::text,
+    ALTER COLUMN first_name TYPE text USING first_name::text,
+    ALTER COLUMN last_name TYPE text USING last_name::text,
+    ALTER COLUMN "name" TYPE text USING "name"::text,
+    ALTER COLUMN title TYPE text USING title::text,
+    ALTER COLUMN linkedin_url TYPE text USING linkedin_url::text,
+    ALTER COLUMN twitter_url TYPE text USING twitter_url::text,
+    ALTER COLUMN github_url TYPE text USING github_url::text,
+    ALTER COLUMN facebook_url TYPE text USING facebook_url::text,
+    ALTER COLUMN photo_url TYPE text USING photo_url::text,
+    ALTER COLUMN website_url TYPE text USING website_url::text,
+    ALTER COLUMN phone_number TYPE text USING phone_number::text,
+    ALTER COLUMN state TYPE text USING state::text,
+    ALTER COLUMN city TYPE text USING city::text,
+    ALTER COLUMN country TYPE text USING country::text,
+    ALTER COLUMN timezone TYPE text USING timezone::text,
+    ALTER COLUMN "source" TYPE text USING "source"::text;

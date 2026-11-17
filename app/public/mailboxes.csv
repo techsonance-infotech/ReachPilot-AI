@@ -1,0 +1,4 @@
+IMAP Username,IMAP Password,IMAP Host,IMAP Port,SMTP Username,SMTP Password,SMTP Host,SMTP Port,Warmup Enabled
+user@example.com,password123,imap.gmail.com,993,user@example.com,password123,smtp.gmail.com,587,TRUE
+user2@company.com,securepass,imap.company.com,993,user2@company.com,securepass,smtp.company.com,587,FALSE
+user3@outlook.com,outlookpass,imap-mail.outlook.com,993,user3@outlook.com,outlookpass,smtp-mail.outlook.com,587,TRUE

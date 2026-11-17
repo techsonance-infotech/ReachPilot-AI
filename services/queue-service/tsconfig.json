@@ -1,0 +1,21 @@
+{
+    "compilerOptions": {
+        "lib": ["ES2023"],
+        "module": "CommonJS",
+        "target": "ES2022",
+        "rootDirs": ["src", "__tests__"],
+        "outDir": "./dist" /* Specify an output folder for all emitted files. */,
+        "esModuleInterop": true /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */,
+        "forceConsistentCasingInFileNames": true /* Ensure that casing is correct in imports. */,
+        "strict": true /* Enable all strict type-checking options. */,
+        "skipLibCheck": true /* Skip type checking all .d.ts files. */,
+        "noImplicitAny": true,
+        "paths": {
+            "@/*": ["./src/*"],
+            "@instasdr/db": ["../../db/src"],
+            "@instasdr/prompts": ["../../prompts/src"]
+        }
+    },
+    "include": ["src", "__tests__"],
+    "exclude": ["node_modules", "scripts"]
+}

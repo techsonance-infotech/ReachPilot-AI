@@ -1,0 +1,63 @@
+{
+    "name": "instasdr",
+    "version": "1.0.0",
+    "main": "index.js",
+    "private": true,
+    "scripts": {
+        "lint-staged": "lint-staged",
+        "format": "prettier .",
+        "format:write": "prettier --write",
+        "format:write-all": "prettier --write .",
+        "lint": "npm run lint --workspaces --if-present",
+        "lint:fix": "npm run lint:fix --workspaces --if-present",
+        "prepare": "husky",
+        "db:start": "npm run -w @instasdr/db db:start",
+        "db:stop": "npm run -w @instasdr/db db:stop",
+        "db:reset": "npm run -w @instasdr/db db:reset",
+        "db:reset:sample": "npm run -w @instasdr/db db:reset:sample",
+        "db:migrate": "npm run -w @instasdr/db db:migrate",
+        "db:migration:new": "npm run -w @instasdr/db db:migration:new",
+        "db:migrate-up": "npm run -w @instasdr/db db:migrate-up",
+        "db:types": "npm run -w @instasdr/db db:types",
+        "db:test": "npm run -w @instasdr/db db:test",
+        "db:reset:linked": "npm run -w @instasdr/db db:reset:linked",
+        "db:migrate:linked": "npm run -w @instasdr/db db:migrate:linked",
+        "db:migrate-up:linked": "npm run -w @instasdr/db db:migrate-up:linked",
+        "db:types:linked": "npm run -w @instasdr/db db:types:linked",
+        "test": "npm run test --workspaces --if-present",
+        "app:test": "npm test -w @instasdr/app",
+        "ts": "npm run ts --workspaces --if-present",
+        "typecheck": "npm run typecheck --workspaces --if-present"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "workspaces": [
+        "app",
+        "db",
+        "services/email-service",
+        "services/queue-service",
+        "services/sync-service",
+        "services/alert-service",
+        "services/video-service",
+        "prompts"
+    ],
+    "devDependencies": {
+        "@types/helmet": "^4.0.0",
+        "husky": "^9.1.6",
+        "lint-staged": "^15.2.10",
+        "prettier": "3.3.3",
+        "prettier-plugin-tailwindcss": "^0.6.6",
+        "typescript": "^5.5.3"
+    },
+    "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+    "dependencies": {
+        "@tanstack/react-table": "^8.21.3",
+        "@tanstack/react-virtual": "^3.13.12",
+        "helmet": "^8.1.0",
+        "node-fetch": "^3.3.2",
+        "pg": "^8.16.3",
+        "uuid": "^11.1.0"
+    }
+}

@@ -1,0 +1,1 @@
+alter table "public"."subscription_credits" add column "one_time_setup_credits" integer default 0;

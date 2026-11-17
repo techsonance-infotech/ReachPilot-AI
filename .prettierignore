@@ -1,0 +1,41 @@
+# Ignore generated Supabase types
+db/src/types/supabase.ts
+db/src/types/knex.ts
+
+# Ignore node_modules
+node_modules/
+
+# Ignore build output in all subdirectories
+**/dist/
+**/build/
+
+# Ignore all .env files in all directories and subdirectories
+**/.env*
+
+# Ignore coverage reports
+coverage/
+
+# Ignore log files
+*.log
+
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore package manager files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Ignore IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore test snapshots
+__snapshots__/
+
+# Ignore temporary files
+*.tmp
+*.temp

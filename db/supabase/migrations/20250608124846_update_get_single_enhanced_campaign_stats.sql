@@ -1,0 +1,269 @@
+-- Migration: Update get_single_enhanced_campaign_stats to provide all data needed for the UI
+
+set check_function_bodies = off;
+
+DROP FUNCTION IF EXISTS public.get_single_enhanced_campaign_stats(workspaceid uuid, campaignid uuid);
+
+CREATE OR REPLACE FUNCTION public.get_single_enhanced_campaign_stats(workspaceid uuid, campaignid uuid DEFAULT NULL)
+RETURNS TABLE(
+    campaign_id uuid,
+    emails_sent bigint,
+    video_emails_sent bigint,
+    planned_emails bigint,
+    opens bigint,
+    open_rate numeric,
+    replies bigint,
+    reply_rate numeric,
+    warm_replies bigint,
+    warm_reply_rate numeric,
+    link_clicks bigint,
+    click_rate numeric,
+    unsubscribes bigint,
+    unsubscribe_rate numeric,
+    bounces bigint,
+    bounce_rate numeric,
+    videos_clicked bigint,
+    video_click_rate numeric,
+    videos_watched bigint,
+    video_watch_rate numeric,
+    video_clicked_to_watched_rate numeric,
+    total_leads bigint,
+    leads_yet_to_enrich bigint,
+    leads_already_enriched bigint,
+    risky_email_enrichments bigint,
+    normal_email_enrichments bigint,
+    leads_got_first_email bigint,
+    leads_got_second_email bigint,
+    leads_got_third_email bigint,
+    leads_got_fourth_email bigint,
+    leads_stopped_campaigns bigint,
+    leads_skipped bigint,
+    account_quantity integer,
+    total_accounts_reached bigint,
+    accounts_with_1_email bigint,
+    accounts_with_2_emails bigint,
+    accounts_with_3_emails bigint,
+    accounts_with_4_emails bigint,
+    accounts_with_opens bigint,
+    accounts_with_clicks bigint,
+    accounts_with_replies bigint,
+    accounts_with_warm_replies bigint,
+    accounts_with_cold_replies bigint,
+    accounts_with_bounces bigint,
+    accounts_with_unsubscribes bigint,
+    accounts_in_progress bigint,
+    accounts_completed bigint,
+    accounts_skipped bigint
+) LANGUAGE plpgsql
+AS $function$
+BEGIN
+    RETURN QUERY
+    WITH email_metrics AS (
+        SELECT
+            e.campaign_id,
+            COUNT(DISTINCT CASE WHEN e.status IN ('Sent', 'Bounced') THEN e.contact_id END) AS emails_sent,
+            COUNT(DISTINCT CASE WHEN e.status = 'Scheduled' THEN e.contact_id END) AS scheduled,
+            COUNT(DISTINCT CASE WHEN e.status = 'Bounced' THEN e.contact_id END) AS bounces,
+            COUNT(DISTINCT CASE WHEN e.status = 'Sent' THEN e.contact_id END) AS sent_count,
+            COUNT(DISTINCT CASE WHEN 'Replied' = ANY(e.sentiments) THEN e.contact_id END) AS replies,
+            COUNT(DISTINCT CASE WHEN 'Positive' = ANY(e.sentiments) THEN e.contact_id END) AS warm_replies,
+            COUNT(DISTINCT e.contact_id) AS total_contacts
+        FROM emails e
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+          AND e.campaign_id = campaignid
+        GROUP BY e.campaign_id
+    ),
+    activity_metrics AS (
+        SELECT
+            e.campaign_id,
+            COUNT(DISTINCT CASE WHEN eae.type = 'Open' THEN e.contact_id END) AS opens,
+            COUNT(DISTINCT CASE WHEN eae.type = 'LinkClick' THEN e.contact_id END) AS link_clicks,
+            COUNT(DISTINCT CASE WHEN eae.type = 'Unsubscribe' THEN e.contact_id END) AS unsubscribes,
+            COUNT(DISTINCT CASE WHEN eae.type = 'VideoClick' THEN e.contact_id END) AS videos_clicked,
+            COUNT(DISTINCT CASE WHEN eae.type = 'VideoWatch' THEN e.contact_id END) AS videos_watched,
+            COUNT(DISTINCT CASE WHEN e.status = 'Sent' AND cv.video_status = 'SUCCESS' THEN e.contact_id END) AS video_emails_sent
+        FROM emails e
+        LEFT JOIN email_activity_events eae ON e.id = eae.email_id AND eae.type IN ('Open', 'LinkClick', 'Unsubscribe', 'VideoClick', 'VideoWatch')
+        LEFT JOIN campaign_videos cv ON cv.campaign_id = e.campaign_id AND cv.contact_id = e.contact_id
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+          AND e.campaign_id = campaignid
+        GROUP BY e.campaign_id
+    ),
+    planned_emails AS (
+        SELECT
+            c.id AS campaign_id,
+            c.lead_count * 4 - SUM(
+                CASE
+                    WHEN cc.next_action_status = 'send_email_2' THEN 1
+                    WHEN cc.next_action_status = 'send_email_3' THEN 2
+                    WHEN cc.next_action_status = 'send_email_4' THEN 3
+                    WHEN cc.next_action_status = 'completed' THEN 4
+                    ELSE 0
+                END
+            ) AS planned_emails
+        FROM campaigns c
+        LEFT JOIN campaign_contacts cc ON cc.campaign_id = c.id
+        WHERE c.workspace_id = workspaceid
+          AND c.id = campaignid
+        GROUP BY c.id, c.lead_count
+    ),
+    contact_stats AS (
+        SELECT
+            c.id AS campaign_id,
+            c.lead_count::bigint AS total_leads,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status IN ('send_email_1','send_email_2', 'send_email_3', 'send_email_4', 'completed') THEN cc.contact_id END) AS leads_already_enriched,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status = 'error' AND cc.error = 'Invalid email' THEN cc.contact_id END) AS risky_email_enrichments,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status IN ('send_email_1', 'send_email_2', 'send_email_3', 'send_email_4') THEN cc.contact_id END) AS normal_email_enrichments,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status IN ('send_email_2', 'send_email_3', 'send_email_4', 'completed') THEN cc.contact_id END) AS leads_got_first_email,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status IN ('send_email_3', 'send_email_4', 'completed') THEN cc.contact_id END) AS leads_got_second_email,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status IN ('send_email_4', 'completed') THEN cc.contact_id END) AS leads_got_third_email,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status = 'completed' THEN cc.contact_id END) AS leads_got_fourth_email,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status = 'completed' THEN cc.contact_id END) AS leads_stopped_campaigns,
+            COUNT(DISTINCT CASE WHEN cc.next_action_status IN ('error', 'not_fit', 'unable_to_enrich') THEN cc.contact_id END) AS leads_skipped
+        FROM campaigns c
+        LEFT JOIN campaign_contacts cc ON cc.campaign_id = c.id
+        WHERE c.workspace_id = workspaceid
+          AND  c.id = campaignid
+        GROUP BY c.id, c.lead_count
+    ),
+    account_stats AS (
+        WITH contact_statuses AS (
+            SELECT
+                cc.campaign_id,
+                SPLIT_PART(ct.email, '@', 2) AS domain,
+                MAX(
+                  CASE cc.next_action_status
+                    WHEN 'completed' THEN 4
+                    WHEN 'send_email_4' THEN 3
+                    WHEN 'send_email_3' THEN 2
+                    WHEN 'send_email_2' THEN 1
+                    ELSE 0
+                  END
+                ) AS max_status_num
+            FROM campaign_contacts cc
+            JOIN contacts ct ON ct.id = cc.contact_id
+            WHERE cc.campaign_id = campaignid
+            GROUP BY cc.campaign_id, SPLIT_PART(ct.email, '@', 2)
+        )
+        SELECT
+            c.id AS campaign_id,
+            c.account_quantity,
+            COUNT(DISTINCT CASE WHEN cs.max_status_num >= 1 THEN cs.domain END) AS total_accounts_reached,
+            COUNT(DISTINCT CASE WHEN cs.max_status_num >= 1 THEN cs.domain END) AS accounts_with_1_email,
+            COUNT(DISTINCT CASE WHEN cs.max_status_num >= 2 THEN cs.domain END) AS accounts_with_2_emails,
+            COUNT(DISTINCT CASE WHEN cs.max_status_num >= 3 THEN cs.domain END) AS accounts_with_3_emails,
+            COUNT(DISTINCT CASE WHEN cs.max_status_num >= 4 THEN cs.domain END) AS accounts_with_4_emails
+        FROM campaigns c
+        LEFT JOIN contact_statuses cs ON cs.campaign_id = c.id
+        WHERE c.workspace_id = workspaceid
+          AND c.id = campaignid
+        GROUP BY c.id, c.account_quantity
+    ),
+    account_engagement AS (
+        SELECT
+            c.id AS campaign_id,
+            COUNT(DISTINCT CASE WHEN eae.type = 'Open' THEN domain END) AS accounts_with_opens,
+            COUNT(DISTINCT CASE WHEN eae.type = 'LinkClick' THEN domain END) AS accounts_with_clicks,
+            COUNT(DISTINCT CASE WHEN 'Replied' = ANY(e.sentiments) THEN domain END) AS accounts_with_replies,
+            COUNT(DISTINCT CASE WHEN 'Positive' = ANY(e.sentiments) THEN domain END) AS accounts_with_warm_replies,
+            COUNT(DISTINCT CASE WHEN ('Replied' = ANY(e.sentiments) AND NOT ('Positive' = ANY(e.sentiments))) THEN domain END) AS accounts_with_cold_replies,
+            COUNT(DISTINCT CASE WHEN e.status = 'Bounced' THEN domain END) AS accounts_with_bounces,
+            COUNT(DISTINCT CASE WHEN eae.type = 'Unsubscribe' THEN domain END) AS accounts_with_unsubscribes
+        FROM campaigns c
+        LEFT JOIN campaign_contacts cc ON cc.campaign_id = c.id
+        LEFT JOIN contacts ct ON ct.id = cc.contact_id
+        LEFT JOIN emails e ON e.contact_id = cc.contact_id AND e.campaign_id = c.id
+        LEFT JOIN email_activity_events eae ON e.id = eae.email_id
+        CROSS JOIN LATERAL (SELECT SPLIT_PART(ct.email, '@', 2) AS domain) d
+        WHERE c.workspace_id = workspaceid
+          AND c.id = campaignid
+        GROUP BY c.id
+    ),
+    account_statuses AS (
+        SELECT
+            c.id AS campaign_id,
+            COUNT(DISTINCT CASE WHEN acc_status.status = 'in_progress' THEN acc_status.domain END) AS accounts_in_progress,
+            COUNT(DISTINCT CASE WHEN acc_status.status = 'completed' THEN acc_status.domain END) AS accounts_completed,
+            COUNT(DISTINCT CASE WHEN acc_status.status = 'skipped' THEN acc_status.domain END) AS accounts_skipped
+        FROM campaigns c
+        LEFT JOIN LATERAL (
+            SELECT
+                SPLIT_PART(ct.email, '@', 2) AS domain,
+                CASE
+                    WHEN bool_and(cc.next_action_status IS NULL OR cc.next_action_status = 'enrich_contact') THEN 'not_started'
+                    WHEN bool_and(cc.next_action_status = 'completed') THEN 'completed'
+                    WHEN bool_and(cc.next_action_status IN ('error', 'not_fit', 'unable_to_enrich')) THEN 'skipped'
+                    WHEN bool_and(cc.next_action_status IN ('send_email_1', 'send_email_2', 'send_email_3', 'send_email_4')) THEN 'in_progress'
+                    ELSE 'in_progress'
+                END AS status
+            FROM campaign_contacts cc
+            JOIN contacts ct ON ct.id = cc.contact_id
+            WHERE cc.campaign_id = c.id
+            GROUP BY domain
+        ) acc_status ON TRUE
+        WHERE c.workspace_id = workspaceid
+          AND c.id = campaignid
+        GROUP BY c.id
+    )
+    SELECT
+        c.id AS campaign_id,
+        COALESCE(em.emails_sent, 0) AS emails_sent,
+        COALESCE(am.video_emails_sent, 0) AS video_emails_sent,
+        COALESCE(pe.planned_emails, 0) + COALESCE(em.scheduled, 0) AS planned_emails,
+        COALESCE(am.opens, 0) AS opens,
+        COALESCE(am.opens::numeric / NULLIF(em.sent_count, 0) * 100, 0) AS open_rate,
+        COALESCE(em.replies, 0) AS replies,
+        COALESCE(em.replies::numeric / NULLIF(em.sent_count, 0) * 100, 0) AS reply_rate,
+        COALESCE(em.warm_replies, 0) AS warm_replies,
+        COALESCE(em.warm_replies::numeric / NULLIF(em.sent_count, 0) * 100, 0) AS warm_reply_rate,
+        COALESCE(am.link_clicks, 0) AS link_clicks,
+        COALESCE(am.link_clicks::numeric / NULLIF(em.sent_count, 0) * 100, 0) AS click_rate,
+        COALESCE(am.unsubscribes, 0) AS unsubscribes,
+        COALESCE(am.unsubscribes::numeric / NULLIF(em.total_contacts, 0) * 100, 0) AS unsubscribe_rate,
+        COALESCE(em.bounces, 0) AS bounces,
+        COALESCE(em.bounces::numeric / NULLIF(em.emails_sent, 0) * 100, 0) AS bounce_rate,
+        COALESCE(am.videos_clicked, 0) AS videos_clicked,
+        COALESCE(am.videos_clicked::numeric / NULLIF(am.video_emails_sent, 0) * 100, 0) AS video_click_rate,
+        COALESCE(am.videos_watched, 0) AS videos_watched,
+        COALESCE(am.videos_watched::numeric / NULLIF(am.video_emails_sent, 0) * 100, 0) AS video_watch_rate,
+        COALESCE(am.videos_watched::numeric / NULLIF(am.videos_clicked, 0) * 100, 0) AS video_clicked_to_watched_rate,
+        COALESCE(cs.total_leads, 0) AS total_leads,
+        COALESCE(cs.total_leads - cs.leads_already_enriched, 0) AS leads_yet_to_enrich,
+        COALESCE(cs.leads_already_enriched, 0) AS leads_already_enriched,
+        COALESCE(cs.risky_email_enrichments, 0) AS risky_email_enrichments,
+        COALESCE(cs.normal_email_enrichments, 0) AS normal_email_enrichments,
+        COALESCE(cs.leads_got_first_email, 0) AS leads_got_first_email,
+        COALESCE(cs.leads_got_second_email, 0) AS leads_got_second_email,
+        COALESCE(cs.leads_got_third_email, 0) AS leads_got_third_email,
+        COALESCE(cs.leads_got_fourth_email, 0) AS leads_got_fourth_email,
+        COALESCE(cs.leads_stopped_campaigns, 0) AS leads_stopped_campaigns,
+        COALESCE(cs.leads_skipped, 0) AS leads_skipped,
+        COALESCE(acc.account_quantity, 0) AS account_quantity,
+        COALESCE(acc.total_accounts_reached, 0) AS total_accounts_reached,
+        COALESCE(acc.accounts_with_1_email, 0) AS accounts_with_1_email,
+        COALESCE(acc.accounts_with_2_emails, 0) AS accounts_with_2_emails,
+        COALESCE(acc.accounts_with_3_emails, 0) AS accounts_with_3_emails,
+        COALESCE(acc.accounts_with_4_emails, 0) AS accounts_with_4_emails,
+        COALESCE(ae.accounts_with_opens, 0) AS accounts_with_opens,
+        COALESCE(ae.accounts_with_clicks, 0) AS accounts_with_clicks,
+        COALESCE(ae.accounts_with_replies, 0) AS accounts_with_replies,
+        COALESCE(ae.accounts_with_warm_replies, 0) AS accounts_with_warm_replies,
+        COALESCE(ae.accounts_with_cold_replies, 0) AS accounts_with_cold_replies,
+        COALESCE(ae.accounts_with_bounces, 0) AS accounts_with_bounces,
+        COALESCE(ae.accounts_with_unsubscribes, 0) AS accounts_with_unsubscribes,
+        COALESCE(ast.accounts_not_started, 0) AS accounts_not_started,
+        COALESCE(ast.accounts_in_progress, 0) AS accounts_in_progress,
+        COALESCE(ast.accounts_completed, 0) AS accounts_completed,
+        COALESCE(ast.accounts_skipped, 0) AS accounts_skipped
+    FROM campaigns c
+    LEFT JOIN email_metrics em ON em.campaign_id = c.id
+    LEFT JOIN activity_metrics am ON am.campaign_id = c.id
+    LEFT JOIN planned_emails pe ON pe.campaign_id = c.id
+    LEFT JOIN contact_stats cs ON cs.campaign_id = c.id
+    LEFT JOIN account_stats acc ON acc.campaign_id = c.id
+    LEFT JOIN account_engagement ae ON ae.campaign_id = c.id
+    LEFT JOIN account_statuses ast ON ast.campaign_id = c.id
+    WHERE c.workspace_id = workspaceid
+      AND c.id = campaignid;
+END;
+$function$;

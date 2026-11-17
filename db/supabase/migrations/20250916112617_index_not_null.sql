@@ -1,0 +1,1 @@
+alter table "public"."email_test_prompts" alter column "index" set not null;

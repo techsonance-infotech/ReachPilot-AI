@@ -1,0 +1,21 @@
+.container-with-shine-border {
+    background: url("/homepage/glow/ellipse-blue.svg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: top;
+
+    border: 1px solid transparent;
+
+    border-image-source: linear-gradient(
+        132.72deg,
+        #1b1b38 3.23%,
+        #7777c8 21.67%,
+        #1d1d2d 31.41%
+    ) !important;
+
+    border-image-slice: 1;
+    border-image-repeat: repeat;
+}
+.gradient-border-none {
+    border-image-source: none !important;
+}

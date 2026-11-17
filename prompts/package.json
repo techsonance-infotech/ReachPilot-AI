@@ -1,0 +1,29 @@
+{
+    "name": "@instasdr/prompts",
+    "version": "1.0.0",
+    "main": "src/index.js",
+    "scripts": {},
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "description": "",
+    "devDependencies": {
+        "@instasdr/app": "1.0.0",
+        "@instasdr/db": "1.0.0",
+        "@langchain/core": "^0.3.3",
+        "@langchain/openai": "^0.3.0",
+        "dotenv": "^16.4.5",
+        "sanitize-html": "^2.13.0",
+        "zod": "^3.23.8"
+    },
+    "dependencies": {
+        "@langchain/google-genai": "^0.2.17",
+        "@langchain/ollama": "^0.1.2",
+        "axios": "^1.7.7",
+        "langchain": "^0.3.3",
+        "zod-to-json-schema": "^3.23.5"
+    },
+    "optionalDependencies": {
+        "@rollup/rollup-linux-x64-gnu": "^4.40.2"
+    }
+}
