@@ -1,33 +1,29 @@
-import { ChatOpenAI, ChatOpenAICallOptions } from "@langchain/openai";
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { Runnable, RunnableConfig } from "@langchain/core/runnables";
+import { OutputParserException } from "@langchain/core/output_parsers";
 import { BaseLanguageModelInput } from "@langchain/core/dist/language_models/base";
-import config from "@/config";
 import log from "@/utils/log";
 import { z } from "zod";
 import { wait } from "@/utils/promise";
+import {
+    createChatModel,
+    classifyLLMError,
+    getNextMidnightLosAngeles,
+    normalizeMessagesForGemini,
+    UnifiedChatModel,
+} from "@instasdr/prompts";
 
-export default function chat(temperature = 0.7) {
-    return new ChatOpenAI({
-        apiKey: config.openai.API_KEY,
-        model: config.openai.CHAT_MODEL,
-        temperature,
-        timeout: 60_000,
-        onFailedAttempt: (error) => {
-            log.warn({
-                message: "Error at LLM",
-                error,
-            });
-
-            throw error;
-        },
-    });
+export default function chat(
+    temperature = 0.7,
+    modelName?: string,
+): UnifiedChatModel {
+    return createChatModel(temperature, modelName);
 }
 
 export type WithStructuredOutputOptions<
     RunOutput extends Record<string, unknown>,
 > = {
-    chat: ChatOpenAI<ChatOpenAICallOptions>;
+    chat: UnifiedChatModel;
     schema: z.ZodType<RunOutput>;
     name: string;
 };
@@ -35,11 +31,7 @@ export type WithStructuredOutputOptions<
 export function withStructuredOutput<
     RunOutput extends Record<string, unknown>,
 >({ chat, schema, name }: WithStructuredOutputOptions<RunOutput>) {
-    return chat.withStructuredOutput(schema, {
-        name,
-        method: "json_schema",
-        strict: true,
-    });
+    return chat.withStructuredOutput(schema, { name });
 }
 
 export async function call<
@@ -53,35 +45,82 @@ export async function call<
     retryIndex: number = 0,
 ): Promise<Output> {
     try {
-        const result = await prompt.pipe(llm).invoke(data);
+        const provider = (process.env.LLM_PROVIDER || "gemini").toLowerCase();
+        let result: Output;
+
+        if (provider === "gemini") {
+            const formattedMessages = await prompt.formatMessages(data);
+            const normalizedMessages =
+                normalizeMessagesForGemini(formattedMessages);
+            result = (await llm.invoke(normalizedMessages)) as Output;
+        } else {
+            // OpenAI path: completely untouched
+            result = await prompt.pipe(llm).invoke(data);
+        }
+
+        if (
+            result === undefined ||
+            result === null ||
+            (typeof result === "string" && result.trim() === "")
+        ) {
+            throw new Error("Empty response received from LLM model");
+        }
 
         return result;
     } catch (error) {
-        if (retryIndex > 2) {
-            log.error("Error at LLM. Giving up...", {
-                error,
-                attempt: retryIndex + 1,
-                prompt,
-            });
-            throw error;
+        // One repair retry for invalid structured output
+        if (error instanceof OutputParserException && retryIndex === 0) {
+            log.warn(
+                "Invalid structured output from LLM in queue task. Retrying once...",
+                {
+                    error: error.message,
+                },
+            );
+            return call(prompt, llm, data, retryIndex + 1);
         }
 
-        // @ts-expect-error error is unknown
-        if (error.message !== "Request timed out.") {
-            log.warn("Failed attempt: Error at LLM. Retrying in 5 seconds...", {
-                error,
-                attempt: retryIndex + 1,
-                prompt,
-            });
-            await wait(5_000);
-        } else {
-            log.warn("Failed attempt: Error at LLM. Retrying...", {
-                error,
-                attempt: retryIndex + 1,
-                prompt,
-            });
+        const classified = classifyLLMError(error);
+
+        // Fatal daily quota limit reached: halt immediately, no useless retry
+        if (classified.isRpdLimit) {
+            const resetTime = getNextMidnightLosAngeles();
+            log.error(
+                "AI Daily Quota Exhausted in queue task. Halting retries.",
+                {
+                    error,
+                    resetTime,
+                },
+            );
+            throw new Error(
+                `Daily AI generation quota reached. Quota resets at midnight Pacific Time (${resetTime}).`,
+            );
         }
 
-        return call(prompt, llm, data, retryIndex + 1);
+        // Rate limit per minute: retry with exponential backoff and jitter
+        if (classified.isRpmLimit && retryIndex < 2) {
+            const baseDelay = classified.retryAfterSeconds
+                ? classified.retryAfterSeconds * 1000
+                : (retryIndex + 1) * 6000;
+            const jitter = Math.floor(Math.random() * 1000);
+            const delay = baseDelay + jitter;
+
+            log.warn(
+                `AI Rate limit (RPM) reached in queue task. Retrying in ${delay}ms...`,
+                {
+                    retryAfterSeconds: classified.retryAfterSeconds,
+                    attempt: retryIndex + 1,
+                },
+            );
+
+            await wait(delay);
+            return call(prompt, llm, data, retryIndex + 1);
+        }
+
+        log.error("Error at LLM in queue task. Giving up...", {
+            error,
+            attempt: retryIndex + 1,
+            prompt,
+        });
+        throw error;
     }
 }

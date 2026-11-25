@@ -243,7 +243,7 @@ async function handleOutOfOffice(
     }
 
     let time = dayjs()
-        .tz(contact.timezone ?? "America/Los_Angeles")
+        .tz(contact.timezone ?? config.campaigns.timezone)
         .add(3, "weeks")
         .startOf("day")
         .add(9, "hours");
@@ -251,7 +251,7 @@ async function handleOutOfOffice(
     if (dayjs(sentiment.out_of_office_until).isValid()) {
         time = dayjs(sentiment.out_of_office_until)
             .add(1, "day")
-            .tz(contact.timezone ?? "America/Los_Angeles")
+            .tz(contact.timezone ?? config.campaigns.timezone)
             .startOf("day")
             .add(9, "hours");
     }

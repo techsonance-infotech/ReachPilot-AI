@@ -51,7 +51,7 @@ export async function getEmailMetricsBetweenDates({
             ),
             daily_sends AS (
                 SELECT 
-                    (se.sent_at AT TIME ZONE 'America/Los_Angeles')::date AS day_date,
+                    (se.sent_at AT TIME ZONE 'Asia/Kolkata')::date AS day_date,
                     COUNT(*) AS send_count,
                     COUNT(*) FILTER (WHERE 'Bounced' = ANY(se.sentiments)) AS bounced_count
                 FROM sent_emails se
@@ -59,7 +59,7 @@ export async function getEmailMetricsBetweenDates({
             ),
             daily_replies AS (
                 SELECT 
-                    (e.received_at AT TIME ZONE 'America/Los_Angeles')::date AS day_date,
+                    (e.received_at AT TIME ZONE 'Asia/Kolkata')::date AS day_date,
                     COUNT(*) AS reply_count
                 FROM emails e
                 WHERE e.workspace_id = ?
@@ -73,7 +73,7 @@ export async function getEmailMetricsBetweenDates({
             unique_opens AS (
                 SELECT DISTINCT ON (eae.email_id)
                     eae.email_id,
-                    (eae.timestamp AT TIME ZONE 'America/Los_Angeles')::date AS day_date
+                    (eae.timestamp AT TIME ZONE 'Asia/Kolkata')::date AS day_date
                 FROM email_activity_events eae
                 INNER JOIN sent_emails se ON se.id = eae.email_id
                 WHERE eae.type = 'Open'
@@ -84,7 +84,7 @@ export async function getEmailMetricsBetweenDates({
             unique_clicks AS (
                 SELECT DISTINCT ON (eae.email_id)
                     eae.email_id,
-                    (eae.timestamp AT TIME ZONE 'America/Los_Angeles')::date AS day_date
+                    (eae.timestamp AT TIME ZONE 'Asia/Kolkata')::date AS day_date
                 FROM email_activity_events eae
                 INNER JOIN sent_emails se ON se.id = eae.email_id
                 WHERE eae.type = 'LinkClick'

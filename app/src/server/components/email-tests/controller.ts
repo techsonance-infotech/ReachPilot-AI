@@ -25,6 +25,7 @@ import { getCampaign } from "@/server/components/campaigns/database";
 import { getFirstNameFromFullName } from "@/client/utils/campaign";
 import { getMailboxByEmail } from "@/server/components/mailboxes/database";
 import { insertEmails } from "@/server/components/emails/database";
+import pg from "@/server/services/db";
 
 // Function to replace persona name with recipient name in email content
 function replacePersonaNameWithRecipient(
@@ -196,6 +197,16 @@ export const sendTestEmail = async (body: SendTestEmailBody) => {
 
         // Insert email into emails table
         await insertEmails([emailRecord]);
+
+        // Enqueue SendEmails task directly so test email is dispatched immediately without waiting for cron
+        try {
+            await pg.raw(
+                `SELECT graphile_worker.add_job('SendEmails', json_build_object('mailboxId', ?::text), job_key => 'SendEmails-' || ?::text, job_key_mode => 'unsafe_dedupe')`,
+                [mailbox.id, mailbox.id],
+            );
+        } catch (jobErr) {
+            log.warn("Failed to immediately enqueue SendEmails job for test email", { jobErr });
+        }
 
         return {
             message:

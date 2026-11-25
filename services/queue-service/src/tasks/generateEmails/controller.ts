@@ -58,7 +58,10 @@ import {
 } from "@/components/subscriptions/database";
 import { CreditType } from "../../../../../db/src/types/knex";
 import { extractDomainFromEmail } from "@/utils/email";
-import { deductCredits } from "@/components/subscriptions/credit-manager";
+import {
+    deductCredits,
+    checkHasSufficientCredits,
+} from "@/components/subscriptions/credit-manager";
 import {
     ChannelType,
     generateEmail,
@@ -626,14 +629,14 @@ export async function generateEmailsForCampaign(
             );
             let sendStartTime = dayjs(
                 Math.max(dayjs().unix(), lastSendAt?.unix() ?? 0) * 1000,
-            ).tz("America/Los_Angeles");
+            ).tz(config.campaigns.timezone);
 
             if (isOutsideOfWorkingHours && !campaignHasSomeEmails) {
                 log.info("Generating initial emails for campaign", {
                     campaignId: campaign.id,
                     mailboxId: mailbox.id,
                 });
-                sendStartTime = dayjs().tz("America/Los_Angeles");
+                sendStartTime = dayjs().tz(config.campaigns.timezone);
             }
 
             return {
@@ -810,10 +813,10 @@ async function processEmailsForMailbox(
                 const nextActionAt = getNextScheduledDateForCampaign(
                     campaign,
                     dayjs(nextSendTime)
-                        .tz("America/Los_Angeles")
+                        .tz(config.campaigns.timezone)
                         .add(campaign.day_count_between_emails, "days"),
                 )
-                    .tz("America/Los_Angeles")
+                    .tz(config.campaigns.timezone)
                     .startOf("day")
                     .toISOString();
                 await updateCampaignContact({
@@ -974,64 +977,66 @@ async function generateEmailForContact(
         log,
     );
 
+    const hasEnoughCredits = await checkHasSufficientCredits(subscription, {
+        creditType: CreditType.AiResearchCredits,
+        amount: 2 / 3,
+        campaignId: campaign.id,
+    });
+
+    if (!hasEnoughCredits) {
+        log.warn("Insufficient credits for email generation", {
+            subscriptionId: subscription.id,
+            campaignId: campaign.id,
+        });
+        throw new Error("Insufficient credits for email generation");
+    }
+
+    const email = await generateEmail(
+        generateEmailOptions,
+        0.3, // Default temperature
+        campaign.deep_research_enabled &&
+            nextEmailTestPrompt?.index % 2 != 0,
+    );
+
+    const modifiedEmail = await modifyEmail(
+        {
+            ctaText:
+                campaign.offer[sequenceNumber - 1].cta_text || undefined,
+            ctaUrl: campaign.offer[sequenceNumber - 1].cta_url || undefined,
+            signatureHtml: campaign.type.toLowerCase().includes("linkedin")
+                ? ""
+                : sellerPersona.signature_html,
+            signatureText: campaign.type.toLowerCase().includes("linkedin")
+                ? ""
+                : sellerPersona.signature_text,
+            companyAddress: campaign.type.toLowerCase().includes("linkedin")
+                ? ""
+                : (companyDetail?.company_address ?? ""),
+            campaignGifVideoUrl: campaignVideo?.gif_url || undefined,
+            campaignPitchVideoUrl: campaignVideo?.video_url || undefined,
+            isVideoEnabledForEmail: Boolean(
+                campaign.add_video_to_emails?.[sequenceNumber - 1],
+            ),
+            campaignVideoId: campaignVideo?.id || undefined,
+            embedImageUrl:
+                campaign.offer[sequenceNumber - 1].embed_image_url ||
+                undefined,
+            unsubscribeType: campaign.unsubscribe_type,
+            campaignId: campaign.id,
+            recipientEmail: contact.email,
+            customDomain,
+            customSignature: campaign.custom_signature,
+        },
+        email,
+    );
+
+    // Deduct credits strictly AFTER verified successful generation
     await deductCredits(subscription, {
         creditType: CreditType.AiResearchCredits,
         amount: 2 / 3,
         description: "Email generation",
         campaignId: campaign.id,
     });
-
-    let modifiedEmail;
-    try {
-        const email = await generateEmail(
-            generateEmailOptions,
-            0.3, // Default temperature
-            campaign.deep_research_enabled &&
-                nextEmailTestPrompt?.index % 2 != 0,
-        );
-
-        modifiedEmail = await modifyEmail(
-            {
-                ctaText:
-                    campaign.offer[sequenceNumber - 1].cta_text || undefined,
-                ctaUrl: campaign.offer[sequenceNumber - 1].cta_url || undefined,
-                signatureHtml: campaign.type.toLowerCase().includes("linkedin")
-                    ? ""
-                    : sellerPersona.signature_html,
-                signatureText: campaign.type.toLowerCase().includes("linkedin")
-                    ? ""
-                    : sellerPersona.signature_text,
-                companyAddress: campaign.type.toLowerCase().includes("linkedin")
-                    ? ""
-                    : (companyDetail?.company_address ?? ""),
-                campaignGifVideoUrl: campaignVideo?.gif_url || undefined,
-                campaignPitchVideoUrl: campaignVideo?.video_url || undefined,
-                isVideoEnabledForEmail: Boolean(
-                    campaign.add_video_to_emails?.[sequenceNumber - 1],
-                ),
-                campaignVideoId: campaignVideo?.id || undefined,
-                embedImageUrl:
-                    campaign.offer[sequenceNumber - 1].embed_image_url ||
-                    undefined,
-                unsubscribeType: campaign.unsubscribe_type,
-                campaignId: campaign.id,
-                recipientEmail: contact.email,
-                customDomain,
-                customSignature: campaign.custom_signature,
-            },
-            email,
-        );
-    } catch (error) {
-        // Refund credits
-        await deductCredits(subscription, {
-            creditType: CreditType.AiResearchCredits,
-            amount: -(2 / 3),
-            description: "Refund credits for email generation",
-            campaignId: campaign.id,
-        });
-
-        throw error;
-    }
     let has_attachments = false;
     let references = null;
 
@@ -1339,8 +1344,8 @@ export async function getMailboxStats(
     mailboxes: MailboxRow[],
     maxEmailsPerMailboxPerDay: number,
     maxEmailsPerDomainPerDay: number,
-    startTime = dayjs().tz("America/Los_Angeles").startOf("day").toISOString(),
-    endTime = dayjs().tz("America/Los_Angeles").endOf("day").toISOString(),
+    startTime = dayjs().tz(config.campaigns.timezone).startOf("day").toISOString(),
+    endTime = dayjs().tz(config.campaigns.timezone).endOf("day").toISOString(),
     log = logger,
 ): Promise<Record<string, number>> {
     const workspaceId = mailboxes[0].workspace_id;
@@ -1406,10 +1411,10 @@ export function getDynamicCampaignEmailLimit(
     }
 
     const daysSinceStart = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .startOf("day")
         .diff(
-            dayjs(campaign.started_at).tz("America/Los_Angeles").startOf("day"),
+            dayjs(campaign.started_at).tz(config.campaigns.timezone).startOf("day"),
             "day",
         );
     const stageIndex = Math.floor(daysSinceStart / daysPerStage);

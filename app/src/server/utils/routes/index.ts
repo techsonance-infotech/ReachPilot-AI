@@ -467,18 +467,25 @@ export function route<
                 });
             }
 
-            const knownError: ApiError = e as ApiError;
-            const status = knownError.status ?? 500;
-            const message = knownError.message ?? null;
-            const validationErrors = knownError.validationErrors ?? null;
+            const isApiError = e instanceof ApiError;
+            const knownError: ApiError | null = isApiError ? (e as ApiError) : null;
+            const status = isApiError && knownError?.status ? knownError.status : 500;
+            const message = isApiError
+                ? (knownError?.message ?? null)
+                : e instanceof Error
+                  ? e.message
+                  : "Internal Server Error";
+            const validationErrors = isApiError
+                ? (knownError?.validationErrors ?? null)
+                : null;
             let errors: Error[] = [];
 
-            if (Array.isArray(knownError.errors)) {
+            if (isApiError && knownError && Array.isArray(knownError.errors)) {
                 errors = knownError.errors;
-            } else if (knownError.error) {
+            } else if (isApiError && knownError && knownError.error) {
                 errors = [knownError.error];
-            } else if (knownError.message) {
-                errors = [new Error(knownError.message)];
+            } else if (message) {
+                errors = [new Error(message)];
             }
 
             return NextResponse.json(

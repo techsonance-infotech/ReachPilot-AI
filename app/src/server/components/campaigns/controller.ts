@@ -1827,6 +1827,9 @@ export async function generateCampaign(
                 companyOverview,
                 error,
             });
+            if (error instanceof ApiError) {
+                throw error;
+            }
             throw new ApiError({
                 status: 500,
                 message:
@@ -2268,6 +2271,9 @@ export async function regenerateCampaign(
                     error,
                 },
             );
+            if (error instanceof ApiError) {
+                throw error;
+            }
             throw new ApiError({
                 status: 500,
                 message:

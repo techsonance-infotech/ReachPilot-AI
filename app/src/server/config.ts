@@ -83,6 +83,10 @@ function getValidatedUrl(
     }
 }
 
+const activeLlmProvider = (env.LLM_PROVIDER || "gemini").toLowerCase();
+const isGeminiProvider = activeLlmProvider === "gemini";
+const isOpenAiProvider = activeLlmProvider === "openai";
+
 [
     { name: "LOG_LEVEL", mandatory: false },
     { name: "EMAIL_SERVER", mandatory: true },
@@ -94,8 +98,9 @@ function getValidatedUrl(
     { name: "STRIPE_SECRET_KEY", mandatory: PROD },
     { name: "STRIPE_WEBHOOK_SECRET", mandatory: PROD },
     { name: "APOLLO_API_KEY", mandatory: true },
-    { name: "OPENAI_API_KEY", mandatory: true },
-    { name: "GEMINI_API_KEY", mandatory: true },
+    { name: "OPENAI_API_KEY", mandatory: isOpenAiProvider },
+    { name: "GEMINI_API_KEY", mandatory: isGeminiProvider },
+    { name: "GEMINI_MODEL", mandatory: isGeminiProvider },
     { name: "LEADWARM_API_KEY", mandatory: PROD },
     { name: "NEXTAUTH_URL", mandatory: true },
     { name: "NEXTAUTH_SECRET", mandatory: true },
@@ -176,6 +181,12 @@ const config = {
     },
     gemini: {
         API_KEY: env.GEMINI_API_KEY as string,
+        MODEL: env.GEMINI_MODEL as string,
+    },
+    llm: {
+        PROVIDER: activeLlmProvider,
+        RPM_LIMIT: parseInt(env.LLM_RPM_LIMIT || "5", 10),
+        RPD_LIMIT: parseInt(env.LLM_RPD_LIMIT || "100", 10),
     },
     perplexity: {
         API_KEY: env.PERPLEXITY_API_KEY as string,

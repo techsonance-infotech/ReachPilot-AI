@@ -1,6 +1,7 @@
 import { supabase } from "@/services/supabase";
 import pg from "@/services/db";
 import dayjs from "@/utils/dayjs";
+import config from "@/config";
 import logger from "@/utils/log";
 import {
     CampaignRow,
@@ -126,7 +127,7 @@ export async function getDailyLeadLimit(
     log = logger,
 ) {
     const endOfDay = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .endOf("day")
         .toISOString();
 

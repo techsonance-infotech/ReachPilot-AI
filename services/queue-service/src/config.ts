@@ -51,8 +51,13 @@ if (!disableLauncher) {
 
 const disableESG = !isFalsy(env.DISABLE_ESG);
 
-checkEnv("OPENAI_API_KEY");
-checkEnv("GEMINI_API_KEY");
+const activeLlmProvider = (env.LLM_PROVIDER || "gemini").toLowerCase();
+const isGeminiProvider = activeLlmProvider === "gemini";
+const isOpenAiProvider = activeLlmProvider === "openai";
+
+checkEnv("OPENAI_API_KEY", isOpenAiProvider);
+checkEnv("GEMINI_API_KEY", isGeminiProvider);
+checkEnv("GEMINI_MODEL", isGeminiProvider);
 checkEnv("APOLLO_API_KEY");
 checkEnv("SUPABASE_URL");
 checkEnv("SUPABASE_SERVICE_ROLE_KEY");
@@ -120,6 +125,12 @@ const config = {
     },
     gemini: {
         API_KEY: env.GEMINI_API_KEY as string,
+        MODEL: env.GEMINI_MODEL as string,
+    },
+    llm: {
+        PROVIDER: activeLlmProvider,
+        RPM_LIMIT: parseInt(env.LLM_RPM_LIMIT || "5", 10),
+        RPD_LIMIT: parseInt(env.LLM_RPD_LIMIT || "100", 10),
     },
     perplexity: {
         API_KEY: env.PERPLEXITY_API_KEY as string,
@@ -150,6 +161,7 @@ const config = {
             env.SCHEDULE_PROCESS_CAMPAIGN_SEQUENCE ?? "*/5 * * * *",
         startWorkingHours: getNumber("CAMPAIGNS_START_WORKING_HOURS", 6),
         endWorkingHours: getNumber("CAMPAIGNS_END_WORKING_HOURS", 19),
+        timezone: (env.CAMPAIGNS_TIMEZONE as string) || "Asia/Kolkata",
     },
     linkedInService: {
         URL: env.LINKED_IN_SERVICE_API_URL as string,

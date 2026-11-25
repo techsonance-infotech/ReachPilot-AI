@@ -42,6 +42,7 @@ import {
     isLinkedInCampaignType,
 } from "@instasdr/db";
 import dayjs from "dayjs";
+import config from "@/config";
 import pg from "@/services/db";
 import { getLinkedInCampaign } from "@/services/linked-in";
 
@@ -403,7 +404,7 @@ export async function scheduleEnrichAndEmailsForAllAvailableTriggerBasedCampaign
 export async function getIsCampaignScheduledForToday(campaign: CampaignRow) {
     const nextScheduledDate = getNextScheduledDateForCampaign(campaign);
     const isNextScheduledDateToday = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .isSame(nextScheduledDate, "day");
 
     return isNextScheduledDateToday;
@@ -684,7 +685,7 @@ export async function getLinkedInDailyLeadLimit(
     remainingCampaignLeadCount: number,
 ) {
     const startOfToday = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .startOf("day")
         .toISOString();
     const linkedInCampaign = await getLinkedInCampaign(campaign.id);
@@ -834,7 +835,7 @@ export async function getCountOfVideosToGenerate(
 ) {
     try {
         const endOfDay = dayjs()
-            .tz("America/Los_Angeles")
+            .tz(config.campaigns.timezone)
             .endOf("day")
             .toISOString();
 

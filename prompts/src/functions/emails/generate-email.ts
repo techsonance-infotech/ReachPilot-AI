@@ -7,6 +7,7 @@ import {
     LLMType,
 } from "../../models/emails/generate-email";
 import { generateEmailPrompt } from "../../prompts/email-generation/generate-email";
+import { generateGeminiEmailPrompt } from "../../prompts/email-generation/gemini/generate-email";
 import modelGemini, {
     callGemini,
     withStructuredOutputGemini,
@@ -17,22 +18,30 @@ import { normalizeText } from "../../utils/text-sanitizer";
 import { researchRecipientAndCompany } from "./enhance-email";
 
 // Centralized configuration for LLM provider and model used in email generation
-const EMAIL_GENERATION_LLM_PROVIDER = process.env
-    .EMAIL_GENERATION_LLM_PROVIDER as LLMType;
-const EMAIL_GENERATION_LLM_MODEL = process.env.EMAIL_GENERATION_LLM_MODEL;
+/**
+ * Provider Precedence:
+ * LLM_PROVIDER takes strict precedence over EMAIL_GENERATION_LLM_PROVIDER.
+ * When LLM_PROVIDER is unset, it defaults to LLMType.GEMINI ("gemini").
+ */
+const activeLlmProviderEnv = process.env.LLM_PROVIDER
+    ? process.env.LLM_PROVIDER.toLowerCase() === "openai"
+        ? LLMType.OPENAI
+        : LLMType.GEMINI
+    : (process.env.EMAIL_GENERATION_LLM_PROVIDER as LLMType);
 
 export const DEFAULT_LLM_PROVIDER: LLMType =
-    EMAIL_GENERATION_LLM_PROVIDER || LLMType.GEMINI;
+    activeLlmProviderEnv || LLMType.GEMINI;
 
-// Default model names per provider
+// Dynamic model names per provider
 const DEFAULT_MODEL_BY_PROVIDER: Record<LLMType, string> = {
     [LLMType.PERPLEXITY]: "sonar",
-    [LLMType.GEMINI]: "gemini-2.5-flash-lite",
-    [LLMType.OPENAI]: "gpt-4o-mini",
+    [LLMType.GEMINI]: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+    [LLMType.OPENAI]: process.env.OPENAI_MODEL || "gpt-4o-mini",
 };
 
 export const DEFAULT_LLM_MODEL: string =
-    EMAIL_GENERATION_LLM_MODEL ||
+    process.env.GEMINI_MODEL ||
+    process.env.EMAIL_GENERATION_LLM_MODEL ||
     DEFAULT_MODEL_BY_PROVIDER[DEFAULT_LLM_PROVIDER];
 
 export function toName({
@@ -67,6 +76,17 @@ export async function generateEmail(
     llmType: LLMType = DEFAULT_LLM_PROVIDER,
     modelName: string = DEFAULT_LLM_MODEL,
 ): Promise<GenerateEmailOutput & { research_insights?: any }> {
+    // Amendment 10: Disable Perplexity deep research when LLM_PROVIDER is gemini
+    const effectiveProvider = (
+        process.env.LLM_PROVIDER || DEFAULT_LLM_PROVIDER
+    ).toLowerCase();
+    if (
+        effectiveProvider === "gemini" ||
+        effectiveProvider === LLMType.GEMINI
+    ) {
+        enhanceWithPerplexity = false;
+    }
+
     // Step 1: Research recipient and company if enhancement is requested
     let researchData = null;
     if (enhanceWithPerplexity) {
@@ -160,12 +180,20 @@ export async function generateEmail(
     };
 
     const channelType = options.channel_type;
-    const promptTemplate = generateEmailPrompt(
-        channelType,
-        options.has_personalized_video,
-        options.email_number,
-        options.use_literal_template,
-    );
+    const promptTemplate =
+        llmType === LLMType.GEMINI
+            ? generateGeminiEmailPrompt(
+                  channelType,
+                  options.has_personalized_video,
+                  options.email_number,
+                  options.use_literal_template,
+              )
+            : generateEmailPrompt(
+                  channelType,
+                  options.has_personalized_video,
+                  options.email_number,
+                  options.use_literal_template,
+              );
     const prompt = ChatPromptTemplate.fromMessages(promptTemplate);
 
     try {

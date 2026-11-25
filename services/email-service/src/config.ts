@@ -107,7 +107,10 @@ const config = {
             env.HTTP_EMAIL_PROXY_USERNAME || env.SOCKS5_EMAIL_PROXY_USERNAME,
         HTTP_PASSWORD:
             env.HTTP_EMAIL_PROXY_PASSWORD || env.SOCKS5_EMAIL_PROXY_PASSWORD,
-        DISABLED: env.DISABLE_EMAIL_PROXY?.toString() === "true",
+        DISABLED:
+            env.DISABLE_EMAIL_PROXY !== undefined
+                ? env.DISABLE_EMAIL_PROXY?.toString() === "true"
+                : true,
     },
     leadwarm: {
         API_KEY: env.LEADWARM_API_KEY as string,

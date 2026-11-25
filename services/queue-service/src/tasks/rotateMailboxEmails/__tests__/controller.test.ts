@@ -12,6 +12,7 @@ import {
     weekday,
 } from "@instasdr/db";
 import dayjs from "@/utils/dayjs";
+import config from "@/config";
 import dotenv from "dotenv";
 import { randomUUID } from "crypto";
 
@@ -409,7 +410,7 @@ describe("rotateMailboxesForEmails", () => {
     });
 
     it("should rotate emails to next day when target mailbox has 30 emails already", async () => {
-        const today = dayjs().tz("America/Los_Angeles").startOf("day");
+        const today = dayjs().tz(config.campaigns.timezone).startOf("day");
         const tomorrow = today.add(1, "day");
 
         const existingEmails = [];

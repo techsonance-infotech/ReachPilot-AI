@@ -76,7 +76,7 @@ export async function getEmailAndDomainInclusivity(
 export function getNextScheduledDateForCampaign(
     campaign: CampaignRow,
     // From which point in time to start looking for the next scheduled date
-    timeReference = dayjs().tz("America/Los_Angeles"),
+    timeReference = dayjs().tz(config.campaigns.timezone),
 ) {
     let nextDate = timeReference.clone();
 
