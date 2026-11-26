@@ -32,7 +32,7 @@ const PROD = env.NODE_ENV === "production";
 // URL validation options for different types of services
 const defaultUrlOptions: URLValidationOptions = {
     allowHttp: !PROD, // Allow HTTP only in development
-    allowedDomains: ["instasdr.ai", "supabase.co", "supabase.com"],
+    allowedDomains: ["instasdr.ai", "supabase.co", "supabase.com","onrender.com"],
     allowLocalhost: !PROD,
     allowPrivateNetworks: !PROD,
 };
@@ -115,15 +115,15 @@ const isOpenAiProvider = activeLlmProvider === "openai";
     { name: "SF_CLIENT_ID", mandatory: false },
     { name: "SF_CLIENT_SECRET", mandatory: false },
     { name: "SF_LOGIN_URL", mandatory: false },
-    { name: "AWS_SQS_REGION", mandatory: PROD },
-    { name: "AWS_SQS_LAUNCH_CAMPAIGNS_QUEUE", mandatory: PROD },
-    { name: "AWS_SQS_ENDPOINT", mandatory: PROD },
+    { name: "AWS_SQS_REGION", mandatory: false },
+    { name: "AWS_SQS_LAUNCH_CAMPAIGNS_QUEUE", mandatory: false },
+    { name: "AWS_SQS_ENDPOINT", mandatory: false },
     { name: "SYNC_SERVICE_URL", mandatory: false },
     { name: "CONTACT_EMAIL", mandatory: PROD },
-    { name: "AWS_ACCESS_KEY_ID", mandatory: PROD },
-    { name: "AWS_SECRET_ACCESS_KEY", mandatory: PROD },
-    { name: "AWS_S3_REGION", mandatory: PROD },
-    { name: "AWS_S3_VIDEOS_BUCKET_NAME", mandatory: PROD },
+    { name: "AWS_ACCESS_KEY_ID", mandatory: false },
+    { name: "AWS_SECRET_ACCESS_KEY", mandatory: false },
+    { name: "AWS_S3_REGION", mandatory: false },
+    { name: "AWS_S3_VIDEOS_BUCKET_NAME", mandatory: false },
     { name: "PERPLEXITY_API_KEY", mandatory: PROD },
     { name: "NEXT_PUBLIC_CAMPAIGNS_START_WORKING_HOURS", mandatory: false },
     { name: "NEXT_PUBLIC_CAMPAIGNS_END_WORKING_HOURS", mandatory: false },
@@ -231,8 +231,8 @@ const config = {
         LOGIN_URL: env.SF_LOGIN_URL as string,
     },
     aws: {
-        ACCESS_KEY_ID: env.AWS_ACCESS_KEY_ID as string,
-        SECRET_ACCESS_KEY: env.AWS_SECRET_ACCESS_KEY as string,
+        ACCESS_KEY_ID: env.AWS_ACCESS_KEY_ID || "",
+        SECRET_ACCESS_KEY: env.AWS_SECRET_ACCESS_KEY || "",
         sqs: {
             LAUNCH_CAMPAIGNS_QUEUE:
                 env.AWS_SQS_LAUNCH_CAMPAIGNS_QUEUE as string,
@@ -243,10 +243,10 @@ const config = {
             ENRICH_PEOPLE_QUEUE: env.AWS_SQS_ENRICH_PEOPLE_QUEUE as string,
             SEARCH_PEOPLE_QUEUE: env.AWS_SQS_SEARCH_PEOPLE_QUEUE as string,
             ENDPOINT: env.AWS_SQS_ENDPOINT as string,
-            REGION: env.AWS_SQS_REGION as string,
+            REGION: env.AWS_SQS_REGION || "us-east-1",
         },
         s3: {
-            REGION: env.AWS_S3_REGION as string,
+            REGION: env.AWS_S3_REGION || "us-east-1",
             VIDEOS_BUCKET_NAME: env.AWS_S3_VIDEOS_BUCKET_NAME as string,
         },
     },

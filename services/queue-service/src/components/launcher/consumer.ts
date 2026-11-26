@@ -66,8 +66,8 @@ async function messagesHandler(messages: Message[]) {
 }
 
 export function start(options: LauncherOptions) {
-    if (options.DISABLED) {
-        log.info("Skipping launcher");
+    if (options.DISABLED || !options.AWS_SQS_URL) {
+        log.info("Skipping launcher SQS consumer (using Graphile Worker)");
         return;
     }
 

@@ -14,8 +14,8 @@ export interface LinkerOptions {
 }
 
 export function start(options: LinkerOptions) {
-    if (options.DISABLED) {
-        log.info("Skipping linker");
+    if (options.DISABLED || !options.AWS_SQS_URL) {
+        log.info("Skipping linker SQS consumer (using Graphile Worker)");
         return;
     }
 

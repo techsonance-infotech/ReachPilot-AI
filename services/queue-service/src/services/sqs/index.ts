@@ -10,7 +10,7 @@ import {
 import config from "../../config";
 
 export const sqsClient = new SQSClient({
-    region: config.common.AWS_REGION,
+    region: config.common.AWS_REGION || "us-east-1",
     useQueueUrlAsEndpoint: false,
     endpoint: config.common.AWS_SQS_ENDPOINT,
     credentials: config.env.DEV
@@ -35,6 +35,9 @@ export const sqs = {
         queueUrl: string,
         entries: BatchMessageEntries[],
     ) {
+        if (!queueUrl) {
+            return;
+        }
         const params: SendMessageBatchCommandInput = {
             QueueUrl: queueUrl,
             Entries: entries.map((entry) => ({
@@ -48,6 +51,9 @@ export const sqs = {
         return sqsClient.send(command);
     },
     sendMessage: async function (queueUrl: string, message: MessageEntry) {
+        if (!queueUrl) {
+            return;
+        }
         const params: SendMessageCommandInput = {
             QueueUrl: queueUrl,
             ...message,

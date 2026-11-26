@@ -1,6 +1,7 @@
 import dayjs from "@/utils/dayjs";
 import { BatchRequestStep } from "@microsoft/microsoft-graph-client";
 import { sqs } from "@/services/sqs";
+import { createWorkerUtils } from "@/services/graphile";
 import { ParsedMailWithSource } from "@/types";
 import { splitIntoChunks } from "@/utils/chunks";
 import { decodeMessageFromBase64, decrypt } from "@/utils/encrypt";
@@ -893,16 +894,34 @@ export const insertEmailsToDatabase = async (
 };
 
 export const publishIdsToSQS = async (ids: string[]) => {
-    const chunks = splitIntoChunks(ids, 10);
+    if (ids.length === 0) {
+        return;
+    }
 
+    if (config.aws.LINKER_SQS_URL) {
+        const chunks = splitIntoChunks(ids, 10);
+
+        await Promise.all(
+            chunks.map((chunk) =>
+                sqs.sendMessageBatch(
+                    chunk.map((id) => ({
+                        Id: id,
+                        MessageBody: { emailId: id },
+                    })),
+                    config.aws.LINKER_SQS_URL,
+                ),
+            ),
+        );
+        return;
+    }
+
+    const workerUtils = await createWorkerUtils();
     await Promise.all(
-        chunks.map((chunk) =>
-            sqs.sendMessageBatch(
-                chunk.map((id) => ({
-                    Id: id,
-                    MessageBody: { emailId: id },
-                })),
-                config.aws.LINKER_SQS_URL,
+        ids.map((id) =>
+            workerUtils.addJob(
+                "linkEmailReply",
+                { emailId: id },
+                { maxAttempts: 5 },
             ),
         ),
     );

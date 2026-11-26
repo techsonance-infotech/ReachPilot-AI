@@ -9,6 +9,7 @@ import {
     ScheduledCampaignEmailRow,
 } from "./database";
 import { sqsClient } from "@/server/services/sqs";
+import config from "@/server/config";
 import {
     ListQueuesCommand,
     GetQueueAttributesCommand,
@@ -95,6 +96,10 @@ function formatJob(row: RawGraphileJobRow): FormattedGraphileJob {
 }
 
 export async function fetchSqsQueues(): Promise<SqsQueueInfo[]> {
+    if (!config.aws.sqs.ENDPOINT && !config.aws.sqs.LAUNCH_CAMPAIGNS_QUEUE) {
+        return [];
+    }
+
     try {
         const listCommand = new ListQueuesCommand({});
         const listResponse = await sqsClient.send(listCommand);

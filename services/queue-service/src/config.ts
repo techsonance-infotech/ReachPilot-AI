@@ -29,24 +29,24 @@ function getNumber(key: string, defaultValue: number) {
     return value && !isNaN(Number(value)) ? Number(value) : defaultValue;
 }
 
-checkEnv("AWS_REGION");
+checkEnv("AWS_REGION", false);
 checkEnv("AWS_SQS_ENDPOINT", false);
 const disableLinker = !isFalsy(env.DISABLE_LINKER);
 
 if (!disableLinker) {
-    checkEnv("LINKER_AWS_SQS_URL", PROD);
+    checkEnv("LINKER_AWS_SQS_URL", false);
 }
 
 const disableFollower = !isFalsy(env.DISABLE_FOLLOWER);
 
 if (!(disableFollower && disableLinker)) {
-    checkEnv("FOLLOWER_AWS_SQS_URL", PROD);
+    checkEnv("FOLLOWER_AWS_SQS_URL", false);
 }
 
 const disableLauncher = !isFalsy(env.DISABLE_LAUNCHER);
 
 if (!disableLauncher) {
-    checkEnv("LAUNCHER_AWS_SQS_URL", PROD);
+    checkEnv("LAUNCHER_AWS_SQS_URL", false);
 }
 
 const disableESG = !isFalsy(env.DISABLE_ESG);
@@ -66,12 +66,13 @@ checkEnv("PERPLEXITY_API_KEY", PROD);
 checkEnv("LANDING_PAGE_SERVICE_URL", false);
 checkEnv("ICY_PEAS_API_KEY");
 
+const awsRegion = (env.AWS_REGION as string) || "us-east-1";
+
 const config = {
     common: {
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_LISTENER_QUEUE: env.AWS_LISTENER_QUEUE as string,
         INSTASDR_CONTACT_EMAIL: env.INSTASDR_CONTACT_EMAIL as string,
     },
@@ -88,28 +89,25 @@ const config = {
     },
     linker: {
         DISABLED: disableLinker,
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_SQS_URL: env.LINKER_AWS_SQS_URL as string,
         FOLLOWER_AWS_SQS_URL: env.FOLLOWER_AWS_SQS_URL as string,
         SYNCER_AWS_SQS_URL: env.SYNCER_AWS_SQS_URL as string,
     },
     follower: {
         DISABLED: disableFollower,
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_SQS_URL: env.FOLLOWER_AWS_SQS_URL as string,
     },
     launcher: {
         DISABLED: disableLauncher,
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_SQS_URL: env.LAUNCHER_AWS_SQS_URL as string,
     },
     syncer: {

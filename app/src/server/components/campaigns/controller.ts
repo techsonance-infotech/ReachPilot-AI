@@ -31,6 +31,7 @@ import {
     linkedinNextActionToEmailIndex,
 } from "@/common/utils/convert";
 import * as sqs from "@/server/services/sqs";
+import pg from "@/server/services/db";
 import * as db from "./database";
 import {
     AddLeadsToCampaignBody,
@@ -2698,9 +2699,7 @@ export async function launchCampaign(
     );
 
     try {
-        await sqs.sendMessage({
-            MessageBody: { campaign_id: campaign.id },
-        });
+        await enqueueCampaignLaunch(campaign.id);
     } catch (error) {
         logger.error(
             `Error adding campaign ${campaign.id} to LAUNCH_CAMPAIGNS queue`,
@@ -2716,6 +2715,20 @@ export async function launchCampaign(
         campaign_company: updatedCampaignCompany,
         seller_personas: updatedSellerPersonas,
     };
+}
+
+async function enqueueCampaignLaunch(campaignId: string) {
+    if (config.aws.sqs.LAUNCH_CAMPAIGNS_QUEUE) {
+        await sqs.sendMessage({
+            MessageBody: { campaign_id: campaignId },
+        });
+        return;
+    }
+
+    await pg.raw(
+        `SELECT graphile_worker.add_job('launchCampaign', json_build_object('campaign_id', ?::text), job_key => 'launchCampaign-' || ?::text, job_key_mode => 'unsafe_dedupe')`,
+        [campaignId, campaignId],
+    );
 }
 
 export async function launchTriggeredCampaign(
@@ -2795,9 +2808,7 @@ export async function launchTriggeredCampaign(
     );
 
     try {
-        await sqs.sendMessage({
-            MessageBody: { campaign_id: campaign.id },
-        });
+        await enqueueCampaignLaunch(campaign.id);
     } catch (error) {
         logger.error(
             `Error adding campaign ${campaign.id} to LAUNCH_CAMPAIGNS queue`,
