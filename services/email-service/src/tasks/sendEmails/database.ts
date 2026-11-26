@@ -61,7 +61,11 @@ export async function getEmailsToSendForMailbox(mailbox: MailboxRow) {
             .whereRaw("NOT (e.to_email @> ARRAY[?])", [
                 "email_not_unlocked@domain.com",
             ])
-            .where("c.status", campaignStatus.Values.Running)
+            .whereIn("c.status", [
+                campaignStatus.Values.Running,
+                campaignStatus.Values["Waiting for mailboxes"],
+                campaignStatus.Values.Draft,
+            ])
             .whereNull("cont.do_not_send_reason")
             .orderBy("e.send_at", "asc")
             .limit(100);

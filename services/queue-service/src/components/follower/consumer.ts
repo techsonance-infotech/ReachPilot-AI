@@ -12,8 +12,8 @@ export interface FollowerOptions {
 }
 
 export function start(options: FollowerOptions) {
-    if (options.DISABLED) {
-        log.info("Skipping follower");
+    if (options.DISABLED || !options.AWS_SQS_URL) {
+        log.info("Skipping follower SQS consumer (using Graphile Worker)");
         return;
     }
 

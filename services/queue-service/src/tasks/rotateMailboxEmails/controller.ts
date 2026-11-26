@@ -4,6 +4,7 @@ import { mailboxStatus } from "@instasdr/db";
 import { getSellerPersonasWithMailboxes } from "@/tasks/generateEmails/database";
 import { getMailboxStats } from "@/tasks/generateEmails/controller";
 import dayjs from "@/utils/dayjs";
+import config from "@/config";
 import { getOrCreateWorkspaceSetting } from "@/tasks/base.task";
 
 export async function getDisconnectedMailboxesForCampaign(campaignId: string) {
@@ -164,12 +165,12 @@ export async function rotateMailboxesForEmails(
 
         while (emailIndex < emails.length) {
             const startTime = dayjs()
-                .tz("America/Los_Angeles")
+                .tz(config.campaigns.timezone)
                 .add(currentDay, "day")
                 .startOf("day")
                 .toISOString();
             const endTime = dayjs()
-                .tz("America/Los_Angeles")
+                .tz(config.campaigns.timezone)
                 .add(currentDay, "day")
                 .endOf("day")
                 .toISOString();

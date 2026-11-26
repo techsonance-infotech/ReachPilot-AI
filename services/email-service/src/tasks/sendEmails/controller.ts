@@ -61,80 +61,99 @@ export async function sendEmailsForMailbox(mailbox: MailboxRow, log = logger) {
         linkTrackingUrl = `https://my.${customDomain.domain}`;
     }
 
-    const sentEmails = await sendEmails({
-        emails: emailsToSend,
-        mailbox,
-        linkTrackingUrl,
-        log,
-    });
+    try {
+        const sentEmails = await sendEmails({
+            emails: emailsToSend,
+            mailbox,
+            linkTrackingUrl,
+            log,
+        });
 
-    const emailActivityEventInserts: EmailActivityEventInsert[] = [];
-    const emailUpdates: WithId<EmailUpdate>[] = [];
+        const emailActivityEventInserts: EmailActivityEventInsert[] = [];
+        const emailUpdates: WithId<EmailUpdate>[] = [];
 
-    sentEmails.forEach((email) => {
-        if (email.status === "error") {
+        sentEmails.forEach((email) => {
+            if (email.status === "error") {
+                emailActivityEventInserts.push({
+                    type: emailActivityEventType.Values.Error,
+                    email_id: email.emailId,
+                    timestamp: dayjs().toISOString(),
+                    payload: {
+                        error: email.error,
+                    },
+                });
+                emailUpdates.push({
+                    id: email.emailId,
+                    status: emailStatus.Values.Failed,
+                    error: email.error,
+                    sentiments: pg.raw(
+                        "array_append(COALESCE(sentiments, '{}'), ?)",
+                        [emailSentiment.Values.Failed],
+                    ) as unknown as string[],
+                    sent_at: null,
+                    updated_at: dayjs().toISOString(),
+                });
+
+                return;
+            }
+
+            if (email.status === "waiting_proxy") {
+                emailUpdates.push({
+                    id: email.emailId,
+                    status: emailStatus.Values.Scheduled,
+                    sentiments: pg.raw(
+                        "array_remove(COALESCE(sentiments, '{}'), ?)",
+                        [emailSentiment.Values.Sent],
+                    ) as unknown as string[],
+                    sent_at: null,
+                    updated_at: dayjs().toISOString(),
+                });
+                return;
+            }
+
+            // Add Send activity event for successfully sent email
             emailActivityEventInserts.push({
-                type: emailActivityEventType.Values.Error,
+                type: emailActivityEventType.Values.Send,
                 email_id: email.emailId,
                 timestamp: dayjs().toISOString(),
-                payload: {
-                    error: email.error,
-                },
+                payload: {},
             });
+
             emailUpdates.push({
                 id: email.emailId,
+                sent_at: dayjs().toISOString(),
+                message_id: email.messageId,
+                headers: email.headers,
+                source: email.source,
+                updated_at: dayjs().toISOString(),
+            });
+        });
+
+        if (emailActivityEventInserts.length > 0) {
+            await insertEmailActivityEvents(emailActivityEventInserts);
+        }
+
+        if (emailUpdates.length > 0) {
+            await batchUpdate("emails", emailUpdates);
+            sendEmailsToSyncer(emailUpdates);
+        }
+    } catch (error) {
+        log.error("Unhandled error sending emails for mailbox", {
+            error,
+            mailboxId: mailbox.id,
+        });
+
+        await batchUpdate(
+            "emails",
+            emailsToSend.map((email) => ({
+                id: email.id,
                 status: emailStatus.Values.Failed,
-                error: email.error,
-                sentiments: pg.raw(
-                    "array_append(COALESCE(sentiments, '{}'), ?)",
-                    [emailSentiment.Values.Failed],
-                ) as unknown as string[],
+                error: error instanceof Error ? error.message : "Unhandled error sending email",
                 sent_at: null,
                 updated_at: dayjs().toISOString(),
-            });
-
-            return;
-        }
-
-        if (email.status === "waiting_proxy") {
-            emailUpdates.push({
-                id: email.emailId,
-                status: emailStatus.Values.Scheduled,
-                sentiments: pg.raw(
-                    "array_remove(COALESCE(sentiments, '{}'), ?)",
-                    [emailSentiment.Values.Sent],
-                ) as unknown as string[],
-                sent_at: null,
-                updated_at: dayjs().toISOString(),
-            });
-            return;
-        }
-
-        // Add Send activity event for successfully sent email
-        emailActivityEventInserts.push({
-            type: emailActivityEventType.Values.Send,
-            email_id: email.emailId,
-            timestamp: dayjs().toISOString(),
-            payload: {},
-        });
-
-        emailUpdates.push({
-            id: email.emailId,
-            sent_at: dayjs().toISOString(),
-            message_id: email.messageId,
-            headers: email.headers,
-            source: email.source,
-            updated_at: dayjs().toISOString(),
-        });
-    });
-
-    if (emailActivityEventInserts.length > 0) {
-        await insertEmailActivityEvents(emailActivityEventInserts);
-    }
-
-    if (emailUpdates.length > 0) {
-        await batchUpdate("emails", emailUpdates);
-        sendEmailsToSyncer(emailUpdates);
+            })),
+        );
+        throw error;
     }
 }
 

@@ -22,9 +22,9 @@ function checkEnv(key: string, mandatory = true): boolean {
 
 checkEnv("SYNC_CRON_SCHEDULE");
 checkEnv("SEND_CRON_SCHEDULE");
-checkEnv("AWS_REGION");
-checkEnv("LINKER_AWS_SQS_URL");
-checkEnv("LISTENER_AWS_SQS_URL");
+checkEnv("AWS_REGION", false);
+checkEnv("LINKER_AWS_SQS_URL", false);
+checkEnv("LISTENER_AWS_SQS_URL", false);
 checkEnv("AWS_SQS_ENDPOINT", false);
 checkEnv("EMAIL_SERVICE_URL");
 checkEnv("AES_SECRET");
@@ -52,7 +52,7 @@ const config = {
         SEND_SYSTEM_SCHEDULE: env.SEND_SYSTEM_CRON_SCHEDULE ?? "*/5 * * * *",
     },
     aws: {
-        REGION: env.AWS_REGION as string,
+        REGION: (env.AWS_REGION as string) || "us-east-1",
         LINKER_SQS_URL: env.LINKER_AWS_SQS_URL as string,
         SYNCER_SQS_URL: env.SYNCER_AWS_SQS_URL as string,
         LISTENER_SQS_URL: env.LISTENER_AWS_SQS_URL as string,
@@ -107,7 +107,10 @@ const config = {
             env.HTTP_EMAIL_PROXY_USERNAME || env.SOCKS5_EMAIL_PROXY_USERNAME,
         HTTP_PASSWORD:
             env.HTTP_EMAIL_PROXY_PASSWORD || env.SOCKS5_EMAIL_PROXY_PASSWORD,
-        DISABLED: env.DISABLE_EMAIL_PROXY?.toString() === "true",
+        DISABLED:
+            env.DISABLE_EMAIL_PROXY !== undefined
+                ? env.DISABLE_EMAIL_PROXY?.toString() === "true"
+                : true,
     },
     leadwarm: {
         API_KEY: env.LEADWARM_API_KEY as string,

@@ -227,7 +227,7 @@ export async function updateCampaignContacts(
 }
 
 export function getDayRange() {
-    const now = dayjs().tz("America/Los_Angeles");
+    const now = dayjs().tz(config.campaigns.timezone);
 
     const startOfToday = now
         .startOf("day")
@@ -258,7 +258,7 @@ export function getDayRange() {
 }
 
 export function isTimeOutsideOfWorkingHours(
-    time = dayjs().tz("America/Los_Angeles"),
+    time = dayjs().tz(config.campaigns.timezone),
 ): boolean {
     return (
         time.hour() < config.campaigns.startWorkingHours ||
@@ -277,7 +277,7 @@ const intervalBetweenEmailsInMinutes = 6;
  */
 export function calculateNextSendTime(
     offset: number,
-    timeReference = dayjs().tz("America/Los_Angeles"),
+    timeReference = dayjs().tz(config.campaigns.timezone),
 ): dayjs.Dayjs {
     let time = timeReference.clone();
     // Define the working hours
@@ -327,7 +327,7 @@ export function calculateNextSendTime(
 
 export function getMaxSchedulableEmailsForDay(
     maxEmailsPerMailboxPerDay: number,
-    timeReference = dayjs().tz("America/Los_Angeles"),
+    timeReference = dayjs().tz(config.campaigns.timezone),
 ): number {
     let endOfDay = timeReference
         .tz(timeReference.getTimezone())

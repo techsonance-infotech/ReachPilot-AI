@@ -3,6 +3,7 @@ import { splitIntoChunks } from "@/utils/array";
 import { supabase } from "@/services/supabase";
 import logger from "@/utils/log";
 import dayjs from "@/utils/dayjs";
+import config from "@/config";
 import { ExtendedContact } from "@/tasks/base.task";
 import pg from "@/services/db";
 
@@ -81,7 +82,7 @@ export async function getCampaignContactsForVideoGeneration(
     log = logger,
 ): Promise<ExtendedContact[]> {
     const endOfDay = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .endOf("day")
         .toISOString();
 

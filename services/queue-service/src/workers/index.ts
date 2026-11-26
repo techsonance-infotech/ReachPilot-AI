@@ -24,6 +24,11 @@ import { processWorkflowTask } from "@/tasks/processWorkflow/task";
 import { scanCompletedContactsTask } from "@/tasks/scanCompletedContacts/task";
 import { processVisitorListWorkflowTask } from "@/tasks/processVisitorListWorkflow/task";
 import { rotateMailboxEmailsTask } from "@/tasks/rotateMailboxEmails/task";
+import {
+    launchCampaignTask,
+    linkEmailReplyTask,
+    followEmailReplyTask,
+} from "@/tasks/queueBridge/task";
 import { Pool } from "pg";
 import log from "@/utils/log";
 
@@ -105,6 +110,9 @@ export async function startGraphileWorker() {
             [JobTypes.ProcessVisitorListWorkflow]:
                 processVisitorListWorkflowTask,
             [JobTypes.RotateMailboxEmails]: rotateMailboxEmailsTask,
+            [JobTypes.LaunchCampaign]: launchCampaignTask,
+            [JobTypes.LinkEmailReply]: linkEmailReplyTask,
+            [JobTypes.FollowEmailReply]: followEmailReplyTask,
         },
     });
 

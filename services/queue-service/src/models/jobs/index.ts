@@ -13,4 +13,7 @@ export enum JobTypes {
     ScanCompletedContacts = "scanCompletedContacts",
     ProcessVisitorListWorkflow = "processVisitorListWorkflow",
     RotateMailboxEmails = "rotateMailboxEmails",
+    LaunchCampaign = "launchCampaign",
+    LinkEmailReply = "linkEmailReply",
+    FollowEmailReply = "followEmailReply",
 }

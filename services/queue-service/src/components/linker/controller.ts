@@ -12,6 +12,8 @@ import { isEmailBounce } from "@/utils/email";
 import { SQSMessage } from "@/models/common";
 import { handleBouncedEmail } from "@/components/follower/controller";
 import { sqs } from "@/services/sqs";
+import { addJob } from "@/workers";
+import { JobTypes } from "@/models/jobs";
 
 async function setEmailResponseAsProcessed(
     messageId: string | undefined,
@@ -207,20 +209,22 @@ export async function linkMessage({
                     isSoftBounce: bounceResult.isSoft(),
                 });
 
-                try {
-                    await sqs.sendMessage(syncerQueueUrl, {
-                        MessageBody: { emailId: createdEmail.id },
-                    });
-                } catch (error) {
-                    log.error("Error adding email to SYNCER queue", {
-                        error,
-                        emailId: createdEmail.id,
-                        messageId,
-                        emailResponseId,
-                        service,
-                    });
+                if (syncerQueueUrl) {
+                    try {
+                        await sqs.sendMessage(syncerQueueUrl, {
+                            MessageBody: { emailId: createdEmail.id },
+                        });
+                    } catch (error) {
+                        log.error("Error adding email to SYNCER queue", {
+                            error,
+                            emailId: createdEmail.id,
+                            messageId,
+                            emailResponseId,
+                            service,
+                        });
 
-                    return false;
+                        return false;
+                    }
                 }
             } else {
                 log.warn("Couldn't find final recipient for bounce email", {
@@ -291,29 +295,39 @@ export async function linkMessage({
 
         await setEmailResponseAsProcessed(messageId, emailResponseId);
 
-        try {
-            await sqs.sendMessage(syncerQueueUrl, {
-                MessageBody: { emailId: createdEmail.id },
-            });
-        } catch (error) {
-            log.error("Error adding email to SYNCER queue", {
-                error,
-                emailId: createdEmail.id,
-                messageId,
-                emailResponseId,
-                service,
-            });
+        if (syncerQueueUrl) {
+            try {
+                await sqs.sendMessage(syncerQueueUrl, {
+                    MessageBody: { emailId: createdEmail.id },
+                });
+            } catch (error) {
+                log.error("Error adding email to SYNCER queue", {
+                    error,
+                    emailId: createdEmail.id,
+                    messageId,
+                    emailResponseId,
+                    service,
+                });
 
-            return false;
+                return false;
+            }
         }
 
         return true;
     }
 
     try {
-        await sqs.sendMessage(followerQueueUrl, {
-            MessageBody: { email_id: createdEmail.id },
-        });
+        if (followerQueueUrl) {
+            await sqs.sendMessage(followerQueueUrl, {
+                MessageBody: { email_id: createdEmail.id },
+            });
+        } else {
+            await addJob(
+                JobTypes.FollowEmailReply,
+                { email_id: createdEmail.id },
+                { maxAttempts: 5 },
+            );
+        }
     } catch (error) {
         log.error("Error adding email to FOLLOWER queue", {
             error,

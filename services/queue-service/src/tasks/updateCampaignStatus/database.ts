@@ -9,6 +9,7 @@ import {
     CampaignRow,
 } from "@instasdr/db";
 import dayjs from "@/utils/dayjs";
+import config from "@/config";
 import pg from "@/services/db";
 
 export async function getScheduledEmailCount(
@@ -54,7 +55,7 @@ export async function getSchedulableContactsCountForToday(
     log = logger,
 ): Promise<number> {
     const endOfDay = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .endOf("day")
         .toISOString();
 
@@ -90,7 +91,7 @@ export async function getSchedulableContactsCountMapForCampaigns(
     }
 
     const endOfDay = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .endOf("day")
         .toISOString();
 
@@ -129,11 +130,11 @@ export async function getEmailsForToday(
     log = logger,
 ): Promise<number> {
     const startOfDay = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .startOf("day")
         .toISOString();
     const endOfDay = dayjs()
-        .tz("America/Los_Angeles")
+        .tz(config.campaigns.timezone)
         .endOf("day")
         .toISOString();
 

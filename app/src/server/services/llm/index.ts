@@ -70,6 +70,12 @@ import {
     GenerateFAQResponsePromptInput,
     generateLinkedInFAQResponsePrompt,
     generateCompanyAndOfferPrompt,
+    getCompanyAndOfferPrompt,
+    getEventCompanyAndOfferPrompt,
+    getFreeformCompanyAndOfferPrompt,
+    getCompanyDetailsPrompt,
+    getFAQResponsePrompt,
+    normalizeMessagesForGemini,
 } from "@instasdr/prompts";
 import { ApiError, HTTP_CODES } from "@/common/models/api/ApiError";
 import {
@@ -171,8 +177,17 @@ export async function getCompanyWithCampaignOffer({
 
     let eventInformation = "";
 
+    const activeProvider = (
+        process.env.LLM_PROVIDER || "gemini"
+    ).toLowerCase();
+
     if (campaignType === campaignTypeEnum.Values.Event && url) {
-        eventInformation = await getEventInformationFromUrl(url);
+        if (activeProvider === "openai") {
+            eventInformation = await getEventInformationFromUrl(url);
+        } else {
+            // Under Gemini: fallback to crawled overview and skip 1/3 credit deduction
+            eventInformation = overview;
+        }
     }
 
     const doesCompanyDetailMatchUrl =
@@ -188,7 +203,9 @@ export async function getCompanyWithCampaignOffer({
         | FreeformCompanyAndOfferPromptInput;
 
     if (options?.freeformData) {
-        prompt = ChatPromptTemplate.fromMessages(freeformCompanyAndOfferPrompt);
+        prompt = ChatPromptTemplate.fromMessages(
+            getFreeformCompanyAndOfferPrompt(),
+        );
         data = {
             campaignContext: options.freeformData.campaignContext || "",
             targetAudience: options.freeformData.targetAudience || "",
@@ -196,7 +213,9 @@ export async function getCompanyWithCampaignOffer({
             sampleBody: options.freeformData.sampleBody || "",
         };
     } else if (campaignType === campaignTypeEnum.Values.Event) {
-        prompt = ChatPromptTemplate.fromMessages(eventCompanyAndOfferPrompt);
+        prompt = ChatPromptTemplate.fromMessages(
+            getEventCompanyAndOfferPrompt(),
+        );
         data = prepareInputForLLM(
             {
                 overview: overview || eventInformation,
@@ -208,7 +227,7 @@ export async function getCompanyWithCampaignOffer({
             { additionalKeysToOmit: ["use_in_campaigns"] as const },
         );
     } else {
-        const companyAndOfferPrompt = generateCompanyAndOfferPrompt(
+        const companyAndOfferPrompt = getCompanyAndOfferPrompt(
             Boolean(jobTitles && jobTitles.length > 0),
         );
         prompt = ChatPromptTemplate.fromMessages(companyAndOfferPrompt);
@@ -381,7 +400,7 @@ export async function generateCompanyDetails(options: CompanyDetailsForLLM) {
     }
 
     const prompt = ChatPromptTemplate.fromMessages(
-        generateCompanyDetailsPrompt,
+        getCompanyDetailsPrompt(),
     );
 
     const company = await call(prompt, llm, {
@@ -774,11 +793,8 @@ export async function generateFAQBasedResponse(options: {
     ctaUrl?: string;
     channel?: string; // Add optional channel parameter
 }): Promise<FAQBasedResponseFromLLM> {
-    // Use LinkedIn-specific prompt if channel is 'linkedin'
-    const promptTemplate =
-        options.channel === "linkedin"
-            ? generateLinkedInFAQResponsePrompt
-            : generateFAQResponsePrompt;
+    // Use channel-specific prompt
+    const promptTemplate = getFAQResponsePrompt(options.channel);
 
     const prompt = ChatPromptTemplate.fromMessages(promptTemplate);
 
@@ -810,7 +826,20 @@ export async function generateFAQBasedResponse(options: {
         prompt: await prompt.format(data),
     });
 
-    const response = await prompt.pipe(llm).invoke(data);
+    const activeProvider = (
+        process.env.LLM_PROVIDER || "gemini"
+    ).toLowerCase();
+    let response: FAQBasedResponseFromLLM;
+    if (activeProvider === "gemini") {
+        const formattedMessages = await prompt.formatMessages(data);
+        const normalizedMessages =
+            normalizeMessagesForGemini(formattedMessages);
+        response = (await llm.invoke(
+            normalizedMessages,
+        )) as FAQBasedResponseFromLLM;
+    } else {
+        response = await prompt.pipe(llm).invoke(data);
+    }
 
     // Deduct credits for LLM call (0.33 credits per call)
     deductCredits({

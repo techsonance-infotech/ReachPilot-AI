@@ -28,6 +28,7 @@ import {
   GraduationCap,
   Coins,
   BadgePercent,
+  Server,
 } from "lucide-react";
 import { WorkspaceMenu } from "../workspaces/WorkspaceMenu";
 import { useUser } from "@/client/hooks/useUser";
@@ -69,6 +70,12 @@ export const sidebarItems: SidebarItemType[] = [
     title: "Mailboxes",
     href: "/mailboxes",
     aliases: ["/mailboxes/(.*)"],
+  },
+  {
+    icon: <Server className="h-5 w-5" />,
+    title: "Queue Monitor",
+    href: "/queue",
+    aliases: ["/queue/(.*)"],
   },
 ];
 

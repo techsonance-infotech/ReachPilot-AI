@@ -49,6 +49,8 @@ import {
     generateFAQResponsePrompt,
     GenerateFAQResponsePromptInput,
     generateLinkedInFAQResponsePrompt,
+    getFAQResponsePrompt,
+    normalizeMessagesForGemini,
 } from "@instasdr/prompts";
 import EmailReplyParser from "email-reply-parser";
 import { prepareInputForLLM } from "@/utils/convert";
@@ -704,11 +706,8 @@ export async function generateFAQBasedResponse(
     workspaceId?: string,
     campaignId?: string,
 ): Promise<FAQBasedResponseFromLLM> {
-    // Use LinkedIn-specific prompt if channel is 'linkedin'
-    const promptTemplate =
-        options.channel === "linkedin"
-            ? generateLinkedInFAQResponsePrompt
-            : generateFAQResponsePrompt;
+    // Use channel-specific prompt
+    const promptTemplate = getFAQResponsePrompt(options.channel);
 
     const prompt = ChatPromptTemplate.fromMessages(promptTemplate);
 
@@ -740,7 +739,20 @@ export async function generateFAQBasedResponse(
         prompt: await prompt.format(data),
     });
 
-    const response = await prompt.pipe(llm).invoke(data);
+    const activeProvider = (
+        process.env.LLM_PROVIDER || "gemini"
+    ).toLowerCase();
+    let response: FAQBasedResponseFromLLM;
+    if (activeProvider === "gemini") {
+        const formattedMessages = await prompt.formatMessages(data);
+        const normalizedMessages =
+            normalizeMessagesForGemini(formattedMessages);
+        response = (await llm.invoke(
+            normalizedMessages,
+        )) as FAQBasedResponseFromLLM;
+    } else {
+        response = await prompt.pipe(llm).invoke(data);
+    }
 
     // Deduct credits for LLM call (0.33 credits per call)
     if (workspaceId) {

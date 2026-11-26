@@ -13,8 +13,8 @@ import config from "@/server/config";
 
 export const sqsClient = new SQSClient({
     useQueueUrlAsEndpoint: false,
-    endpoint: config.aws.sqs.ENDPOINT,
-    region: config.aws.sqs.REGION,
+    endpoint: config.aws.sqs.ENDPOINT || undefined,
+    region: config.aws.sqs.REGION || "us-east-1",
     credentials: config.env.DEV
         ? {
               accessKeyId: "test",
@@ -31,6 +31,9 @@ type MessageEntry = Omit<SendMessageRequest, "QueueUrl" | "MessageBody"> & {
 };
 
 export function sendMessageBatch(entries: BatchMessageEntries[]) {
+    if (!config.aws.sqs.LAUNCH_CAMPAIGNS_QUEUE) {
+        return Promise.resolve(undefined);
+    }
     const params: SendMessageBatchCommandInput = {
         QueueUrl: config.aws.sqs.LAUNCH_CAMPAIGNS_QUEUE,
         Entries: entries.map((entry) => ({
@@ -45,9 +48,13 @@ export function sendMessageBatch(entries: BatchMessageEntries[]) {
 }
 
 export function sendMessage(message: MessageEntry & { QueueUrl?: string }) {
+    const queueUrl = message.QueueUrl ?? config.aws.sqs.LAUNCH_CAMPAIGNS_QUEUE;
+    if (!queueUrl) {
+        return Promise.resolve(undefined);
+    }
     const params: SendMessageCommandInput = {
-        QueueUrl: config.aws.sqs.LAUNCH_CAMPAIGNS_QUEUE,
         ...message,
+        QueueUrl: queueUrl,
         MessageBody: JSON.stringify(message.MessageBody),
     };
 

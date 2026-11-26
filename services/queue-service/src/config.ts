@@ -29,30 +29,35 @@ function getNumber(key: string, defaultValue: number) {
     return value && !isNaN(Number(value)) ? Number(value) : defaultValue;
 }
 
-checkEnv("AWS_REGION");
+checkEnv("AWS_REGION", false);
 checkEnv("AWS_SQS_ENDPOINT", false);
 const disableLinker = !isFalsy(env.DISABLE_LINKER);
 
 if (!disableLinker) {
-    checkEnv("LINKER_AWS_SQS_URL", PROD);
+    checkEnv("LINKER_AWS_SQS_URL", false);
 }
 
 const disableFollower = !isFalsy(env.DISABLE_FOLLOWER);
 
 if (!(disableFollower && disableLinker)) {
-    checkEnv("FOLLOWER_AWS_SQS_URL", PROD);
+    checkEnv("FOLLOWER_AWS_SQS_URL", false);
 }
 
 const disableLauncher = !isFalsy(env.DISABLE_LAUNCHER);
 
 if (!disableLauncher) {
-    checkEnv("LAUNCHER_AWS_SQS_URL", PROD);
+    checkEnv("LAUNCHER_AWS_SQS_URL", false);
 }
 
 const disableESG = !isFalsy(env.DISABLE_ESG);
 
-checkEnv("OPENAI_API_KEY");
-checkEnv("GEMINI_API_KEY");
+const activeLlmProvider = (env.LLM_PROVIDER || "gemini").toLowerCase();
+const isGeminiProvider = activeLlmProvider === "gemini";
+const isOpenAiProvider = activeLlmProvider === "openai";
+
+checkEnv("OPENAI_API_KEY", isOpenAiProvider);
+checkEnv("GEMINI_API_KEY", isGeminiProvider);
+checkEnv("GEMINI_MODEL", isGeminiProvider);
 checkEnv("APOLLO_API_KEY");
 checkEnv("SUPABASE_URL");
 checkEnv("SUPABASE_SERVICE_ROLE_KEY");
@@ -61,12 +66,13 @@ checkEnv("PERPLEXITY_API_KEY", PROD);
 checkEnv("LANDING_PAGE_SERVICE_URL", false);
 checkEnv("ICY_PEAS_API_KEY");
 
+const awsRegion = (env.AWS_REGION as string) || "us-east-1";
+
 const config = {
     common: {
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_LISTENER_QUEUE: env.AWS_LISTENER_QUEUE as string,
         INSTASDR_CONTACT_EMAIL: env.INSTASDR_CONTACT_EMAIL as string,
     },
@@ -83,28 +89,25 @@ const config = {
     },
     linker: {
         DISABLED: disableLinker,
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_SQS_URL: env.LINKER_AWS_SQS_URL as string,
         FOLLOWER_AWS_SQS_URL: env.FOLLOWER_AWS_SQS_URL as string,
         SYNCER_AWS_SQS_URL: env.SYNCER_AWS_SQS_URL as string,
     },
     follower: {
         DISABLED: disableFollower,
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_SQS_URL: env.FOLLOWER_AWS_SQS_URL as string,
     },
     launcher: {
         DISABLED: disableLauncher,
-        AWS_REGION: env.AWS_REGION as string,
+        AWS_REGION: awsRegion,
         AWS_SQS_ENDPOINT:
-            env.AWS_SQS_ENDPOINT ??
-            `https://sqs.${env.AWS_REGION}.amazonaws.com`,
+            env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_SQS_URL: env.LAUNCHER_AWS_SQS_URL as string,
     },
     syncer: {
@@ -120,6 +123,12 @@ const config = {
     },
     gemini: {
         API_KEY: env.GEMINI_API_KEY as string,
+        MODEL: env.GEMINI_MODEL as string,
+    },
+    llm: {
+        PROVIDER: activeLlmProvider,
+        RPM_LIMIT: parseInt(env.LLM_RPM_LIMIT || "5", 10),
+        RPD_LIMIT: parseInt(env.LLM_RPD_LIMIT || "100", 10),
     },
     perplexity: {
         API_KEY: env.PERPLEXITY_API_KEY as string,
@@ -150,6 +159,7 @@ const config = {
             env.SCHEDULE_PROCESS_CAMPAIGN_SEQUENCE ?? "*/5 * * * *",
         startWorkingHours: getNumber("CAMPAIGNS_START_WORKING_HOURS", 6),
         endWorkingHours: getNumber("CAMPAIGNS_END_WORKING_HOURS", 19),
+        timezone: (env.CAMPAIGNS_TIMEZONE as string) || "Asia/Kolkata",
     },
     linkedInService: {
         URL: env.LINKED_IN_SERVICE_API_URL as string,

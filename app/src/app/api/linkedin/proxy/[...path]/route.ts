@@ -331,6 +331,19 @@ async function handleRequest(
             );
         }
 
+        if (
+            error instanceof AxiosError &&
+            (error.code === "ECONNREFUSED" || error.code === "ENOTFOUND")
+        ) {
+            return NextResponse.json(
+                {
+                    error: "LinkedIn API offline",
+                    message: `Cannot connect to LinkedIn service at ${LINKEDIN_API_URL}. Service is offline.`,
+                },
+                { status: 503 },
+            );
+        }
+
         return NextResponse.json(
             {
                 error: "Failed to proxy request to LinkedIn API",

@@ -531,3 +531,41 @@ export async function deductCredits(
         throw error;
     }
 }
+
+export async function checkHasSufficientCredits(
+    subscription: SubscriptionRow,
+    params: {
+        creditType: CreditType;
+        amount: number;
+        campaignId?: string;
+    },
+): Promise<boolean> {
+    const { creditType: _creditType, amount, campaignId } = params;
+
+    const [subscriptionCredits, subscriptionUsage, campaign] =
+        await Promise.all([
+            getSubscriptionCredits(subscription),
+            getSubscriptionUsage(subscription, _creditType),
+            campaignId ? getCampaign(campaignId) : Promise.resolve(null),
+        ]);
+
+    const availability = checkCreditAvailability(
+        _creditType,
+        amount,
+        subscriptionCredits,
+        subscriptionUsage,
+    );
+
+    if (availability.hasEnoughCredits) {
+        return true;
+    }
+
+    if (
+        availability.shouldUseBundleCredits &&
+        campaign?.auto_purchase_bundle_credit
+    ) {
+        return true;
+    }
+
+    return false;
+}

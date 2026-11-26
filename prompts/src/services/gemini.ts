@@ -6,12 +6,14 @@ import { OutputParserException } from "@langchain/core/output_parsers";
 import dotenv from "dotenv";
 import { z } from "zod";
 
+import { normalizeMessagesForGemini } from "./factory";
+
 dotenv.config();
 
 export default function modelGemini(temperature = 0.7, modelName?: string) {
     return new ChatGoogleGenerativeAI({
         apiKey: process.env.GEMINI_API_KEY,
-        model: modelName ?? "gemini-2.5-flash-lite",
+        model: modelName ?? process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite",
         temperature,
     });
 }
@@ -27,7 +29,12 @@ export async function callGemini<
     retryIndex: number = 0,
 ): Promise<Output> {
     try {
-        const result = await prompt.pipe(llm).invoke(data);
+        const formattedMessages = await prompt.formatMessages(data);
+        const normalizedMessages =
+            normalizeMessagesForGemini(formattedMessages);
+        const result = (await llm.invoke(
+            normalizedMessages,
+        )) as Output;
 
         return result;
     } catch (error) {

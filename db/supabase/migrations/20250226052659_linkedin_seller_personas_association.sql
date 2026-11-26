@@ -81,7 +81,7 @@ on "public"."linkedin_accounts"
 as permissive
 for delete
 to public
-using ((( SELECT (auth.current_workspace_id())::uuid AS current_workspace_id) = workspace_id));
+using ((( SELECT (public.current_workspace_id())::uuid AS current_workspace_id) = workspace_id));
 
 
 create policy "Enable insert for authenticated users only"
@@ -97,7 +97,7 @@ on "public"."linkedin_accounts"
 as permissive
 for select
 to public
-using ((( SELECT (auth.current_workspace_id())::uuid AS current_workspace_id) = workspace_id));
+using ((( SELECT (public.current_workspace_id())::uuid AS current_workspace_id) = workspace_id));
 
 
 create policy "Enable update only for the authenticated user"
@@ -105,7 +105,7 @@ on "public"."linkedin_accounts"
 as permissive
 for update
 to authenticated
-using ((( SELECT (auth.current_workspace_id())::uuid AS current_workspace_id) = workspace_id));
+using ((( SELECT (public.current_workspace_id())::uuid AS current_workspace_id) = workspace_id));
 
 
 

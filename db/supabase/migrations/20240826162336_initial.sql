@@ -1194,7 +1194,7 @@ ALTER TABLE ONLY "public"."workspace_users"
 ALTER TABLE ONLY "public"."workspaces"
     ADD CONSTRAINT "workspaces_owner_id_fkey" FOREIGN KEY ("owner_id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
 
-CREATE OR REPLACE FUNCTION "auth"."current_workspace_id"() RETURNS "text"
+CREATE OR REPLACE FUNCTION "public"."current_workspace_id"() RETURNS "text"
     LANGUAGE "sql" STABLE
     AS $$
   select 
@@ -1204,45 +1204,45 @@ CREATE OR REPLACE FUNCTION "auth"."current_workspace_id"() RETURNS "text"
      )::text
 $$;
 
-ALTER FUNCTION "auth"."current_workspace_id"() OWNER TO "postgres";
+ALTER FUNCTION "public"."current_workspace_id"() OWNER TO "postgres";
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."campaign_companies" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."campaign_companies" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."campaigns" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."campaigns" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."email_metrics" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."email_metrics" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."email_responses" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."email_responses" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."emails" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."emails" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."error_messages" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."error_messages" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_auth" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_auth" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_contact_lists" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_contact_lists" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_contacts" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_contacts" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_sync_log_details" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_sync_log_details" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_sync_logs" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."hubspot_sync_logs" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."imported_contacts" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."imported_contacts" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."imported_domains" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."imported_domains" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."lists" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."lists" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."mailboxes" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."mailboxes" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_auth" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_auth" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_campaign_members" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_campaign_members" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_campaigns" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_campaigns" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_sync_logs" FOR DELETE USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable delete for users based on workspace_id" ON "public"."salesforce_sync_logs" FOR DELETE USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
 CREATE POLICY "Enable insert for authenticated users only" ON "public"."campaign_companies" FOR INSERT TO "authenticated" WITH CHECK (true);
 
@@ -1284,45 +1284,45 @@ CREATE POLICY "Enable insert for authenticated users only" ON "public"."salesfor
 
 CREATE POLICY "Enable insert for authenticated users only" ON "public"."seller_personas" FOR INSERT TO "authenticated" WITH CHECK (true);
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."campaign_companies" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."campaign_companies" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."campaigns" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."campaigns" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."email_metrics" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."email_metrics" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."email_responses" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."email_responses" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."emails" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."emails" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."error_messages" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."error_messages" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_auth" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_auth" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_contact_lists" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_contact_lists" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_contacts" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_contacts" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_sync_log_details" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_sync_log_details" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_sync_logs" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."hubspot_sync_logs" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."imported_contacts" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."imported_contacts" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."imported_domains" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."imported_domains" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."lists" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."lists" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."mailboxes" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."mailboxes" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_auth" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_auth" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_campaign_members" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_campaign_members" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_campaigns" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_campaigns" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_sync_logs" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."salesforce_sync_logs" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable read for users' own items only" ON "public"."seller_personas" FOR SELECT USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable read for users' own items only" ON "public"."seller_personas" FOR SELECT USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
 CREATE POLICY "Enable select for user's workspaces" ON "public"."workspaces" TO "authenticated" USING ((EXISTS ( SELECT 1
    FROM "public"."workspace_users" "wu"
@@ -1330,33 +1330,33 @@ CREATE POLICY "Enable select for user's workspaces" ON "public"."workspaces" TO 
 
 CREATE POLICY "Enable select for users based on workspace_id" ON "public"."workspace_users" USING ((( SELECT "auth"."uid"() AS "uid") = "user_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."campaigns" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."campaigns" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."email_metrics" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."email_metrics" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_auth" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_auth" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_contact_lists" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_contact_lists" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_contacts" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_contacts" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_sync_log_details" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_sync_log_details" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_sync_logs" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."hubspot_sync_logs" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."imported_contacts" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."imported_contacts" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."imported_domains" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."imported_domains" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."lists" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."lists" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."mailboxes" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."mailboxes" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."salesforce_auth" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."salesforce_auth" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."salesforce_sync_logs" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."salesforce_sync_logs" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
-CREATE POLICY "Enable update only for the authenticated user" ON "public"."seller_personas" FOR UPDATE TO "authenticated" USING ((( SELECT ("auth"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
+CREATE POLICY "Enable update only for the authenticated user" ON "public"."seller_personas" FOR UPDATE TO "authenticated" USING ((( SELECT ("public"."current_workspace_id"())::"uuid" AS "current_workspace_id") = "workspace_id"));
 
 ALTER TABLE "public"."apollo_contacts" ENABLE ROW LEVEL SECURITY;
 
