@@ -25,7 +25,8 @@ import { EmailQAStep } from "./steps/one-click/email-qa/EmailQAStep";
 import { EventLeadsCampaignCreationStep } from "./steps/event/EventLeadsCampaignCreationStep";
 import { CampaignType } from "@instasdr/db/src/types/knex";
 import { LinkedInCampaignCreationStep } from "./steps/linkedin/LinkedInCampaignCreationStep";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { LinkedInIntentCreationStep } from "./steps/linkedin/LinkedInIntentCreationStep";
+import { isIntentCampaign, isLinkedInCampaignType } from "@instasdr/db";
 
 type CampaignCreationProps = {
   campaignId: string;
@@ -41,6 +42,10 @@ function CampaignCreationRenderer() {
   const {
     data: { campaign },
   } = useCampaignCreationContext();
+
+  if (isIntentCampaign(campaign.type)) {
+    return <LinkedInIntentCreationStep />;
+  }
 
   if (isLinkedInCampaignType(campaign.type)) {
     return <OneClickLinkedCampaignCreationRenderer />;

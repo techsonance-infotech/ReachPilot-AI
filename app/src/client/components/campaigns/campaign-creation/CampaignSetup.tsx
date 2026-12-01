@@ -11,6 +11,7 @@ import { EventLeadsCampaignCreationStep } from "./steps/event/EventLeadsCampaign
 import { ProductLeadsCampaignCreationStep } from "./steps/product/ProductLeadsCampaignCreationStep";
 import { LinkedInCampaignCreationStep } from "./steps/linkedin/LinkedInCampaignCreationStep";
 import { LinkedInLeadsCampaignCreationStep } from "./steps/linkedin/LinkedInLeadsCampaignCreationStep";
+import { LinkedInIntentCreationStep } from "./steps/linkedin/LinkedInIntentCreationStep";
 
 export function CampaignSetup() {
   return (
@@ -102,6 +103,10 @@ function CampaignCreationFirstStep() {
         campaignType={type as CampaignType.LinkedInPostEngagement}
       />
     );
+  }
+
+  if (type === campaignType.Values.LINKEDIN_INTENT_SEARCH) {
+    return <LinkedInIntentCreationStep />;
   }
 
   if (type === campaignType.Values["LinkedIn Sales Navigator"]) {

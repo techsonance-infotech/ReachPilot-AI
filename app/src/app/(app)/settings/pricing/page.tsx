@@ -239,6 +239,10 @@ export default function PricingPage() {
 
   useEffect(() => {
     const paymentStatus = searchParams?.get("payment");
+    if (!paymentStatus) {
+      return;
+    }
+
     if (paymentStatus === "success") {
       toast("Payment successful. Changes will be reflected soon. 🎉", {
         duration: 5000,
@@ -259,7 +263,10 @@ export default function PricingPage() {
     const params = new URLSearchParams(Array.from(searchParams?.entries() ?? []));
     params.delete("payment");
 
-    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    const queryString = params.toString();
+    const newUrl = queryString
+      ? `${window.location.pathname}?${queryString}`
+      : window.location.pathname;
     router.replace(newUrl);
   }, [router, searchParams]);
 

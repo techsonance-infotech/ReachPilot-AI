@@ -166,10 +166,51 @@ export const campaignType = z.enum([
     "LinkedIn Sales Navigator",
     "LinkedIn CSV Upload",
     "LinkedIn Post Engagement",
+    "LINKEDIN_INTENT_SEARCH",
 
     "Trigger-Based",
 ]);
 export type CampaignType = z.infer<typeof campaignType>;
+
+export const intentPostStatus = z.enum([
+    "NEW",
+    "REJECTED_RULE",
+    "CLASSIFIED",
+    "QUALIFIED",
+    "REJECTED_LLM",
+]);
+export type IntentPostStatus = z.infer<typeof intentPostStatus>;
+
+export const intentLeadStatus = z.enum([
+    "FOUND",
+    "QUALIFIED",
+    "APPROVED",
+    "ENRICHED",
+    "ENGAGED",
+]);
+export type IntentLeadStatus = z.infer<typeof intentLeadStatus>;
+
+export const intentEmailStatus = z.enum(["FOUND", "NOT_FOUND", "ERROR"]);
+export type IntentEmailStatus = z.infer<typeof intentEmailStatus>;
+
+export const linkedinActionType = z.enum([
+    "SEARCH",
+    "PROFILE_VIEW",
+    "COMMENT",
+    "LIKE",
+    "CONNECT",
+    "MESSAGE",
+]);
+export type LinkedinActionType = z.infer<typeof linkedinActionType>;
+
+export const linkedinActionStatus = z.enum([
+    "SUCCESS",
+    "FAILED",
+    "SKIPPED",
+    "DRY_RUN",
+    "BLOCKED_SAFETY",
+]);
+export type LinkedinActionStatus = z.infer<typeof linkedinActionStatus>;
 
 export const videoJobStatus = z.enum([
     "SUCCESS",

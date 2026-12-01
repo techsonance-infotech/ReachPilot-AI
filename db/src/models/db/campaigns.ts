@@ -15,6 +15,96 @@ import { sellerPersonaRow } from "./sellerPersonas";
 import { buyerPersona } from "./campaignCompanies";
 import { responseHandlingRule } from "./campaignResponseHandling";
 
+const sessionWindowRegex =
+    /^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/;
+
+export const intentServiceType = z.enum(["app", "web", "ai", "automation"]);
+export type IntentServiceType = z.infer<typeof intentServiceType>;
+
+export const intentStageType = z.enum([
+    "idea",
+    "pre-dev",
+    "mvp",
+    "scaling",
+    "unknown",
+]);
+export type IntentStageType = z.infer<typeof intentStageType>;
+
+export const intentRestDay = z.enum([
+    "MON",
+    "TUE",
+    "WED",
+    "THU",
+    "FRI",
+    "SAT",
+    "SUN",
+]);
+export type IntentRestDay = z.infer<typeof intentRestDay>;
+
+export const intentConfigSchema = z.object({
+    keywords: z
+        .array(z.string().trim().min(1))
+        .min(1, "At least one keyword is required"),
+    negative_keywords: z
+        .array(z.string().trim().min(1))
+        .default(["hiring", "we are hiring", "vacancy"]),
+    max_post_age_hours: z.number().int().min(1).max(24).default(24),
+    target_countries: z
+        .array(z.string().trim().min(2))
+        .min(1)
+        .default(["US", "UK", "DE", "AE"]),
+    services: z
+        .array(intentServiceType)
+        .min(1)
+        .default(["app", "web", "ai", "automation"]),
+    allowed_stages: z
+        .array(intentStageType)
+        .min(1)
+        .default(["idea", "pre-dev", "mvp"]),
+    min_confidence: z.number().int().min(0).max(100).default(75),
+    daily_search_cap: z.number().int().min(1).max(100).default(10),
+    daily_profile_view_cap: z.number().int().min(1).max(100).default(20),
+    daily_connect_cap: z.number().int().min(1).max(100).default(15),
+    daily_comment_cap: z.number().int().min(1).max(100).default(10),
+    daily_like_cap: z.number().int().min(1).max(100).default(20),
+    session_windows: z
+        .array(
+            z
+                .string()
+                .regex(
+                    sessionWindowRegex,
+                    "Session window must match HH:MM-HH:MM",
+                )
+                .refine((w) => {
+                    const [start, end] = w.split("-");
+                    return start < end;
+                }, "Session window start must be before end"),
+        )
+        .min(1, "At least one session window is required")
+        .default(["10:00-11:00", "15:00-16:00"]),
+    timezone: z.string().trim().min(1).default("Asia/Kolkata"),
+    rest_days: z
+        .array(intentRestDay)
+        .max(6, "At least one active day is required")
+        .default(["SUN"]),
+    auto_approve: z.boolean().default(false),
+    email_enabled: z.boolean().default(true),
+    email_delay_hours: z
+        .tuple([
+            z.number().int().min(0).max(168),
+            z.number().int().min(0).max(168),
+        ])
+        .refine(
+            ([min, max]) => min <= max,
+            "Min email delay must be <= max email delay",
+        )
+        .default([24, 48]),
+    engage_probability: z.number().min(0).max(1).default(0.3),
+    dry_run: z.boolean().default(true),
+});
+
+export type IntentConfig = z.infer<typeof intentConfigSchema>;
+
 export const campaignLeadsType = z
     .enum(["New", "Existing"])
     .describe(
@@ -689,6 +779,15 @@ export const campaignRow = z.object({
         .boolean()
         .default(true)
         .describe("Whether to enable email ramp-up for this campaign"),
+    intent_config: intentConfigSchema
+        .nullable()
+        .optional()
+        .describe("Configuration for LINKEDIN_INTENT_SEARCH campaigns"),
+    safety_paused_until: z
+        .string()
+        .nullable()
+        .optional()
+        .describe("Timestamp until which a safety pause remains active"),
 });
 
 export const campaignInsert = campaignRow.partial({
@@ -724,6 +823,8 @@ export const campaignInsert = campaignRow.partial({
     email_count_per_lead: true,
     day_count_between_emails: true,
     enable_email_ramp_up: true,
+    intent_config: true,
+    safety_paused_until: true,
 });
 
 export const campaignUpdate = campaignRow.partial();
@@ -763,6 +864,8 @@ export const campaignRowLightweight = campaignRow
         pause_reason: true,
         performance_tracking_enabled: true,
         metadata: true,
+        intent_config: true,
+        safety_paused_until: true,
     })
     .extend({
         seller_personas: z.array(sellerPersonaRow.pick({ id: true })),
@@ -974,4 +1077,8 @@ const LINKEDIN_CAMPAIGN_TYPES: Set<CampaignType> = new Set([
 
 export function isLinkedInCampaignType(type: CampaignType): boolean {
     return LINKEDIN_CAMPAIGN_TYPES.has(type);
+}
+
+export function isIntentCampaign(type: CampaignType): boolean {
+    return type === campaignType.Values.LINKEDIN_INTENT_SEARCH;
 }

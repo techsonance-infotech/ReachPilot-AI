@@ -35,6 +35,7 @@ import {
     EmailPromptUpdate,
     emailStatus,
     EnabledEmailPromptIds,
+    IntentConfig,
     SellerPersonaInsert,
     sellerPersonaInsert,
     SellerPersonaRow,
@@ -45,6 +46,7 @@ import {
     CampaignOrganizationInsert,
     CampaignOrganizationRow,
     CampaignContactInsert,
+    Json,
 } from "@instasdr/db";
 import { CampaignRowWithRelationships } from "@/common/models/api/campaigns/relationships";
 import {
@@ -276,6 +278,12 @@ export async function updateCampaign(
                     email_count_per_lead: campaign.email_count_per_lead,
                     day_count_between_emails: campaign.day_count_between_emails,
                     enable_email_ramp_up: campaign.enable_email_ramp_up,
+                    ...(campaign.intent_config !== undefined && {
+                        intent_config: campaign.intent_config as Json,
+                    }),
+                    ...(campaign.safety_paused_until !== undefined && {
+                        safety_paused_until: campaign.safety_paused_until,
+                    }),
                 })
                 .eq("id", campaign.id)
                 .eq("workspace_id", campaign.workspace_id)
@@ -879,17 +887,13 @@ export async function getImportedContactsCountByList(
     return count || 0;
 }
 
-export async function getAllCampaigns(
+async function runGetAllCampaignsQuery(
     workspaceId: string,
-    options?: { excludeDrafts?: boolean; lightweight?: boolean },
-): Promise<CampaignRowWithSellerPersonas[] | CampaignRowLightweight[]> {
-    const isLightweight = options?.lightweight ?? false;
-    const excludeDrafts = options?.excludeDrafts ?? false;
-
-    // Base query setup
+    excludeDrafts: boolean,
+    selectFields: (string | ReturnType<typeof pg.raw>)[],
+) {
     let query = pg("campaigns").where("campaigns.workspace_id", workspaceId);
 
-    // Exclude Draft campaigns only when explicitly requested via options
     if (excludeDrafts) {
         query = query.where(
             "campaigns.status",
@@ -898,15 +902,8 @@ export async function getAllCampaigns(
         );
     }
 
-    // Add joins and select fields based on mode
-    if (isLightweight) {
-        // Lightweight mode: no expensive JOINs, minimal fields
-        query = query.select(buildLightweightSelectFields);
-    } else {
-        query = query.select(buildFullSelectFields);
-    }
-    // Full mode: include all fields and seller_personas JOIN
-    query = query
+    return query
+        .select(selectFields)
         .leftJoin(
             "campaign_seller_personas",
             "campaigns.id",
@@ -917,14 +914,53 @@ export async function getAllCampaigns(
             "campaign_seller_personas.seller_persona_id",
             "seller_personas.id",
         )
-
         .groupBy("campaigns.id").orderByRaw(`CASE
             WHEN campaigns.status = 'Running' THEN 0
             WHEN campaigns.status = 'Draft' THEN 1
             ELSE 2
         END, campaigns.updated_at DESC`);
+}
 
-    const results = await query;
+export async function getAllCampaigns(
+    workspaceId: string,
+    options?: { excludeDrafts?: boolean; lightweight?: boolean },
+): Promise<CampaignRowWithSellerPersonas[] | CampaignRowLightweight[]> {
+    const isLightweight = options?.lightweight ?? false;
+    const excludeDrafts = options?.excludeDrafts ?? false;
+    const primaryFields = isLightweight
+        ? buildLightweightSelectFields
+        : buildFullSelectFields;
+
+    let results: unknown;
+    try {
+        results = await runGetAllCampaignsQuery(
+            workspaceId,
+            excludeDrafts,
+            primaryFields,
+        );
+    } catch (error) {
+        const pgCode = (error as { code?: string })?.code;
+        if (pgCode === "42703") {
+            // Fallback when intent_config/safety_paused_until migration has not been applied yet
+            log.warn(
+                "Missing intent columns on campaigns table; falling back to legacy select fields",
+                { workspaceId },
+            );
+            const legacyFields = primaryFields.filter(
+                (field) =>
+                    field !== "campaigns.intent_config" &&
+                    field !== "campaigns.safety_paused_until",
+            );
+            results = await runGetAllCampaignsQuery(
+                workspaceId,
+                excludeDrafts,
+                legacyFields,
+            );
+        } else {
+            throw error;
+        }
+    }
+
     const fullResults = results as unknown as (CampaignRow & {
         seller_personas: SellerPersonaRow[];
     })[];
@@ -947,6 +983,8 @@ const buildLightweightSelectFields: (string | ReturnType<typeof pg.raw>)[] = [
     "campaigns.ended_at",
     "campaigns.sending_schedule",
     "campaigns.performance_tracking_enabled",
+    "campaigns.intent_config",
+    "campaigns.safety_paused_until",
     pg.raw(`
             json_build_object(
                 'wizard',
@@ -987,6 +1025,8 @@ const buildFullSelectFields: (string | ReturnType<typeof pg.raw>)[] = [
     "campaigns.lead_info",
     "campaigns.performance_tracking_enabled",
     "campaigns.unsubscribe_type",
+    "campaigns.intent_config",
+    "campaigns.safety_paused_until",
     pg.raw(
         "json_build_object('wizard', campaigns.metadata->'wizard') as metadata",
     ),
@@ -1125,6 +1165,8 @@ export async function getCampaign(workspaceId: string, campaignId: string) {
         email_count_per_lead: data.email_count_per_lead,
         day_count_between_emails: data.day_count_between_emails,
         enable_email_ramp_up: data.enable_email_ramp_up,
+        intent_config: (data.intent_config as IntentConfig | null) ?? null,
+        safety_paused_until: data.safety_paused_until ?? null,
     } satisfies CampaignRowWithRelationships;
 
     return transformedData;

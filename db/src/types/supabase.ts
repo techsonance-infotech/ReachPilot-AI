@@ -763,6 +763,7 @@ export type Database = {
           freeform_sample_subject: string | null
           freeform_target_audience: string | null
           id: string
+          intent_config: Json | null
           intro_video_url: string | null
           is_freeform_campaign: boolean | null
           lead_count: number
@@ -774,6 +775,7 @@ export type Database = {
           performance_tracking_enabled: boolean
           pitch_video_url: string | null
           recipient_timezone: Database["public"]["Enums"]["campaign_recipient_timezone_setting"]
+          safety_paused_until: string | null
           sending_schedule: Database["public"]["Enums"]["weekday"][]
           started_at: string | null
           status: Database["public"]["Enums"]["campaign_status"]
@@ -806,6 +808,7 @@ export type Database = {
           freeform_sample_subject?: string | null
           freeform_target_audience?: string | null
           id?: string
+          intent_config?: Json | null
           intro_video_url?: string | null
           is_freeform_campaign?: boolean | null
           lead_count?: number
@@ -817,6 +820,7 @@ export type Database = {
           performance_tracking_enabled?: boolean
           pitch_video_url?: string | null
           recipient_timezone?: Database["public"]["Enums"]["campaign_recipient_timezone_setting"]
+          safety_paused_until?: string | null
           sending_schedule?: Database["public"]["Enums"]["weekday"][]
           started_at?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
@@ -849,6 +853,7 @@ export type Database = {
           freeform_sample_subject?: string | null
           freeform_target_audience?: string | null
           id?: string
+          intent_config?: Json | null
           intro_video_url?: string | null
           is_freeform_campaign?: boolean | null
           lead_count?: number
@@ -860,6 +865,7 @@ export type Database = {
           performance_tracking_enabled?: boolean
           pitch_video_url?: string | null
           recipient_timezone?: Database["public"]["Enums"]["campaign_recipient_timezone_setting"]
+          safety_paused_until?: string | null
           sending_schedule?: Database["public"]["Enums"]["weekday"][]
           started_at?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
@@ -985,6 +991,13 @@ export type Database = {
           github_url: string | null
           headline: string | null
           id: string
+          intent_email_status:
+            | Database["public"]["Enums"]["intent_email_status"]
+            | null
+          intent_reason: string | null
+          intent_status:
+            | Database["public"]["Enums"]["intent_lead_status"]
+            | null
           last_name: string | null
           linkedin_url: string | null
           name: string | null
@@ -994,6 +1007,8 @@ export type Database = {
           seniority: string | null
           source: string | null
           source_id: string | null
+          source_post_id: string | null
+          source_post_url: string | null
           state: string | null
           subdepartments: string[] | null
           timezone: string | null
@@ -1032,6 +1047,13 @@ export type Database = {
           github_url?: string | null
           headline?: string | null
           id?: string
+          intent_email_status?:
+            | Database["public"]["Enums"]["intent_email_status"]
+            | null
+          intent_reason?: string | null
+          intent_status?:
+            | Database["public"]["Enums"]["intent_lead_status"]
+            | null
           last_name?: string | null
           linkedin_url?: string | null
           name?: string | null
@@ -1041,6 +1063,8 @@ export type Database = {
           seniority?: string | null
           source?: string | null
           source_id?: string | null
+          source_post_id?: string | null
+          source_post_url?: string | null
           state?: string | null
           subdepartments?: string[] | null
           timezone?: string | null
@@ -1079,6 +1103,13 @@ export type Database = {
           github_url?: string | null
           headline?: string | null
           id?: string
+          intent_email_status?:
+            | Database["public"]["Enums"]["intent_email_status"]
+            | null
+          intent_reason?: string | null
+          intent_status?:
+            | Database["public"]["Enums"]["intent_lead_status"]
+            | null
           last_name?: string | null
           linkedin_url?: string | null
           name?: string | null
@@ -1088,6 +1119,8 @@ export type Database = {
           seniority?: string | null
           source?: string | null
           source_id?: string | null
+          source_post_id?: string | null
+          source_post_url?: string | null
           state?: string | null
           subdepartments?: string[] | null
           timezone?: string | null
@@ -3241,6 +3274,127 @@ export type Database = {
           },
         ]
       }
+      intent_classifications: {
+        Row: {
+          confidence: number
+          country: string | null
+          created_at: string
+          decision_maker: boolean
+          id: string
+          is_buyer: boolean
+          is_hiring_employee: boolean
+          is_vendor_or_bde: boolean
+          model: string
+          post_id: string
+          prompt_version: string
+          raw_response: Json | null
+          reason: string
+          service_needed: string
+          stage: string
+        }
+        Insert: {
+          confidence: number
+          country?: string | null
+          created_at?: string
+          decision_maker: boolean
+          id?: string
+          is_buyer: boolean
+          is_hiring_employee: boolean
+          is_vendor_or_bde: boolean
+          model: string
+          post_id: string
+          prompt_version: string
+          raw_response?: Json | null
+          reason: string
+          service_needed: string
+          stage: string
+        }
+        Update: {
+          confidence?: number
+          country?: string | null
+          created_at?: string
+          decision_maker?: boolean
+          id?: string
+          is_buyer?: boolean
+          is_hiring_employee?: boolean
+          is_vendor_or_bde?: boolean
+          model?: string
+          post_id?: string
+          prompt_version?: string
+          raw_response?: Json | null
+          reason?: string
+          service_needed?: string
+          stage?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intent_classifications_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: true
+            referencedRelation: "intent_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      intent_posts: {
+        Row: {
+          author_headline: string | null
+          author_name: string | null
+          author_url: string
+          campaign_id: string
+          created_at: string
+          found_by_keyword: string
+          id: string
+          post_text: string
+          post_url: string
+          post_urn: string | null
+          posted_at_est: string
+          posted_at_raw: string
+          reject_reason: string | null
+          status: Database["public"]["Enums"]["intent_post_status"]
+        }
+        Insert: {
+          author_headline?: string | null
+          author_name?: string | null
+          author_url: string
+          campaign_id: string
+          created_at?: string
+          found_by_keyword: string
+          id?: string
+          post_text: string
+          post_url: string
+          post_urn?: string | null
+          posted_at_est: string
+          posted_at_raw: string
+          reject_reason?: string | null
+          status?: Database["public"]["Enums"]["intent_post_status"]
+        }
+        Update: {
+          author_headline?: string | null
+          author_name?: string | null
+          author_url?: string
+          campaign_id?: string
+          created_at?: string
+          found_by_keyword?: string
+          id?: string
+          post_text?: string
+          post_url?: string
+          post_urn?: string | null
+          posted_at_est?: string
+          posted_at_raw?: string
+          reject_reason?: string | null
+          status?: Database["public"]["Enums"]["intent_post_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intent_posts_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       linkedin_accounts: {
         Row: {
           email: string
@@ -3290,6 +3444,60 @@ export type Database = {
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      linkedin_action_log: {
+        Row: {
+          account_id: string
+          action_type: Database["public"]["Enums"]["linkedin_action_type"]
+          campaign_id: string | null
+          created_at: string
+          error_message: string | null
+          id: string
+          idempotency_key: string | null
+          metadata: Json | null
+          status: Database["public"]["Enums"]["linkedin_action_status"]
+          target_url: string | null
+        }
+        Insert: {
+          account_id: string
+          action_type: Database["public"]["Enums"]["linkedin_action_type"]
+          campaign_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          idempotency_key?: string | null
+          metadata?: Json | null
+          status?: Database["public"]["Enums"]["linkedin_action_status"]
+          target_url?: string | null
+        }
+        Update: {
+          account_id?: string
+          action_type?: Database["public"]["Enums"]["linkedin_action_type"]
+          campaign_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          idempotency_key?: string | null
+          metadata?: Json | null
+          status?: Database["public"]["Enums"]["linkedin_action_status"]
+          target_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "linkedin_action_log_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "linkedin_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "linkedin_action_log_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
             referencedColumns: ["id"]
           },
         ]
@@ -5660,6 +5868,7 @@ export type Database = {
         | "LinkedIn CSV Upload"
         | "Trigger-Based"
         | "LinkedIn Post Engagement"
+        | "LINKEDIN_INTENT_SEARCH"
       company_sizes:
         | "1-10"
         | "11-50"
@@ -5786,6 +5995,32 @@ export type Database = {
       email_test_status: "PENDING" | "SENT" | "FAILED"
       feedback_level: "Workspace" | "Campaign" | "Buyer persona"
       generic_status: "Ready" | "Success" | "Error" | "Loading"
+      intent_email_status: "FOUND" | "NOT_FOUND" | "ERROR"
+      intent_lead_status:
+        | "FOUND"
+        | "QUALIFIED"
+        | "APPROVED"
+        | "ENRICHED"
+        | "ENGAGED"
+      intent_post_status:
+        | "NEW"
+        | "REJECTED_RULE"
+        | "CLASSIFIED"
+        | "QUALIFIED"
+        | "REJECTED_LLM"
+      linkedin_action_status:
+        | "SUCCESS"
+        | "FAILED"
+        | "SKIPPED"
+        | "DRY_RUN"
+        | "BLOCKED_SAFETY"
+      linkedin_action_type:
+        | "SEARCH"
+        | "PROFILE_VIEW"
+        | "COMMENT"
+        | "LIKE"
+        | "CONNECT"
+        | "MESSAGE"
       lead_activity_type:
         | "email_sent"
         | "email_opened"
@@ -6027,6 +6262,7 @@ export const Constants = {
         "LinkedIn CSV Upload",
         "Trigger-Based",
         "LinkedIn Post Engagement",
+        "LINKEDIN_INTENT_SEARCH",
       ],
       company_sizes: [
         "1-10",
@@ -6165,6 +6401,36 @@ export const Constants = {
       email_test_status: ["PENDING", "SENT", "FAILED"],
       feedback_level: ["Workspace", "Campaign", "Buyer persona"],
       generic_status: ["Ready", "Success", "Error", "Loading"],
+      intent_email_status: ["FOUND", "NOT_FOUND", "ERROR"],
+      intent_lead_status: [
+        "FOUND",
+        "QUALIFIED",
+        "APPROVED",
+        "ENRICHED",
+        "ENGAGED",
+      ],
+      intent_post_status: [
+        "NEW",
+        "REJECTED_RULE",
+        "CLASSIFIED",
+        "QUALIFIED",
+        "REJECTED_LLM",
+      ],
+      linkedin_action_status: [
+        "SUCCESS",
+        "FAILED",
+        "SKIPPED",
+        "DRY_RUN",
+        "BLOCKED_SAFETY",
+      ],
+      linkedin_action_type: [
+        "SEARCH",
+        "PROFILE_VIEW",
+        "COMMENT",
+        "LIKE",
+        "CONNECT",
+        "MESSAGE",
+      ],
       lead_activity_type: [
         "email_sent",
         "email_opened",

@@ -6,6 +6,7 @@ import {
     AddLeadsToCampaignBody,
     AddLeadsToCampaignResponse,
     CloneCampaignResponse,
+    CreateIntentCampaignBody,
     UpdateCampaignSellerPersonas,
 } from "@/common/models/api/campaigns/crud";
 import {
@@ -595,6 +596,19 @@ export const useAddLeadsToCampaign = () => {
                 `/campaigns/${campaignId}/leads`,
                 body,
             );
+        },
+    });
+};
+
+export const useCreateIntentCampaign = () => {
+    return useMutation({
+        mutationFn: (body: CreateIntentCampaignBody) =>
+            apiClient.post<CampaignRow, CreateIntentCampaignBody>(
+                "/campaigns",
+                body,
+            ),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["campaigns"] });
         },
     });
 };

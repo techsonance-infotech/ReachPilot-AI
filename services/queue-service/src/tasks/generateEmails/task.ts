@@ -4,6 +4,7 @@ import {
 } from "@/components/launcher/database";
 import { generateEmailsForCampaign } from "@/tasks/generateEmails/controller";
 import { task } from "@/utils/tasks";
+import { isIntentCampaign } from "@instasdr/db";
 import { z } from "zod";
 
 const generateEmailsPayload = z.object({
@@ -25,6 +26,14 @@ export const generateEmailsTask = task(
                 return;
             }
 
+            if (isIntentCampaign(campaign.type)) {
+                logger.info(
+                    "Skipping legacy generateEmailsTask for intent campaign",
+                    { campaignId: campaign.id },
+                );
+                return;
+            }
+
             await generateEmailsForCampaign(campaign, logger);
 
             return;
@@ -32,6 +41,9 @@ export const generateEmailsTask = task(
 
         const campaigns = await getAllRunningCampaigns();
         for (const campaign of campaigns) {
+            if (isIntentCampaign(campaign.type)) {
+                continue;
+            }
             await generateEmailsForCampaign(campaign, logger);
         }
     },

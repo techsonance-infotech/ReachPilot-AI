@@ -208,6 +208,11 @@ export const getCampaignSteps = (
             campaignSteps.LINKEDIN_SEQUENCE,
             campaignSteps.LAUNCH_CAMPAIGN,
         ],
+        LINKEDIN_INTENT_SEARCH: [
+            campaignSteps.CAMPAIGN_NAME,
+            campaignSteps.SENDER_PERSONAS,
+            campaignSteps.LAUNCH_CAMPAIGN,
+        ],
         "Trigger-Based": [
             campaignSteps.CAMPAIGN_NAME,
             campaignSteps.CAMPAIGN_OFFER,
@@ -366,6 +371,11 @@ export const campaignTypeConfigs: Record<
         campaignSteps.AB_TESTING,
         campaignSteps.RESPONSE_HANDLING,
         campaignSteps.LINKEDIN_SEQUENCE,
+        campaignSteps.LAUNCH_CAMPAIGN,
+    ],
+    LINKEDIN_INTENT_SEARCH: [
+        campaignSteps.CAMPAIGN_NAME,
+        campaignSteps.SENDER_PERSONAS,
         campaignSteps.LAUNCH_CAMPAIGN,
     ],
 };

@@ -42,6 +42,46 @@ export enum CampaignType {
   LinkedInCsvUpload = "LinkedIn CSV Upload",
   TriggerBased = "Trigger-Based",
   LinkedInPostEngagement = "LinkedIn Post Engagement",
+  LinkedinIntentSearch = "LINKEDIN_INTENT_SEARCH",
+}
+
+export enum IntentPostStatus {
+  New = "NEW",
+  RejectedRule = "REJECTED_RULE",
+  Classified = "CLASSIFIED",
+  Qualified = "QUALIFIED",
+  RejectedLlm = "REJECTED_LLM",
+}
+
+export enum IntentLeadStatus {
+  Found = "FOUND",
+  Qualified = "QUALIFIED",
+  Approved = "APPROVED",
+  Enriched = "ENRICHED",
+  Engaged = "ENGAGED",
+}
+
+export enum IntentEmailStatus {
+  Found = "FOUND",
+  NotFound = "NOT_FOUND",
+  Error = "ERROR",
+}
+
+export enum LinkedinActionType {
+  Search = "SEARCH",
+  ProfileView = "PROFILE_VIEW",
+  Comment = "COMMENT",
+  Like = "LIKE",
+  Connect = "CONNECT",
+  Message = "MESSAGE",
+}
+
+export enum LinkedinActionStatus {
+  Success = "SUCCESS",
+  Failed = "FAILED",
+  Skipped = "SKIPPED",
+  DryRun = "DRY_RUN",
+  BlockedSafety = "BLOCKED_SAFETY",
 }
 
 export enum CodeChallengeMethod {
@@ -512,12 +552,15 @@ export enum Table {
   HubspotSyncLogs = "hubspot_sync_logs",
   ImportedContacts = "imported_contacts",
   ImportedDomains = "imported_domains",
+  IntentClassifications = "intent_classifications",
+  IntentPosts = "intent_posts",
   Invitations = "invitations",
   LandingPageInfo = "landing_page_info",
   LeadActivities = "lead_activities",
   LeadScores = "lead_scores",
   LeadScoringRules = "lead_scoring_rules",
   LinkedinAccounts = "linkedin_accounts",
+  LinkedinActionLog = "linkedin_action_log",
   LinkedinSellerPersonas = "linkedin_seller_personas",
   Lists = "lists",
   MailboxSellerPersonas = "mailbox_seller_personas",
@@ -598,12 +641,15 @@ export type Tables = {
   "hubspot_sync_logs": HubspotSyncLogs,
   "imported_contacts": ImportedContacts,
   "imported_domains": ImportedDomains,
+  "intent_classifications": IntentClassifications,
+  "intent_posts": IntentPosts,
   "invitations": Invitations,
   "landing_page_info": LandingPageInfo,
   "lead_activities": LeadActivities,
   "lead_scores": LeadScores,
   "lead_scoring_rules": LeadScoringRules,
   "linkedin_accounts": LinkedinAccounts,
+  "linkedin_action_log": LinkedinActionLog,
   "linkedin_seller_personas": LinkedinSellerPersonas,
   "lists": Lists,
   "mailbox_seller_personas": MailboxSellerPersonas,
@@ -873,6 +919,8 @@ export type Campaigns = {
   email_count_per_lead: number;
   day_count_between_emails: number;
   enable_email_ramp_up: boolean;
+  intent_config: unknown | null;
+  safety_paused_until: Date | null;
 };
 
 export type CompanyDetails = {
@@ -937,6 +985,59 @@ export type Contacts = {
   enriched_at: Date | null;
   email_validated_at: Date | null;
   email_validation_status: unknown | null;
+  source_post_id: string | null;
+  source_post_url: string | null;
+  intent_reason: string | null;
+  intent_email_status: IntentEmailStatus | null;
+  intent_status: IntentLeadStatus | null;
+};
+
+export type IntentPosts = {
+  id: string;
+  campaign_id: string;
+  post_url: string;
+  post_urn: string | null;
+  post_text: string;
+  posted_at_raw: string;
+  posted_at_est: Date;
+  author_url: string;
+  author_name: string | null;
+  author_headline: string | null;
+  found_by_keyword: string;
+  status: IntentPostStatus;
+  reject_reason: string | null;
+  created_at: Date;
+};
+
+export type IntentClassifications = {
+  id: string;
+  post_id: string;
+  is_buyer: boolean;
+  is_hiring_employee: boolean;
+  is_vendor_or_bde: boolean;
+  stage: string;
+  service_needed: string;
+  decision_maker: boolean;
+  country: string | null;
+  confidence: number;
+  reason: string;
+  model: string;
+  prompt_version: string;
+  raw_response: unknown | null;
+  created_at: Date;
+};
+
+export type LinkedinActionLog = {
+  id: string;
+  account_id: string;
+  campaign_id: string | null;
+  action_type: LinkedinActionType;
+  target_url: string | null;
+  status: LinkedinActionStatus;
+  idempotency_key: string | null;
+  error_message: string | null;
+  metadata: unknown | null;
+  created_at: Date;
 };
 
 export type CreditUsageTransactions = {
