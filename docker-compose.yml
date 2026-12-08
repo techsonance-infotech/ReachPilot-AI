@@ -183,7 +183,7 @@ networks:
             config:
                 - subnet: 10.0.2.0/24
     default:
-        name: instasdr_network
+        name: reachpilot_network
 
 volumes:
     localstack_data:

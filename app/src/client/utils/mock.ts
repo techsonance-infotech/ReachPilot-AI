@@ -71,7 +71,7 @@ export const mockLinkedInResponse = {
             current_workspace_id: "3fdc7955-74d3-4da6-8dd0-60c1c7e0c690",
             messageCounts: 40,
             repliedCounts: 20,
-            instaSDRCampaignId: "b0f7295f-7ce4-407d-a00a-2a56940691af",
+            reachPilotCampaignId: "b0f7295f-7ce4-407d-a00a-2a56940691af",
             campaignProgress: [],
             dailyStats: {
                 "2025-05-24": {

@@ -336,7 +336,7 @@ export function OnboardingPopup() {
 
             {/* Footer */}
             <div className="mt-4 text-center text-sm text-zinc-500 flex-shrink-0">
-              5-minute walkthrough to get you started with InstaSDR.
+              5-minute walkthrough to get you started with ReachPilot AI.
             </div>
           </div>
         </div>

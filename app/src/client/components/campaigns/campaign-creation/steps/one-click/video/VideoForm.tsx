@@ -358,7 +358,7 @@ export function VideoForm({ formik, isViewOnly }: VideoFormProps) {
                       </span>
                       , the default URL is{" "}
                       <span className="font-mono text-orange-200">
-                        https://instasdr.ai/landingpageurl
+                        https://reachpilot.ai/landingpageurl
                       </span>
                       , but with custom domains it becomes{" "}
                       <span className="font-mono text-orange-200">

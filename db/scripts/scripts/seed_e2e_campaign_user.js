@@ -41,7 +41,7 @@ const user = {
 
 const companyDetails = {
     company_name: "ReachPilot-AI",
-    company_website: "https://instasdr.ai",
+    company_website: "https://reachpilot.ai",
     company_overview:
         "AI-powered sales development platform that automates outbound sales while maintaining a personal touch.",
     use_in_campaigns: true,
@@ -65,8 +65,8 @@ const companyDetails = {
         "Sales Operations",
     ],
     industries: ["B2B SaaS", "Technology", "Sales Tech", "AI Solutions"],
-    linkedin_url: "https://linkedin.com/company/instasdr",
-    twitter_url: "https://twitter.com/instasdr",
+    linkedin_url: "https://linkedin.com/company/reachpilot",
+    twitter_url: "https://twitter.com/reachpilot",
     company_address: "525 Market St, San Francisco, CA 94105",
 };
 
@@ -302,7 +302,7 @@ async function main() {
                 user.name,
                 "Senior Sales Executive",
                 "InstSDR",
-                "https://instasdr.ai",
+                "https://reachpilot.ai",
                 `<p>Best regards,<br>${user.name}<br>Senior Sales Executive<br>InstSDR</p>`,
                 `Best regards,\n${user.name}\nSenior Sales Executive\nInstSDR`,
                 workspaceId,

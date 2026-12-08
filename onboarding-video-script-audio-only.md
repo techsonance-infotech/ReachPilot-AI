@@ -22,7 +22,7 @@ Alternatively, you can follow these detailed steps: Open Gmail on your computer.
 
 Back in InstаSDR, choose your authentication method. You have two options:
 
-Option A is App Password method for personal Gmail accounts or if OAuth isn't approved. You'll need two-factor authentication enabled first. Go to your Google Account Security Settings, enable two-step verification, then visit App Passwords at https://myaccount.google.com/apppasswords. Create a new app password named "InstaSDR." Copy the sixteen-character password and enter it in InstаSDR along with your email.
+Option A is App Password method for personal Gmail accounts or if OAuth isn't approved. You'll need two-factor authentication enabled first. Go to your Google Account Security Settings, enable two-step verification, then visit App Passwords at https://myaccount.google.com/apppasswords. Create a new app password named "ReachPilot AI." Copy the sixteen-character password and enter it in InstаSDR along with your email.
 
 After clicking Connect, your mailbox will appear in the list.
 

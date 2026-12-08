@@ -69,7 +69,7 @@ export const PerformanceTrackingSection = ({
                       </span>
                       , the default URL is{" "}
                       <span className="font-mono text-blue-200">
-                        https://instasdr.ai/trackingpixel.jpg
+                        https://reachpilot.ai/trackingpixel.jpg
                       </span>
                       , but with custom domains it becomes{" "}
                       <span className="font-mono text-blue-200">

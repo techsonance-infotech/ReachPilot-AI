@@ -4,12 +4,12 @@
 -- Index for emails table - most critical for performance
 CREATE INDEX IF NOT EXISTS idx_emails_workspace_campaign_status 
 ON emails (workspace_id, campaign_id, status) 
-WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@instasdr.ai';
+WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@reachpilot.ai';
 
 -- Index for emails table with sentiments filtering
 CREATE INDEX IF NOT EXISTS idx_emails_workspace_campaign_sentiments 
 ON emails (workspace_id, campaign_id, sentiments) 
-WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@instasdr.ai';
+WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@reachpilot.ai';
 
 -- Index for email activity events with type filtering
 CREATE INDEX IF NOT EXISTS idx_email_activity_events_email_type 
@@ -37,7 +37,7 @@ ON campaigns (workspace_id, id, lead_count, account_quantity, email_count_per_le
 -- Composite index for emails with contact_id for activity metrics
 CREATE INDEX IF NOT EXISTS idx_emails_campaign_contact_status 
 ON emails (campaign_id, contact_id, status) 
-WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@instasdr.ai';
+WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@reachpilot.ai';
 
 -- Index for email activity events with email_id and type for faster lookups
 CREATE INDEX IF NOT EXISTS idx_email_activity_events_type_email 
@@ -52,22 +52,22 @@ WHERE next_action_status = 'error';
 -- Add partial index for bounced emails
 CREATE INDEX IF NOT EXISTS idx_emails_bounced 
 ON emails (campaign_id, contact_id) 
-WHERE status = 'Bounced' AND from_email != 'hello@instasdr.ai';
+WHERE status = 'Bounced' AND from_email != 'hello@reachpilot.ai';
 
 -- Add partial index for sent emails
 CREATE INDEX IF NOT EXISTS idx_emails_sent 
 ON emails (campaign_id, contact_id) 
-WHERE status = 'Sent' AND from_email != 'hello@instasdr.ai';
+WHERE status = 'Sent' AND from_email != 'hello@reachpilot.ai';
 
 -- Add partial index for scheduled emails
 CREATE INDEX IF NOT EXISTS idx_emails_scheduled 
 ON emails (campaign_id, contact_id) 
-WHERE status = 'Scheduled' AND from_email != 'hello@instasdr.ai';
+WHERE status = 'Scheduled' AND from_email != 'hello@reachpilot.ai';
 
 -- Index for email sequence number queries
 CREATE INDEX IF NOT EXISTS idx_emails_sequence_status 
 ON emails (campaign_id, contact_id, sequence_number, status) 
-WHERE status IN ('Sent', 'Bounced') AND from_email != 'hello@instasdr.ai';
+WHERE status IN ('Sent', 'Bounced') AND from_email != 'hello@reachpilot.ai';
 
 -- Additional strategic indexes for the optimized function
 -- These indexes target the most common query patterns in the optimized function
@@ -80,12 +80,12 @@ WHERE status NOT IN ('Cancelled', 'Preview');
 -- Index for contact_id lookups in activity events (most common JOIN pattern)
 CREATE INDEX IF NOT EXISTS idx_emails_contact_campaign_workspace 
 ON emails (contact_id, campaign_id, workspace_id) 
-WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@instasdr.ai';
+WHERE status NOT IN ('Cancelled', 'Preview') AND from_email != 'hello@reachpilot.ai';
 
 -- Index for the domain extraction query pattern in account stats
 CREATE INDEX IF NOT EXISTS idx_emails_workspace_sent_contact 
 ON emails (workspace_id, status, contact_id, campaign_id) 
-WHERE status = 'Sent' AND from_email != 'hello@instasdr.ai';
+WHERE status = 'Sent' AND from_email != 'hello@reachpilot.ai';
 
 -- Analyze tables to update statistics
 ANALYZE emails;

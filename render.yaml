@@ -1,9 +1,9 @@
 services:
   # ---------------------------------------------------------------------------
-  # 1. InstaSDR Web App (Next.js Frontend + Core API)
+  # 1. ReachPilot AI Web App (Next.js Frontend + Core API)
   # ---------------------------------------------------------------------------
   - type: web
-    name: instasdr-app
+    name: reachpilot-app
     branch: main
     autoDeploy: true
     runtime: docker
@@ -12,7 +12,7 @@ services:
     plan: starter
     healthCheckPath: /api/healthcheck
     envVars:
-      - fromGroup: instasdr-shared
+      - fromGroup: reachpilot-shared
       - key: PORT
         value: "3000"
       # Transaction pooler (port 6543, pgbouncer=true) for Next.js web requests
@@ -57,7 +57,7 @@ services:
       - key: EMAIL_SERVER
         value: "smtp.mailgun.org"
       - key: CONTACT_EMAIL
-        value: "hello@instasdr.ai"
+        value: "hello@reachpilot.ai"
       - key: LEADWARM_API_KEY
         sync: false
       - key: MILLION_VERIFIER_API_KEY
@@ -78,7 +78,7 @@ services:
   # IMPORTANT: Keep strictly at 1 instance to prevent duplicate cron execution.
   # ---------------------------------------------------------------------------
   - type: web
-    name: instasdr-email-service
+    name: reachpilot-email-service
     branch: main
     autoDeploy: true
     runtime: docker
@@ -88,7 +88,7 @@ services:
     numInstances: 1
     healthCheckPath: /healthcheck
     envVars:
-      - fromGroup: instasdr-shared
+      - fromGroup: reachpilot-shared
       - key: PORT
         value: "3001"
       # Session-mode pooler (port 5432 on pooler host) required for Graphile LISTEN/NOTIFY over IPv4
@@ -111,7 +111,7 @@ services:
       - key: EMAIL_SERVER
         value: "smtp.mailgun.org"
       - key: CONTACT_EMAIL
-        value: "hello@instasdr.ai"
+        value: "hello@reachpilot.ai"
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET
@@ -126,7 +126,7 @@ services:
   # Background worker: no public port or HTTP health check on Render.
   # ---------------------------------------------------------------------------
   - type: worker
-    name: instasdr-queue-service
+    name: reachpilot-queue-service
     branch: main
     autoDeploy: true
     runtime: docker
@@ -134,7 +134,7 @@ services:
     dockerContext: .
     plan: starter
     envVars:
-      - fromGroup: instasdr-shared
+      - fromGroup: reachpilot-shared
       # Session-mode pooler (port 5432 on pooler host) required for Graphile LISTEN/NOTIFY over IPv4
       - key: DATABASE_URL
         sync: false
@@ -156,14 +156,14 @@ services:
         sync: false
       - key: ICY_PEAS_API_KEY
         sync: false
-      - key: INSTASDR_CONTACT_EMAIL
-        value: "hello@instasdr.ai"
+      - key: REACHPILOT_CONTACT_EMAIL
+        value: "hello@reachpilot.ai"
 
 # -----------------------------------------------------------------------------
 # Shared Environment Group (Strictly common infrastructure credentials only)
 # -----------------------------------------------------------------------------
 envVarGroups:
-  - name: instasdr-shared
+  - name: reachpilot-shared
     envVars:
       - key: NODE_ENV
         value: "production"

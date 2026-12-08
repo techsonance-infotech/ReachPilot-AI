@@ -166,9 +166,9 @@ const initialLandingPage: LandingPageType = {
   logo_image: "https://placehold.co/150x150/black/ffffff?text=LOGO",
   logo_text: "ReachPilot-AI",
   hero_banner_image: "",
-  embed_url: "https://calendly.com/raja-instasdr/demo-2",
+  embed_url: "https://calendly.com/raja-reachpilot/demo-2",
   call_to_action_text: "Schedule a Call",
-  call_to_action_url: "https://calendly.com/raja-instasdr/demo-2",
+  call_to_action_url: "https://calendly.com/raja-reachpilot/demo-2",
 };
 
 function LandingPageSettingsForm({
@@ -911,7 +911,7 @@ function LandingPageSettingsForm({
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2 text-sm font-medium text-gray-400">
                     <BsEnvelope size={18} />
-                    <p>From: support@instasdr.ai</p>
+                    <p>From: support@reachpilot.ai</p>
                   </div>
                   <div className="flex items-center gap-2 border-l border-gray-500 pl-4 text-sm font-medium text-gray-400">
                     <BsPerson size={18} />

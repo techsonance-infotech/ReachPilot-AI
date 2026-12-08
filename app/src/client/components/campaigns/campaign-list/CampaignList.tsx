@@ -100,7 +100,7 @@ interface ActionProps {
   name?: string;
   id?: string;
   IsLiCampaign?: boolean;
-  instaSDRCampaignId?: string;
+  reachPilotCampaignId?: string;
 }
 
 interface StatusBadgeProps {
@@ -391,7 +391,7 @@ export const CampaignList = ({
     name: "",
     id: "",
     IsLiCampaign: false,
-    instaSDRCampaignId: "",
+    reachPilotCampaignId: "",
   });
   const [isCampaignAction, setIsCampaignAction] = useState(false);
   const [isStopSequenceModalOpen, setIsStopSequenceModalOpen] = useState(false);
@@ -499,7 +499,7 @@ export const CampaignList = ({
         return {
           ...data,
           campaigns: data.campaigns.map((campaign) =>
-            campaign.instaSDRCampaignId ===
+            campaign.reachPilotCampaignId ===
             "b0f7295f-7ce4-407d-a00a-2a56940691af"
               ? (mockLinkedInResponse
                   .campaigns[0] as unknown as LinkedInCampaign)
@@ -509,7 +509,7 @@ export const CampaignList = ({
       },
     });
 
-  const instaSDRCampaigns = campaigns?.length
+  const reachPilotCampaigns = campaigns?.length
     ? campaigns.map(({ id, name, type }) => ({ campaignId: id, name, type }))
     : null;
 
@@ -695,16 +695,16 @@ export const CampaignList = ({
 
   async function handleDeleteCampaign(
     campaignId: string,
-    instaSDRCampaignId: string,
+    reachPilotCampaignId: string,
   ) {
     try {
-      if (instaSDRCampaignId) {
+      if (reachPilotCampaignId) {
         const existsInSupabase = (campaigns || []).some(
-          (c) => c.id === instaSDRCampaignId,
+          (c) => c.id === reachPilotCampaignId,
         );
         await deleteLinkedInCampaign({ campaignId });
         if (existsInSupabase) {
-          await deleteCampaign(instaSDRCampaignId);
+          await deleteCampaign(reachPilotCampaignId);
         }
       } else {
         await deleteCampaign(campaignId);
@@ -732,7 +732,7 @@ export const CampaignList = ({
   function onClickDeleteLinkedInCampaign(
     campaignId: string,
     campaignName: string,
-    instaSDRCampaignId: string,
+    reachPilotCampaignId: string,
   ) {
     // Close dropdown before opening confirmation modal
     setDropdownOpen(null);
@@ -742,7 +742,7 @@ export const CampaignList = ({
       id: campaignId,
       campaignName: campaignName,
       IsLiCampaign: true,
-      instaSDRCampaignId: instaSDRCampaignId,
+      reachPilotCampaignId: reachPilotCampaignId,
     });
     setIsCampaignAction(true);
   }
@@ -1405,7 +1405,7 @@ export const CampaignList = ({
             setDropdownOpen={setDropdownOpen}
             linkedInCampaigns={linkedInCampaigns}
             areLinkedInCampaignsLoading={areLinkedInCampaignsLoading}
-            instaSDRCampaigns={instaSDRCampaigns}
+            reachPilotCampaigns={reachPilotCampaigns}
             onClickDeleteLinkedInCampaign={onClickDeleteLinkedInCampaign}
           />
         )}
@@ -1490,7 +1490,7 @@ export const CampaignList = ({
           } else if (campaignAction.type === "delete") {
             handleDeleteCampaign(
               campaignAction.id || "",
-              campaignAction.instaSDRCampaignId || "",
+              campaignAction.reachPilotCampaignId || "",
             );
           } else if (
             campaignAction.type === "pause" ||

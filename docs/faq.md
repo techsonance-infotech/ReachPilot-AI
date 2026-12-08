@@ -4,9 +4,9 @@
 > supabase start
 Stopping containers...
 
-failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_instasdr (56484cc8d3db9b56923f47cb1863c169baf89887c1f59aca918e6a875b15fde7): Bind for 0.0.0.0:54322 failed: port is already allocated
+failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_reachpilot (56484cc8d3db9b56923f47cb1863c169baf89887c1f59aca918e6a875b15fde7): Bind for 0.0.0.0:54322 failed: port is already allocated
 
-Try stopping the running project with supabase stop --project-id instasdr-db
+Try stopping the running project with supabase stop --project-id reachpilot-db
 Or configure a different db port in supabase\config.toml
 ```
 

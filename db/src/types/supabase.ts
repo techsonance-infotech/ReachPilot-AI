@@ -3743,8 +3743,8 @@ export type Database = {
           gif_email: boolean
           hubspot_integration: boolean
           id: string
-          instasdr_emails_per_month: number
-          instasdr_leads_per_month: number
+          reachpilot_emails_per_month: number
+          reachpilot_leads_per_month: number
           interval: string
           is_deprecated: boolean
           is_enterprise_plan: boolean | null
@@ -3796,8 +3796,8 @@ export type Database = {
           gif_email?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           interval?: string
           is_deprecated?: boolean
           is_enterprise_plan?: boolean | null
@@ -3849,8 +3849,8 @@ export type Database = {
           gif_email?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           interval?: string
           is_deprecated?: boolean
           is_enterprise_plan?: boolean | null
@@ -4628,8 +4628,8 @@ export type Database = {
           email_credits: number
           email_warmup_credits: number
           id: number
-          instasdr_emails_per_month: number
-          instasdr_leads_per_month: number
+          reachpilot_emails_per_month: number
+          reachpilot_leads_per_month: number
           lead_enrichment_credits: number
           lead_search_credits: number
           linkedin_campaigns: number
@@ -4660,8 +4660,8 @@ export type Database = {
           email_credits?: number
           email_warmup_credits?: number
           id?: number
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -4692,8 +4692,8 @@ export type Database = {
           email_credits?: number
           email_warmup_credits?: number
           id?: number
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -4741,8 +4741,8 @@ export type Database = {
           export_capabilities: boolean
           hubspot_integration: boolean
           id: string
-          instasdr_emails_per_month: number
-          instasdr_leads_per_month: number
+          reachpilot_emails_per_month: number
+          reachpilot_leads_per_month: number
           lead_enrichment_credits: number
           lead_search_credits: number
           linkedin_campaigns: number
@@ -4781,8 +4781,8 @@ export type Database = {
           export_capabilities?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -4821,8 +4821,8 @@ export type Database = {
           export_capabilities?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -6162,8 +6162,8 @@ export type Database = {
         | "seat_credits"
         | "linkedin_credits"
         | "uploaded_contacts_per_month"
-        | "instasdr_leads_per_month"
-        | "instasdr_emails_per_month"
+        | "reachpilot_leads_per_month"
+        | "reachpilot_emails_per_month"
         | "ab_tests"
         | "ai_research_credits"
         | "linkedin_campaigns"
@@ -6561,8 +6561,8 @@ export const Constants = {
         "seat_credits",
         "linkedin_credits",
         "uploaded_contacts_per_month",
-        "instasdr_leads_per_month",
-        "instasdr_emails_per_month",
+        "reachpilot_leads_per_month",
+        "reachpilot_emails_per_month",
         "ab_tests",
         "ai_research_credits",
         "linkedin_campaigns",

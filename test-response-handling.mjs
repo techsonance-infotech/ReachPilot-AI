@@ -32,7 +32,7 @@ const CAMPAIGN_CONTEXT = {
             benefits:
                 "By automating personalized outreach and response handling, ReachPilot-AI enables sales teams to increase booked meetings by up to 40%, reduce manual workload by 50-60%, and improve email deliverability by decreasing spam complaints by 30%.",
             cta_text: "Request a personalized demo today",
-            cta_url: "https://instasdr.ai/demo",
+            cta_url: "https://reachpilot.ai/demo",
             social_proof:
                 "ReachPilot-AI's impact is demonstrated by a 42% increase in booked meetings for TechCorp, recognition as a top innovator in sales automation by SalesTech Awards 2024, and customer-reported improvements of 30% workload reduction and 28% higher response rates at BrightSales Inc.",
         },
@@ -52,7 +52,7 @@ const CAMPAIGN_CONTEXT = {
             response_type: "other",
             custom_message: "",
             question_pattern: "",
-            research_website: "https://instasdr.ai/",
+            research_website: "https://reachpilot.ai/",
         },
     ],
 };
@@ -77,7 +77,7 @@ Best Regards,
 Raja Rao D.V,
 CXO, ReachPilot-AI
 https://www.linkedin.com/in/rajaraodv
-https://instasdr.ai
+https://reachpilot.ai
 
 2625 Foster Street, San Mateo, CA, 94403
 
@@ -93,7 +93,7 @@ If you're not interested, reply with the words "No dice" and we'll no longer ema
 Raja Rao D.V,<br>
 CXO, ReachPilot-AI<br>
 <a href="https://www.linkedin.com/in/rajaraodv">https://www.linkedin.com/in/rajaraodv</a><br>
-<a href="https://instasdr.ai">https://instasdr.ai</a></p>
+<a href="https://reachpilot.ai">https://reachpilot.ai</a></p>
 <p style="color: #888888; font-size: 14px;">2625 Foster Street, San Mateo, CA, 94403</p>
 <p style="color: #888888; margin-top: 16px; font-size: 12px;">If you're not interested, reply with the words "No dice" and we'll no longer email you.</p>
 </div>`,

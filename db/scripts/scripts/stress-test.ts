@@ -179,12 +179,12 @@ export default async function setupWorkspace({
                 background_color: "#ffffff",
                 primary_button_color: "#5ca3ff",
                 logo_image:
-                    "https://instasdr-public-videos.s3.us-east-2.amazonaws.com/afce7656-8961-4f37-94ed-10af4296b5db%2Flogo.png",
+                    "https://reachpilot-public-videos.s3.us-east-2.amazonaws.com/afce7656-8961-4f37-94ed-10af4296b5db%2Flogo.png",
                 hero_banner_image:
-                    "https://instasdr-public-videos.s3.us-east-2.amazonaws.com/afce7656-8961-4f37-94ed-10af4296b5db%2Flogo.png",
-                embed_url: "https://calendly.com/raja-instasdr/30min",
+                    "https://reachpilot-public-videos.s3.us-east-2.amazonaws.com/afce7656-8961-4f37-94ed-10af4296b5db%2Flogo.png",
+                embed_url: "https://calendly.com/raja-reachpilot/30min",
                 call_to_action_text: "Visit website",
-                call_to_action_url: "instasdr.ai",
+                call_to_action_url: "reachpilot.ai",
                 hero_subtitle: "Transform your outreach strategy",
                 hero_video_url: "https://example.com/video.mp4",
             })
@@ -1745,7 +1745,7 @@ export default async function setupWorkspace({
         const ids = campaignIds.slice(i, i + 10);
         const command = new SendMessageBatchCommand({
             QueueUrl:
-                "https://sqs.us-west-2.amazonaws.com/849371398330/instasdr-prod-launch-campaigns",
+                "https://sqs.us-west-2.amazonaws.com/849371398330/reachpilot-prod-launch-campaigns",
             // "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/launcher",
             Entries: ids.map((campaignId) => ({
                 Id: campaignId,

@@ -2,7 +2,7 @@ ReachPilot-AI Onboarding — 5‑Minute Audio Script (v2)
 
 [Tone: clear, calm, confident. Pacing: brisk but unhurried.]
 
-Welcome to InstaSDR. In the next five minutes, we’ll take you from a brand‑new account to campaign‑ready. At the top of your screen you’ll see an onboarding progress bar. We’ll move it from zero of four to four of four, together.
+Welcome to ReachPilot AI. In the next five minutes, we’ll take you from a brand‑new account to campaign‑ready. At the top of your screen you’ll see an onboarding progress bar. We’ll move it from zero of four to four of four, together.
 
 [Beat]
 
@@ -30,7 +30,7 @@ For Gmail, first ensure IMAP is enabled. Click the white button labeled “Direc
 
 Next, choose your authentication method.
 
-Option A: OAuth for Google Workspace domains. Your Google Workspace admin must approve ReachPilot-AI once per domain. In the Admin Console: Security, Access and data control, API Controls, Manage third‑party app access. Click Configure New App and enter this Client ID: 756752357642-rabneb2rf89b7ltsclovu44qds1em7vn.apps.googleusercontent.com. Choose ReachPilot-AI, select the organizational units, set access to Trusted, and save. Now click Connect with Google, sign in, and authorize InstaSDR.
+Option A: OAuth for Google Workspace domains. Your Google Workspace admin must approve ReachPilot-AI once per domain. In the Admin Console: Security, Access and data control, API Controls, Manage third‑party app access. Click Configure New App and enter this Client ID: 756752357642-rabneb2rf89b7ltsclovu44qds1em7vn.apps.googleusercontent.com. Choose ReachPilot-AI, select the organizational units, set access to Trusted, and save. Now click Connect with Google, sign in, and authorize ReachPilot AI.
 
 Option B: App Password for personal Gmail or if OAuth isn’t approved. First enable two‑step verification in your Google Account security settings. Then open App Passwords at https://myaccount.google.com/apppasswords, create a new app named “ReachPilot-AI,” copy the sixteen‑character password, and paste it into ReachPilot-AI along with your email.
 
@@ -40,7 +40,7 @@ For Outlook, click Add Mailbox and select Outlook.
 
 Option A: App Password (recommended). Enable 2‑step verification in your Microsoft Account security settings, create an app password, then paste it along with your Outlook email address.
 
-Option B: OAuth for enterprise accounts. Click Connect with Microsoft and authorize InstaSDR. Note: OAuth is convenient but does not support email warmup.
+Option B: OAuth for enterprise accounts. Click Connect with Microsoft and authorize ReachPilot AI. Note: OAuth is convenient but does not support email warmup.
 
 For Any Provider, select Any Provider to use IMAP and SMTP.
 

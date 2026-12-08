@@ -349,10 +349,10 @@ export async function cancelSubscription(
         expires_at: dayjs().add(1, "month").toISOString(),
         uploaded_contacts_per_month:
             previousPlan.uploaded_contacts_per_month * monthsLeftInSubscription,
-        instasdr_leads_per_month:
-            previousPlan.instasdr_leads_per_month * monthsLeftInSubscription,
-        instasdr_emails_per_month:
-            previousPlan.instasdr_emails_per_month * monthsLeftInSubscription,
+        reachpilot_leads_per_month:
+            previousPlan.reachpilot_leads_per_month * monthsLeftInSubscription,
+        reachpilot_emails_per_month:
+            previousPlan.reachpilot_emails_per_month * monthsLeftInSubscription,
         ab_tests: previousPlan.ab_tests * monthsLeftInSubscription,
         chat_support: previousPlan.chat_support,
         export_capabilities: previousPlan.export_capabilities,
@@ -543,8 +543,8 @@ export async function getSubscriptionCredits(
                 bundle_credits: pg.raw("COALESCE(bundle_credits, 0)"),
                 one_time_setup_credits: "one_time_setup_credits",
                 uploaded_contacts_per_month: "uploaded_contacts_per_month",
-                instasdr_leads_per_month: "instasdr_leads_per_month",
-                instasdr_emails_per_month: "instasdr_emails_per_month",
+                reachpilot_leads_per_month: "reachpilot_leads_per_month",
+                reachpilot_emails_per_month: "reachpilot_emails_per_month",
                 ab_tests: "ab_tests",
                 ai_research_credits: "ai_research_credits",
                 dedicated_ip_credits: "dedicated_ip_credits",
@@ -585,8 +585,8 @@ export async function getSubscriptionCredits(
                 bundle_credits: 0,
                 one_time_setup_credits: 0,
                 uploaded_contacts_per_month: 0,
-                instasdr_leads_per_month: 0,
-                instasdr_emails_per_month: 0,
+                reachpilot_leads_per_month: 0,
+                reachpilot_emails_per_month: 0,
                 ab_tests: 0,
                 chat_support: false,
                 export_capabilities: false,
@@ -771,8 +771,8 @@ export type PricingPlan = {
     chat_support: boolean;
     export_capabilities: boolean;
     hubspot_integration: boolean;
-    instasdr_emails_per_month: number;
-    instasdr_leads_per_month: number;
+    reachpilot_emails_per_month: number;
+    reachpilot_leads_per_month: number;
     salesforce_integration: boolean;
     uploaded_contacts_per_month: number;
     discount_annually: number;

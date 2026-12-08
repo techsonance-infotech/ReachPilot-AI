@@ -7,7 +7,7 @@ import { RunScriptOptions } from "../utils/run";
 
 // Email of the owner of the workspace
 // NOTE: This has to be an existing user (someone already signed up in the app)
-const workspaceOwnerEmail = "hello@instasdr.ai".trim();
+const workspaceOwnerEmail = "hello@reachpilot.ai".trim();
 
 // Name of the workspace to be created
 // NOTE: If an existing workspace name is used, it will be used instead of creating a new one

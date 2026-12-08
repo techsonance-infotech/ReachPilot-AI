@@ -59,7 +59,7 @@ BEGIN
         WHERE
             c.workspace_id = workspaceid
         AND
-        	e.from_email != 'hello@instasdr.ai'
+        	e.from_email != 'hello@reachpilot.ai'
         GROUP BY
             c.id, c.name, c.status;
 END;

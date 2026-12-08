@@ -1354,7 +1354,7 @@ export async function getMailboxStats(
         .from("emails")
         .select("mailbox_id")
         .in("mailbox_id", mailboxIds)
-        .neq("from_email", config.common.INSTASDR_CONTACT_EMAIL)
+        .neq("from_email", config.common.REACHPILOT_CONTACT_EMAIL)
         .or(
             [
                 `and(status.in.(Sent,Bounced),sent_at.gte.${startTime},sent_at.lte.${endTime})`,

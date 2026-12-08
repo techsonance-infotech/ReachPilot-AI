@@ -75,7 +75,7 @@ This is a monorepo with the following main folders:
 1.  Clone the repository:
 
     ```
-    git clone https://github.com/promarsal/instasdr.git
+    git clone https://github.com/promarsal/reachpilot-ai.git
     cd ReachPilot-AI
     ```
 
@@ -183,7 +183,7 @@ This is a monorepo with the following main folders:
 
         ```
         Stopping containers...
-        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_instasdr-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
+        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_reachpilot-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
 
         Try stopping the running project with supabase stop --project-id ReachPilot-AI
         ```
@@ -283,7 +283,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
 1.  Clone the repository:
 
     ```
-    git clone https://github.com/promarsal/instasdr.git
+    git clone https://github.com/promarsal/reachpilot-ai.git
     cd ReachPilot-AI
     ```
 
@@ -387,7 +387,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
 
         ```
         Stopping containers...
-        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_instasdr-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
+        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_reachpilot-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
 
         Try stopping the running project with supabase stop --project-id ReachPilot-AI
         ```
@@ -674,7 +674,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     - NOTE: If you missed any of the above steps, after clicking on the 1-click campaign button, you will see a modal showing what you've missed so you can go back and fill in the missing information
     - Go to the Campaigns page (<a href="http://localhost:3000/campaigns" target="_blank">http://localhost:3000/campaigns</a>)
     - Click on the 1-click campaign button (first button)
-    - Enter a url e.g. instasdr.ai and then click Create
+    - Enter a url e.g. reachpilot.ai and then click Create
     - After the generation is complete, you should see the campaign  
       ![image](docs/images/campaigns.png)
 
@@ -777,9 +777,9 @@ NOTE: If you're using a remote instance of Supabase, you won't be able to use Go
 There are 4 active branches:
 
 -   `main` - stable branch
--   `dev` - testing branch (<a href="https://dev.instasdr.ai" target="_blank">https://dev.instasdr.ai</a>; auto-deploying)
--   `demo` - branch for showcasing to other customers (<a href="https://demo.instasdr.ai" target="_blank">https://demo.instasdr.ai</a>; auto-deploying)
--   `prod` - production branch that has all live code, all must be perfectly working BEFORE pushing to this branch (<a href="https://app.instasdr.ai" target="_blank">https://app.instasdr.ai</a>; auto-deploying)
+-   `dev` - testing branch (<a href="https://dev.reachpilot.ai" target="_blank">https://dev.reachpilot.ai</a>; auto-deploying)
+-   `demo` - branch for showcasing to other customers (<a href="https://demo.reachpilot.ai" target="_blank">https://demo.reachpilot.ai</a>; auto-deploying)
+-   `prod` - production branch that has all live code, all must be perfectly working BEFORE pushing to this branch (<a href="https://app.reachpilot.ai" target="_blank">https://app.reachpilot.ai</a>; auto-deploying)
 
 Note: Before contributing, please read the [Additional Docs and FAQs](#additional-docs-and-faqs)
 
@@ -793,8 +793,8 @@ Note: Before contributing, please read the [Additional Docs and FAQs](#additiona
 1. Once done, push your branch to remote
     - Before pushing, make sure you've got the latest changes from `dev` by merging from `dev` to your branch and then test your feature again if there are changes
 1. Open a PR into `dev` and merge it (assuming you've checked out from `dev`)
-    - `dev` is automatically deployed to <a href="https://dev.instasdr.ai" target="_blank">https://dev.instasdr.ai</a>, the process takes about 10-15 minutes
-1. Test that the feature fully works in the `dev` environment (<a href="https://dev.instasdr.ai" target="_blank">https://dev.instasdr.ai</a>)
+    - `dev` is automatically deployed to <a href="https://dev.reachpilot.ai" target="_blank">https://dev.reachpilot.ai</a>, the process takes about 10-15 minutes
+1. Test that the feature fully works in the `dev` environment (<a href="https://dev.reachpilot.ai" target="_blank">https://dev.reachpilot.ai</a>)
     - If the feature doesn't work live, go back to your branch and fix the issue and re-merge into `dev`
 1. If the feature works, open a PR from your branch into `main` and then wait for a review & merge
 1. After the PR is merged, it will be merged into `staging` for final testing, and after that to `prod`
@@ -810,7 +810,7 @@ Note: Before contributing, please read the [Additional Docs and FAQs](#additiona
 1. Once done, push your branch to remote
     - Before pushing, make sure you've got the latest changes from `prod` by merging from `prod` to your branch and then test your feature again if there are changes
 1. Open a PR into `prod` and wait for a review
-    - `prod` is automatically deployed to <a href="https://app.instasdr.ai" target="_blank">https://app.instasdr.ai</a>, the process takes about 10-15 minutes
+    - `prod` is automatically deployed to <a href="https://app.reachpilot.ai" target="_blank">https://app.reachpilot.ai</a>, the process takes about 10-15 minutes
 1. Once merged and deployed, test the hotfix in production
 
 Note: Before contributing, please read the [Additional Docs and FAQs](#additional-docs-and-faqs)

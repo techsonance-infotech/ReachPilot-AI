@@ -42,7 +42,7 @@ const SalesforceIntegrationError = () => {
           Could not connect to Salesforce. Please try again or contact
         </Text>
         <Text className="text-lg font-bold leading-[1px]">
-          support@instasdr.ai
+          support@reachpilot.ai
         </Text>
         <Button className="mb-16 mt-4" onClick={() => signIn("salesforce")}>
           Try Again

@@ -22,8 +22,8 @@ AS $function$DECLARE
     _chat_support boolean;
     _export_capabilities boolean;
     _hubspot_integration boolean;
-    _instasdr_emails_per_month integer;
-    _instasdr_leads_per_month integer;
+    _reachpilot_emails_per_month integer;
+    _reachpilot_leads_per_month integer;
     _linkedin_credits integer;
     _salesforce_integration boolean;
     _uploaded_contacts_per_month integer;
@@ -124,8 +124,8 @@ BEGIN
                     chat_support,
                     export_capabilities,
                     hubspot_integration,
-                    instasdr_emails_per_month,
-                    instasdr_leads_per_month,
+                    reachpilot_emails_per_month,
+                    reachpilot_leads_per_month,
                     linkedin_credits,
                     salesforce_integration,
                     uploaded_contacts_per_month,
@@ -155,8 +155,8 @@ BEGIN
                     _chat_support,
                     _export_capabilities,
                     _hubspot_integration,
-                    _instasdr_emails_per_month,
-                    _instasdr_leads_per_month,
+                    _reachpilot_emails_per_month,
+                    _reachpilot_leads_per_month,
                     _linkedin_credits,
                     _salesforce_integration,
                     _uploaded_contacts_per_month,
@@ -190,8 +190,8 @@ BEGIN
                     chat_support,
                     export_capabilities,
                     hubspot_integration,
-                    instasdr_emails_per_month,
-                    instasdr_leads_per_month,
+                    reachpilot_emails_per_month,
+                    reachpilot_leads_per_month,
                     linkedin_credits,
                     salesforce_integration,
                     uploaded_contacts_per_month,
@@ -223,8 +223,8 @@ BEGIN
                     _chat_support,
                     _export_capabilities,
                     _hubspot_integration,
-                    _instasdr_emails_per_month,
-                    _instasdr_leads_per_month,
+                    _reachpilot_emails_per_month,
+                    _reachpilot_leads_per_month,
                     _linkedin_credits,
                     _salesforce_integration,
                     _uploaded_contacts_per_month,
@@ -259,7 +259,7 @@ BEGIN
         ELSE
             -- User doesn't have app access - blocked due to free email domain
             RAISE NOTICE 'User % blocked - using free email domain (provider: %)', NEW.email, NEW.raw_app_meta_data->>'provider';
-            RAISE EXCEPTION 'Only business emails are allowed to prevent spam. Contact help@instasdr.ai if you need to sign in.';
+            RAISE EXCEPTION 'Only business emails are allowed to prevent spam. Contact help@reachpilot.ai if you need to sign in.';
         END IF;
 
     EXCEPTION

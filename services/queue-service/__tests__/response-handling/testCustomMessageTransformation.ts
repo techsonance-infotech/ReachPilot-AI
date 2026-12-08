@@ -99,7 +99,7 @@ async function testCustomMessageTransformation() {
                         sellerTitle: "CEO & Founder",
                         companyContext:
                             "ReachPilot-AI - AI-powered sales automation",
-                        ctaUrl: "https://calendly.com/raja-instasdr/demo",
+                        ctaUrl: "https://calendly.com/raja-reachpilot/demo",
                     });
 
                     // Response generated successfully

@@ -83,7 +83,7 @@ stripe --version
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/promarsal/instasdr.git
+git clone https://github.com/promarsal/reachpilot-ai.git
 cd ReachPilot-AI
 ```
 

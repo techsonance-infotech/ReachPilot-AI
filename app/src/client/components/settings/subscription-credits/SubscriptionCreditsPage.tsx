@@ -332,9 +332,9 @@ export function SubscriptionCreditsPage() {
         "Flexible credits that can be used across multiple features like lead search, enrichment, videos, and AI research when one of these credits is exhausted.",
       uploaded_contacts_per_month:
         "Monthly limit for uploading contact lists. Resets monthly and controls how many contacts can be imported from CSV files.",
-      instasdr_leads_per_month:
+      reachpilot_leads_per_month:
         "Monthly limit for leads generated through ReachPilot-AI's native lead generation tools.",
-      instasdr_emails_per_month:
+      reachpilot_emails_per_month:
         "Monthly limit for emails sent through ReachPilot-AI's managed email infrastructure.",
       ab_tests:
         "Used for creating A/B tests in campaigns. Each A/B test setup consumes 1 credit. Allows testing different response variations. Deleting a test releases the credit back to your plan.",

@@ -8,9 +8,9 @@ alter table "public"."pricing_plans" add column "export_capabilities" boolean no
 
 alter table "public"."pricing_plans" add column "hubspot_integration" boolean not null default false;
 
-alter table "public"."pricing_plans" add column "instasdr_emails_per_month" integer not null default 0;
+alter table "public"."pricing_plans" add column "reachpilot_emails_per_month" integer not null default 0;
 
-alter table "public"."pricing_plans" add column "instasdr_leads_per_month" integer not null default 0;
+alter table "public"."pricing_plans" add column "reachpilot_leads_per_month" integer not null default 0;
 
 alter table "public"."pricing_plans" add column "salesforce_integration" boolean not null default false;
 
@@ -26,9 +26,9 @@ alter table "public"."subscription_credits" add column "export_capabilities" boo
 
 alter table "public"."subscription_credits" add column "hubspot_integration" boolean not null default false;
 
-alter table "public"."subscription_credits" add column "instasdr_emails_per_month" integer not null default 0;
+alter table "public"."subscription_credits" add column "reachpilot_emails_per_month" integer not null default 0;
 
-alter table "public"."subscription_credits" add column "instasdr_leads_per_month" integer not null default 0;
+alter table "public"."subscription_credits" add column "reachpilot_leads_per_month" integer not null default 0;
 
 alter table "public"."subscription_credits" add column "salesforce_integration" boolean not null default false;
 

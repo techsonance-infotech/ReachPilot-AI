@@ -156,7 +156,7 @@ const LiAccountList = ({ userId, current_workspace_id }: props) => {
         for (const campaign of campaignsToPause) {
           try {
             await pauseLinkedInCampaign({
-              campaignId: campaign.instaSDRCampaignId,
+              campaignId: campaign.reachPilotCampaignId,
               body: {
                 campaignId: campaign._id,
                 liEmail: campaign.liEmail,

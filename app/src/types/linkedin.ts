@@ -102,7 +102,7 @@ export type GenerateLinkedInCampaignBody = {
     type: string;
     prospects: string[];
     isDraftCampaign?: boolean;
-    instaSDRCampaignId: string;
+    reachPilotCampaignId: string;
     current_workspace_id: string;
     leadSearchJobId?: string;
     total_recipients: number;
@@ -273,7 +273,7 @@ export type LinkedInCampaign = {
     };
     sending_schedule: Weekday[];
     current_workspace_id: string;
-    instaSDRCampaignId: string;
+    reachPilotCampaignId: string;
     senderName: string;
     senderProfileImage: string;
     connectionCounts: number;
@@ -446,7 +446,7 @@ export type Prospect = {
         sentiment: string;
     }>;
     replySentimentStatus?: ProspectSentimentStatus;
-    messagesSentFromInstaSDR: MessageSent[];
+    messagesSentFromReachPilot: MessageSent[];
     createdAt: string;
     updatedAt: string;
     __v: number;
@@ -547,7 +547,7 @@ export interface LinkedInPromptAnalyticsResponse {
     campaign: {
         id: string;
         name: string;
-        instaSDRCampaignId: string;
+        reachPilotCampaignId: string;
     };
     summary: {
         totalPrompts: number;

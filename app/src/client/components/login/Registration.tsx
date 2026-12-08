@@ -103,7 +103,7 @@ export const Registration = () => {
           return;
         }
         if (error.code === "unexpected_failure") {
-          setError("You can't login with this email. Contact help@instasdr.ai");
+          setError("You can't login with this email. Contact help@reachpilot.ai");
           return;
         }
         setError(
@@ -308,13 +308,13 @@ export const Registration = () => {
                 <div className="text-muted-foreground pt-2 text-center text-xs">
                   By continuing, you agree to {config.appName}'s{" "}
                   <Link
-                    href="https://instasdr.ai/terms-of-service"
+                    href="https://reachpilot.ai/terms-of-service"
                     className="hover:text-primary underline">
                     Terms of Service
                   </Link>{" "}
                   and{" "}
                   <Link
-                    href="https://instasdr.ai/privacy-policy"
+                    href="https://reachpilot.ai/privacy-policy"
                     className="hover:text-primary underline">
                     Privacy Policy
                   </Link>

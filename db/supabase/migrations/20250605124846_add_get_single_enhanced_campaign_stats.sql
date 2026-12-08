@@ -59,7 +59,7 @@ BEGIN
             COUNT(DISTINCT CASE WHEN 'Positive' = ANY(e.sentiments) THEN e.id END) AS warm_replies,
             COUNT(DISTINCT e.contact_id) AS total_contacts
         FROM emails e
-        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@reachpilot.ai'
           AND e.campaign_id = campaignid
         GROUP BY e.campaign_id
     ),
@@ -75,7 +75,7 @@ BEGIN
         FROM emails e
         LEFT JOIN email_activity_events eae ON e.id = eae.email_id AND eae.type IN ('Open', 'LinkClick', 'Unsubscribe', 'VideoClick', 'VideoWatch')
         LEFT JOIN campaign_videos cv ON cv.campaign_id = e.campaign_id AND cv.contact_id = e.contact_id
-        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@reachpilot.ai'
           AND e.campaign_id = campaignid
         GROUP BY e.campaign_id
     ),

@@ -5842,7 +5842,7 @@ export const handleLinkedInResponse = async (
         }
 
         // 4. Default fallback
-        return "https://instasdr.com/book-demo";
+        return "https://reachpilot.ai/book-demo";
     };
 
     const calendlyUrl = getCtaUrl();
@@ -6097,7 +6097,7 @@ export function getEmailDetails(
     const contactDetails = `${toName(contact)} (${contact.email})`;
 
     let subject = "ReachPilot-AI - Response from a lead";
-    let bodyText = `${contactDetails} has responded to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
+    let bodyText = `${contactDetails} has responded to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
     let bodyHtml = `<p>${contactDetails} has responded to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
 
     if (
@@ -6105,7 +6105,7 @@ export function getEmailDetails(
         responseType.Values.positive_interested
     ) {
         subject = "ReachPilot-AI - Positive response from a lead";
-        bodyText = `${contactDetails} has responded positively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
+        bodyText = `${contactDetails} has responded positively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
         bodyHtml = `<p>${contactDetails} has responded positively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 
@@ -6114,7 +6114,7 @@ export function getEmailDetails(
         responseType.Values.negative_nasty_unsubscribe
     ) {
         subject = "ReachPilot-AI - Negative response from a lead";
-        bodyText = `${contactDetails} has responded negatively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
+        bodyText = `${contactDetails} has responded negatively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
         bodyHtml = `<p>${contactDetails} has responded negatively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 

@@ -164,8 +164,8 @@ export const POST = route(
                 seat_credits: newPlan.seat_credits,
                 linkedin_credits: newPlan.linkedin_credits,
                 ab_tests: newPlan.ab_tests,
-                instasdr_emails_per_month: newPlan.instasdr_emails_per_month,
-                instasdr_leads_per_month: newPlan.instasdr_leads_per_month,
+                reachpilot_emails_per_month: newPlan.reachpilot_emails_per_month,
+                reachpilot_leads_per_month: newPlan.reachpilot_leads_per_month,
                 uploaded_contacts_per_month:
                     newPlan.uploaded_contacts_per_month,
                 ai_research_credits: newPlan.ai_research_credits,

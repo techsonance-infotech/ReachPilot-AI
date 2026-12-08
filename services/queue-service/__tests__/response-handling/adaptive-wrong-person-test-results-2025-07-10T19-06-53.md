@@ -137,7 +137,7 @@ Best, Raja
 **Generated Response**:
 
 -   **Subject**: Next Steps for Business Development
--   **Body**: I appreciate you letting me know, David. Who would be the best person in your Business Development team for me to connect with regarding this partnership? If it makes sense, I’d love to discuss how ReachPilot-AI can support your goals. Feel free to book some time here: https://calendly.com/raja-instasdr/demo.
+-   **Body**: I appreciate you letting me know, David. Who would be the best person in your Business Development team for me to connect with regarding this partnership? If it makes sense, I’d love to discuss how ReachPilot-AI can support your goals. Feel free to book some time here: https://calendly.com/raja-reachpilot/demo.
 -   **Tone**: professional and helpful
 -   **Personalization**: David Kim, Global Systems
 

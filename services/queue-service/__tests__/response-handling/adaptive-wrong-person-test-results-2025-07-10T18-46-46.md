@@ -40,7 +40,7 @@ Generated on: 2025-07-10T18:46:46.449Z
 
 Thanks for pointing me to Matt! I’d love to connect with him about potential technology partnerships. Could you share his contact information or help facilitate an introduction?
 
-Looking forward to it! Feel free to book some time here if that works: https://calendly.com/raja-instasdr/demo.
+Looking forward to it! Feel free to book some time here if that works: https://calendly.com/raja-reachpilot/demo.
 
 Best, Raja
 
@@ -73,7 +73,7 @@ Best, Raja
 
 Thanks for pointing me in the right direction! Could you share the best way to connect with your VP of Business Development? I’d love to discuss potential partnerships with them.
 
-Feel free to book some time here if that’s easier: https://calendly.com/raja-instasdr/demo.
+Feel free to book some time here if that’s easier: https://calendly.com/raja-reachpilot/demo.
 
 Looking forward to hearing from you!
 
@@ -108,7 +108,7 @@ Best, Raja
 
 Thanks for pointing me in the right direction! I’ll reach out to partnerships@acme.com. If you have any specific contacts there that you recommend I connect with, please let me know.
 
-If you’d like to chat further about how ReachPilot-AI can support Acme Corp, feel free to book some time here: https://calendly.com/raja-instasdr/demo.
+If you’d like to chat further about how ReachPilot-AI can support Acme Corp, feel free to book some time here: https://calendly.com/raja-reachpilot/demo.
 
 Looking forward to it!
 
@@ -141,7 +141,7 @@ Best, Raja
 **Generated Response**:
 
 -   **Subject**: Connecting with Your Business Development Team
--   **Body**: I appreciate you letting me know, David. Who would be the best person in your Business Development team for me to connect with regarding this partnership? I’d love to have a chat and explore how we can work together. Feel free to book some time here: https://calendly.com/raja-instasdr/demo.
+-   **Body**: I appreciate you letting me know, David. Who would be the best person in your Business Development team for me to connect with regarding this partnership? I’d love to have a chat and explore how we can work together. Feel free to book some time here: https://calendly.com/raja-reachpilot/demo.
 -   **Tone**: professional and helpful
 -   **Personalization**: David Kim, Global Systems
 
@@ -171,7 +171,7 @@ Best, Raja
 
 Thanks for the heads up! Could you please share the best contact in your IT department for this integration discussion? I’d love to connect with them directly.
 
-Feel free to book some time here if that’s easier: https://calendly.com/raja-instasdr/demo.
+Feel free to book some time here if that’s easier: https://calendly.com/raja-reachpilot/demo.
 
 Looking forward to your reply!
 
@@ -206,7 +206,7 @@ Best, Raja
 
 Thanks for the heads-up! Could you let me know who the best person in your Procurement team would be to connect with regarding this partnership? I’d love to discuss how ReachPilot-AI can add value to your sales process.
 
-Feel free to book some time here if that helps: https://calendly.com/raja-instasdr/demo.
+Feel free to book some time here if that helps: https://calendly.com/raja-reachpilot/demo.
 
 Looking forward to your reply!
 
@@ -243,7 +243,7 @@ Best, Raja
 
 I appreciate you letting me know! Could you point me to the best person to connect with regarding this type of partnership discussion?
 
-Feel free to book some time here if you’d like to chat further: https://calendly.com/raja-instasdr/demo.
+Feel free to book some time here if you’d like to chat further: https://calendly.com/raja-reachpilot/demo.
 
 Thanks! Raja
 
@@ -276,7 +276,7 @@ Thanks! Raja
 
 Thanks for letting me know! Could you point me to the best person to connect with regarding partnership discussions? I’d really appreciate your help.
 
-If you’d like to chat further, feel free to book some time here: https://calendly.com/raja-instasdr/demo.
+If you’d like to chat further, feel free to book some time here: https://calendly.com/raja-reachpilot/demo.
 
 Looking forward to your reply!
 
@@ -311,7 +311,7 @@ Best, Raja
 
 I appreciate you letting me know! Could you point me to the best person to connect with regarding this type of partnership discussion?
 
-Feel free to book some time here if you’d like to chat further: https://calendly.com/raja-instasdr/demo.
+Feel free to book some time here if you’d like to chat further: https://calendly.com/raja-reachpilot/demo.
 
 Thanks! Raja
 
@@ -346,7 +346,7 @@ Thanks! Raja
 
 Thanks for the heads-up! Who would be the best person to connect with regarding partnership discussions? I’d love to reach out to your CMO directly.
 
-If it helps, feel free to book some time here: https://calendly.com/raja-instasdr/demo.
+If it helps, feel free to book some time here: https://calendly.com/raja-reachpilot/demo.
 
 Looking forward to your reply!
 
@@ -381,7 +381,7 @@ Best, Raja
 
 Thanks for the heads-up! Could you let me know who the best person to connect with for strategic partnerships would be? I’d love to reach out and discuss how we can collaborate.
 
-Feel free to book some time here if you’d like to chat further: https://calendly.com/raja-instasdr/demo.
+Feel free to book some time here if you’d like to chat further: https://calendly.com/raja-reachpilot/demo.
 
 Looking forward to your reply!
 

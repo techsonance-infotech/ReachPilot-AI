@@ -43,7 +43,7 @@ export async function getEmailMetricsBetweenDates({
                 FROM emails e
                 INNER JOIN campaigns c ON c.id = e.campaign_id
                 WHERE e.workspace_id = ?
-                  AND e.from_email != 'hello@instasdr.ai'
+                  AND e.from_email != 'hello@reachpilot.ai'
                   AND e.status IN ('Sent', 'Bounced')
                   AND e.sent_at >= ?
                   AND e.sent_at <= ?

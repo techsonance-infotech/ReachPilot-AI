@@ -264,7 +264,7 @@ export function LinkedInMessageList({
                   <div>
                     {/* Message preview */}
                     {(() => {
-                      // Get the most recent message from either replyMessage or messagesSentFromInstaSDR
+                      // Get the most recent message from either replyMessage or messagesSentFromReachPilot
                       let messagePreview = "";
 
                       if (
@@ -276,12 +276,12 @@ export function LinkedInMessageList({
                             prospect.replyMessage.length - 1
                           ].message;
                       } else if (
-                        prospect.messagesSentFromInstaSDR &&
-                        prospect.messagesSentFromInstaSDR.length > 0
+                        prospect.messagesSentFromReachPilot &&
+                        prospect.messagesSentFromReachPilot.length > 0
                       ) {
                         messagePreview =
-                          prospect.messagesSentFromInstaSDR[
-                            prospect.messagesSentFromInstaSDR.length - 1
+                          prospect.messagesSentFromReachPilot[
+                            prospect.messagesSentFromReachPilot.length - 1
                           ].message || "";
                       }
 

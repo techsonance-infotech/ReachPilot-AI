@@ -68,7 +68,7 @@ BEGIN
         FROM
             campaigns c
         LEFT JOIN
-            emails e ON e.campaign_id = c.id AND from_email != 'hello@instasdr.ai'
+            emails e ON e.campaign_id = c.id AND from_email != 'hello@reachpilot.ai'
         LEFT JOIN
             unique_events ue ON ue.email_id = e.id AND ue.row_num = 1
         WHERE

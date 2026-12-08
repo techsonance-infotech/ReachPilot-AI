@@ -1279,7 +1279,7 @@ export default function LeadDetailsPage() {
                         (p: Prospect) => p.linkedInUrl === lead?.linkedin_url,
                       );
                     const messages =
-                      linkedInProspect?.messagesSentFromInstaSDR || [];
+                      linkedInProspect?.messagesSentFromReachPilot || [];
 
                     const linkedInStats = [
                       {
@@ -1466,7 +1466,7 @@ export default function LeadDetailsPage() {
                             (total, prospect) => {
                               return (
                                 total +
-                                (prospect.messagesSentFromInstaSDR?.length || 0)
+                                (prospect.messagesSentFromReachPilot?.length || 0)
                               );
                             },
                             0,
@@ -1558,7 +1558,7 @@ export default function LeadDetailsPage() {
                             campaign?: {
                               prospects?: Array<{
                                 linkedInUrl: string;
-                                messagesSentFromInstaSDR?: Array<{
+                                messagesSentFromReachPilot?: Array<{
                                   _id: string;
                                   time: string;
                                   message?: string;
@@ -1583,8 +1583,8 @@ export default function LeadDetailsPage() {
                       }> = [];
 
                       // Add LinkedIn activities
-                      if (matchingProspect?.messagesSentFromInstaSDR) {
-                        matchingProspect.messagesSentFromInstaSDR.forEach(
+                      if (matchingProspect?.messagesSentFromReachPilot) {
+                        matchingProspect.messagesSentFromReachPilot.forEach(
                           (activity) => {
                             linkedInActivities.push({
                               id: activity._id,

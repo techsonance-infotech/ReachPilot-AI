@@ -59,7 +59,7 @@ export async function lookupGravatarProfile(
         const res = await axios.get<GravatarApiResponse>(url, {
             timeout: 4_000,
             headers: {
-                "User-Agent": "InstaSDRLeadBot/1.0",
+                "User-Agent": "ReachPilotLeadBot/1.0",
                 Accept: "application/json",
             },
             validateStatus: (status) => status < 500,
@@ -104,7 +104,7 @@ export async function lookupGithubUserByEmail(
 
     const headers: Record<string, string> = {
         Accept: "application/vnd.github+json",
-        "User-Agent": "InstaSDRLeadBot/1.0",
+        "User-Agent": "ReachPilotLeadBot/1.0",
     };
     const token = process.env.GITHUB_TOKEN?.trim();
     if (token) {

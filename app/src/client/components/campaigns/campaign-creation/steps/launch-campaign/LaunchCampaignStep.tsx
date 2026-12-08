@@ -254,7 +254,7 @@ const LaunchCampaignStep = () => {
             ?.linkedin_account_type || "custom",
         prospects: [],
         current_workspace_id: user?.user?.app_metadata?.current_workspace_id,
-        instaSDRCampaignId: campaign.id,
+        reachPilotCampaignId: campaign.id,
         total_recipients: formik.values.leadCount,
         excludeLeadsFromCampaignIds: formik.values.excludeLeadsFromCampaignIds,
         workflowId:
@@ -392,7 +392,7 @@ const LaunchCampaignStep = () => {
               : "custom",
           prospects: [],
           current_workspace_id: user?.user?.app_metadata?.current_workspace_id,
-          instaSDRCampaignId: campaign.id,
+          reachPilotCampaignId: campaign.id,
           leadSearchJobId: leadSearchJobId,
           total_recipients: formik.values.leadCount,
           excludeLeadsFromCampaignIds:
@@ -455,7 +455,7 @@ const LaunchCampaignStep = () => {
             campaign.seller_personas[0]?.linkedin_accounts?.[0]
               ?.linkedin_account_type || "custom",
           current_workspace_id: user?.user?.app_metadata?.current_workspace_id,
-          instaSDRCampaignId: campaign.id,
+          reachPilotCampaignId: campaign.id,
           total_recipients: formik.values.leadCount,
           excludeLeadsFromCampaignIds:
             formik.values.excludeLeadsFromCampaignIds,

@@ -171,7 +171,7 @@ Best regards,
 Pro Tier User
 Senior Solutions Engineer
 ReachPilot-AI
-https://instasdr.ai
+https://reachpilot.ai
 
 If you're not interested, reply with "No dice" and we'll remove you from our list.`,
             body_html: `<div>
@@ -185,7 +185,7 @@ If you're not interested, reply with "No dice" and we'll remove you from our lis
 Pro Tier User<br>
 Senior Solutions Engineer<br>
 ReachPilot-AI<br>
-<a href="https://instasdr.ai">https://instasdr.ai</a></p>
+<a href="https://reachpilot.ai">https://reachpilot.ai</a></p>
 <p><small>If you're not interested, reply with "No dice" and we'll remove you from our list.</small></p>
 </div>`,
             from_email: mailbox_email,

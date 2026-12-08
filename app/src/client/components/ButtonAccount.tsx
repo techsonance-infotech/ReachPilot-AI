@@ -18,7 +18,7 @@ const ButtonAccount = () => {
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     Cookies.remove("linkedinToken");
-    window.location.href = "https://instasdr.ai";
+    window.location.href = "https://reachpilot.ai";
   };
 
   return (

@@ -1355,7 +1355,7 @@ export const Unibox = () => {
             prospects={linkedinCampaignEmails.prospects}
             onProspectClick={handleProspectClick}
             campaign={linkedinCampaignEmails.campaigns?.find(
-              (c) => c.instaSDRCampaignId === id,
+              (c) => c.reachPilotCampaignId === id,
             )}
             selectedProspectId={selectedLinkedInProspect?._id}
           />

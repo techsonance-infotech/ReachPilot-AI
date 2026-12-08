@@ -22,7 +22,7 @@ function validateUrl(url) {
     }
 
     // Add domain whitelist - only allow your own domain
-    const allowedDomains = ["instasdr.ai"];
+    const allowedDomains = ["reachpilot.ai"];
     if (!allowedDomains.some((domain) => urlObj.hostname.includes(domain))) {
       throw new Error("Domain not in allowlist");
     }
@@ -142,9 +142,9 @@ export async function getServerSideProps(context) {
   }
 
   // Validate base URL to prevent SSRF
-  const baseUrl = process.env.INSTASDR_APP_URL;
+  const baseUrl = process.env.REACHPILOT_APP_URL;
   if (!baseUrl || !validateUrl(baseUrl)) {
-    console.error("Invalid or missing INSTASDR_APP_URL environment variable");
+    console.error("Invalid or missing REACHPILOT_APP_URL environment variable");
     return {
       notFound: true,
     };

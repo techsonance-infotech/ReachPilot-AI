@@ -483,7 +483,7 @@ async function createNotifyEmailForWorkspaceOwner(
                 mailbox_id: lastSentEmailInSequence.mailbox_id,
                 contact_id: contact.id,
                 campaign_id: email.campaign_id,
-                from_email: config.common.INSTASDR_CONTACT_EMAIL,
+                from_email: config.common.REACHPILOT_CONTACT_EMAIL,
                 to_email: [campaignOwnerEmail],
                 subject,
                 body_text: bodyText,
@@ -623,7 +623,7 @@ export async function followMessage(message: SQSMessage): Promise<boolean> {
                     index === 0
                         ? ("initial_message" as const)
                         : ("follow_up" as const),
-                sender: threadEmail.from_email.includes("@instasdr.com")
+                sender: threadEmail.from_email.includes("@reachpilot.ai")
                     ? ("company" as const)
                     : ("prospect" as const),
                 content: threadEmail.body_text || threadEmail.body_html || "",
@@ -1103,7 +1103,7 @@ export async function followMessage(message: SQSMessage): Promise<boolean> {
             }
 
             // 4. Default fallback
-            return "https://instasdr.com/book-demo";
+            return "https://reachpilot.ai/book-demo";
         };
 
         const ctaUrl = getCtaUrl();
@@ -1316,7 +1316,7 @@ export function getEmailDetails(
     const contactDetails = `${toName(contact)} (${contact.email})`;
 
     let subject = "ReachPilot-AI - Response from a lead";
-    let bodyText = `${contactDetails} has responded to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
+    let bodyText = `${contactDetails} has responded to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
     let bodyHtml = `<p>${contactDetails} has responded to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
 
     if (
@@ -1324,7 +1324,7 @@ export function getEmailDetails(
         responseType.Values.positive_interested
     ) {
         subject = "ReachPilot-AI - Positive response from a lead";
-        bodyText = `${contactDetails} has responded positively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
+        bodyText = `${contactDetails} has responded positively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
         bodyHtml = `<p>${contactDetails} has responded positively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 
@@ -1333,7 +1333,7 @@ export function getEmailDetails(
         responseType.Values.negative_nasty_unsubscribe
     ) {
         subject = "ReachPilot-AI - Negative response from a lead";
-        bodyText = `${contactDetails} has responded negatively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
+        bodyText = `${contactDetails} has responded negatively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
         bodyHtml = `<p>${contactDetails} has responded negatively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 
@@ -1346,7 +1346,7 @@ export function getEmailDetails(
             responseType.Values.question_not_matched
     ) {
         subject = "ReachPilot-AI - Question from a lead";
-        bodyText = `${contactDetails} has responded with a question to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
+        bodyText = `${contactDetails} has responded with a question to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
         bodyHtml = `<p>${contactDetails} has responded with a question to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 

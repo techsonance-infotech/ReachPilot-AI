@@ -66,7 +66,7 @@ checkEnv("GEMINI_MODEL", isGeminiProvider);
 checkEnv("APOLLO_API_KEY");
 checkEnv("SUPABASE_URL");
 checkEnv("SUPABASE_SERVICE_ROLE_KEY");
-checkEnv("INSTASDR_CONTACT_EMAIL");
+checkEnv("REACHPILOT_CONTACT_EMAIL");
 checkEnv("PERPLEXITY_API_KEY", PROD);
 checkEnv("LANDING_PAGE_SERVICE_URL", false);
 checkEnv("ICY_PEAS_API_KEY");
@@ -79,7 +79,7 @@ const config = {
         AWS_SQS_ENDPOINT:
             env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_LISTENER_QUEUE: env.AWS_LISTENER_QUEUE as string,
-        INSTASDR_CONTACT_EMAIL: env.INSTASDR_CONTACT_EMAIL as string,
+        REACHPILOT_CONTACT_EMAIL: env.REACHPILOT_CONTACT_EMAIL as string,
     },
     db: {
         URL: env.DATABASE_URL as string,

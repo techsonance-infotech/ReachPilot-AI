@@ -149,8 +149,8 @@ export enum CreditType {
   SeatCredits = "seat_credits",
   LinkedinCredits = "linkedin_credits",
   UploadedContactsPerMonth = "uploaded_contacts_per_month",
-  InstasdrLeadsPerMonth = "instasdr_leads_per_month",
-  InstasdrEmailsPerMonth = "instasdr_emails_per_month",
+  ReachpilotLeadsPerMonth = "reachpilot_leads_per_month",
+  ReachpilotEmailsPerMonth = "reachpilot_emails_per_month",
   AbTests = "ab_tests",
   AiResearchCredits = "ai_research_credits",
   LinkedinCampaigns = "linkedin_campaigns",
@@ -1681,8 +1681,8 @@ export type PricingPlans = {
   chat_support: boolean;
   export_capabilities: boolean;
   hubspot_integration: boolean;
-  instasdr_emails_per_month: number;
-  instasdr_leads_per_month: number;
+  reachpilot_emails_per_month: number;
+  reachpilot_leads_per_month: number;
   salesforce_integration: boolean;
   uploaded_contacts_per_month: number;
   discount_annually: number;
@@ -1938,8 +1938,8 @@ export type SubscriptionCreditUsages = {
   ab_tests: number;
   campaign_credits: number;
   email_credits: number;
-  instasdr_emails_per_month: number;
-  instasdr_leads_per_month: number;
+  reachpilot_emails_per_month: number;
+  reachpilot_leads_per_month: number;
   linkedin_credits: number;
   seat_credits: number;
   uploaded_contacts_per_month: number;
@@ -1978,8 +1978,8 @@ export type SubscriptionCredits = {
   chat_support: boolean | null;
   export_capabilities: boolean;
   hubspot_integration: boolean;
-  instasdr_emails_per_month: number;
-  instasdr_leads_per_month: number;
+  reachpilot_emails_per_month: number;
+  reachpilot_leads_per_month: number;
   salesforce_integration: boolean;
   uploaded_contacts_per_month: number;
   ai_research_credits: number;

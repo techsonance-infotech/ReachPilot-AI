@@ -108,7 +108,7 @@ export function LinkedInMessageView({
   };
 
   const allMessages = [
-    ...prospect.messagesSentFromInstaSDR
+    ...prospect.messagesSentFromReachPilot
       .filter(
         (p) =>
           p.action !== "follow" &&

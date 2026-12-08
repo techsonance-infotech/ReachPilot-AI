@@ -1120,7 +1120,7 @@ export async function getEmailsViaIcyPeas(
 
     const bulkRequest: IcyPeasBulkSearchRequest = {
         task: "email-search",
-        name: `instasdr-${Date.now()}`,
+        name: `reachpilot-${Date.now()}`,
         data: dataRows,
     };
 

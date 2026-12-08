@@ -517,7 +517,7 @@ export const LinkedInRegistration = () => {
                 <p className="text-muted-foreground mt-3 inline-block w-full text-center text-xs">
                   By continuing, you agree to {config.appName}&apos;s <br />
                   <Link
-                    href="https://instasdr.ai/terms-of-service"
+                    href="https://reachpilot.ai/terms-of-service"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline underline">
@@ -525,7 +525,7 @@ export const LinkedInRegistration = () => {
                   </Link>{" "}
                   and{" "}
                   <Link
-                    href="https://instasdr.ai/privacy-policy"
+                    href="https://reachpilot.ai/privacy-policy"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline underline">
@@ -533,7 +533,7 @@ export const LinkedInRegistration = () => {
                   </Link>{" "}
                   and{" "}
                   <Link
-                    href="https://instasdr.ai/linkedin-terms"
+                    href="https://reachpilot.ai/linkedin-terms"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline underline">

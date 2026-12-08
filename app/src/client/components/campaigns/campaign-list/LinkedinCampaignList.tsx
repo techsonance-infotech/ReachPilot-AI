@@ -51,13 +51,13 @@ type LinkedInCampaignProps = {
   setDropdownOpen: (isOpen: string | null) => void;
   areLinkedInCampaignsLoading: boolean;
   linkedInCampaigns: LinkedInCampaignResponse;
-  instaSDRCampaigns:
+  reachPilotCampaigns:
     | { campaignId?: string; name?: string; type?: string }[]
     | null;
   onClickDeleteLinkedInCampaign: (
     campaignId: string,
     campaignName: string,
-    instaSDRCampaignId: string,
+    reachPilotCampaignId: string,
   ) => void;
 };
 
@@ -66,7 +66,7 @@ const LinkedinCampaignList = ({
   setDropdownOpen,
   linkedInCampaigns,
   areLinkedInCampaignsLoading,
-  instaSDRCampaigns,
+  reachPilotCampaigns,
   onClickDeleteLinkedInCampaign,
 }: LinkedInCampaignProps) => {
   const router = useRouter();
@@ -192,11 +192,11 @@ const LinkedinCampaignList = ({
   }
   async function handleCloneCampaign(campaign: LinkedInCampaign) {
     try {
-      const instaSDRCamp = instaSDRCampaigns?.find(
+      const reachPilotCamp = reachPilotCampaigns?.find(
         ({ name }) => name == campaign.campaignName,
       );
-      if (instaSDRCamp && instaSDRCamp.campaignId) {
-        const clonedCampaign = await cloneCampaign(instaSDRCamp?.campaignId);
+      if (reachPilotCamp && reachPilotCamp.campaignId) {
+        const clonedCampaign = await cloneCampaign(reachPilotCamp?.campaignId);
         const prospects = [] as string[];
         if (clonedCampaign) {
           clonedCampaign?.campaign_company?.buyer_personas?.forEach(
@@ -229,7 +229,7 @@ const LinkedinCampaignList = ({
           current_workspace_id: user?.user?.app_metadata?.current_workspace_id,
           isDraftCampaign: true,
           campaign_company: clonedCampaign?.campaign_company,
-          instaSDRCampaignId: clonedCampaign.id,
+          reachPilotCampaignId: clonedCampaign.id,
           total_recipients: clonedCampaign.lead_count,
           excludeLeadsFromCampaignIds:
             clonedCampaign.exclude_leads_from_campaign_ids,
@@ -265,9 +265,9 @@ const LinkedinCampaignList = ({
       : toast.success("Campaign paused");
   };
 
-  const getCampaignType = (instaSDRCampaignId: string) => {
-    const campaign = instaSDRCampaigns?.find(
-      (camp) => camp.campaignId === instaSDRCampaignId,
+  const getCampaignType = (reachPilotCampaignId: string) => {
+    const campaign = reachPilotCampaigns?.find(
+      (camp) => camp.campaignId === reachPilotCampaignId,
     );
     return campaign?.type || "LinkedIn";
   };
@@ -302,7 +302,7 @@ const LinkedinCampaignList = ({
                       {campaign.campaignName}
                     </h3>
                     <TypeBadge
-                      type={getCampaignType(campaign.instaSDRCampaignId)}
+                      type={getCampaignType(campaign.reachPilotCampaignId)}
                       platform="LinkedIn"
                     />
                     <LiCampaignStatusBadge status={campaign.status} />
@@ -310,7 +310,7 @@ const LinkedinCampaignList = ({
                   <div className="flex space-x-2">
                     <Tooltip content="View detailed stats">
                       <Link
-                        href={`/linkedin-campaign-detailed-stats/${campaign.instaSDRCampaignId}`}>
+                        href={`/linkedin-campaign-detailed-stats/${campaign.reachPilotCampaignId}`}>
                         <Button
                           variant="default"
                           className="h-8 border border-zinc-700 bg-black text-white hover:bg-zinc-800">
@@ -322,7 +322,7 @@ const LinkedinCampaignList = ({
                     {campaign.status !== LinkedInCampaignStatus.DRAFT && (
                       <Tooltip content="View Messages">
                         <Link
-                          href={`/unibox?id=${campaign?.instaSDRCampaignId}&type=campaign&campaign_type=LinkedIn&page=0&page_size=20`}>
+                          href={`/unibox?id=${campaign?.reachPilotCampaignId}&type=campaign&campaign_type=LinkedIn&page=0&page_size=20`}>
                           <Button variant="outline" className="h-8">
                             <EnvelopeIcon className="sh-4 w-4" />
                           </Button>
@@ -345,7 +345,7 @@ const LinkedinCampaignList = ({
                             className="h-8"
                             onClick={() => {
                               onPauseAndStartLiCampaign(
-                                campaign.instaSDRCampaignId,
+                                campaign.reachPilotCampaignId,
                                 campaign.status,
                                 campaign.campaignName,
                                 campaign.liEmail,
@@ -365,7 +365,7 @@ const LinkedinCampaignList = ({
                       user.canEdit && (
                         <Tooltip content="Edit campaign">
                           <Link
-                            href={`/campaigns/${campaign.instaSDRCampaignId}/campaign-offer`}>
+                            href={`/campaigns/${campaign.reachPilotCampaignId}/campaign-offer`}>
                             <Button variant="outline" className="h-8">
                               <Edit className="h-4 w-4" />
                             </Button>
@@ -389,7 +389,7 @@ const LinkedinCampaignList = ({
                             className="text-primary flex cursor-pointer items-center px-3 py-2 text-sm text-zinc-400 hover:!bg-white/5 hover:!text-zinc-200"
                             asChild>
                             <Link
-                              href={`/campaigns/${campaign.instaSDRCampaignId}/campaign-offer`}>
+                              href={`/campaigns/${campaign.reachPilotCampaignId}/campaign-offer`}>
                               <Eye className="mr-2 h-5 w-5" />
                               View
                             </Link>
@@ -413,7 +413,7 @@ const LinkedinCampaignList = ({
                                 onClickDeleteLinkedInCampaign(
                                   campaign._id,
                                   campaign.campaignName,
-                                  campaign.instaSDRCampaignId,
+                                  campaign.reachPilotCampaignId,
                                 );
                               }}>
                               <Trash className="mr-2 h-5 w-5" />
@@ -433,12 +433,12 @@ const LinkedinCampaignList = ({
                       isLoading={areLinkedInCampaignsLoading}
                       value={sentMessageCount ?? "N/A"}
                       helpText="Total successfully sent messages to recipients"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Sent"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -448,12 +448,12 @@ const LinkedinCampaignList = ({
                       isPercentage
                       value={rates?.acceptanceRate ?? "N/A"}
                       helpText="percentage of successfully sent LinkedIn connection requests that were accepted by recipients."
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Accepted Rate"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -463,12 +463,12 @@ const LinkedinCampaignList = ({
                       value={rates?.positiveResponseRate ?? "N/A"}
                       isPercentage
                       helpText="Percentage of LinkedIn messages that received a positive reply from recipients"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="+Ve Replies Rate"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -478,12 +478,12 @@ const LinkedinCampaignList = ({
                       value={rates?.negativeResponseRate ?? "N/A"}
                       isPercentage
                       helpText="Percentage of LinkedIn messages that received a negative reply from recipients"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="-Ve replies Rate"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -493,12 +493,12 @@ const LinkedinCampaignList = ({
                       isPercentage
                       value={rates?.noResponseRate ?? "N/A"}
                       helpText="Percentage of LinkedIn messages that did not receive any response from recipients"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="No Replies Rate"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -508,12 +508,12 @@ const LinkedinCampaignList = ({
                       isPercentage
                       value={rates?.errorRate ?? "N/A"}
                       helpText="percentage of LinkedIn messages or connection requests that failed to be delivered successfully."
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Error Rate"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
                   </div>
@@ -525,12 +525,12 @@ const LinkedinCampaignList = ({
                       label="Awaiting"
                       value={recipients_awaiting_connection_request ?? "N/A"}
                       helpText="Total number of LinkedIn connection requests that are scheduled to be sent but have not yet been delivered to the recipients"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Waiting"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -539,12 +539,12 @@ const LinkedinCampaignList = ({
                       label="Accepted"
                       value={connections_accepted ?? "N/A"}
                       helpText="Total number of connection request accepted by recipients."
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Accepted"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -553,12 +553,12 @@ const LinkedinCampaignList = ({
                       label="Positive replies"
                       value={positive_responses ?? "N/A"}
                       helpText="Total number of positive replies by recipients"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Positive replies"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -567,12 +567,12 @@ const LinkedinCampaignList = ({
                       label="Negative replies"
                       value={negative_responses ?? "N/A"}
                       helpText="Total number of negative replies by recipients"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Negative replies"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -581,12 +581,12 @@ const LinkedinCampaignList = ({
                       label="Not Accepted"
                       value={not_accepted ?? "N/A"}
                       helpText="Total number of leads that has not accepted connection requests"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Not Accepted"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
 
@@ -595,12 +595,12 @@ const LinkedinCampaignList = ({
                       label="Total Errors"
                       value={totalErrors ?? "N/A"}
                       helpText="Total number of messages/connect request that bounced due to a temporary error or a permanent error"
-                      campaignId={campaign.instaSDRCampaignId}
+                      campaignId={campaign.reachPilotCampaignId}
                       campaignType="linkedin"
                       metricType="Total Errors"
                       campaignName={campaign.campaignName}
                       actualCampaignType={getCampaignType(
-                        campaign.instaSDRCampaignId,
+                        campaign.reachPilotCampaignId,
                       )}
                     />
                   </div>

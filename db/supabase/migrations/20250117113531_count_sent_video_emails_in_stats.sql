@@ -41,7 +41,7 @@ AS $function$BEGIN
             COUNT(DISTINCT e.contact_id) AS total_contacts
         FROM emails e
         WHERE e.workspace_id = workspaceid
-        AND e.from_email != 'hello@instasdr.ai'
+        AND e.from_email != 'hello@reachpilot.ai'
         GROUP BY e.campaign_id
     ),
     activity_metrics AS (
@@ -63,7 +63,7 @@ AS $function$BEGIN
         LEFT JOIN campaign_videos cv ON cv.campaign_id = e.campaign_id 
             AND cv.contact_id = e.contact_id
         WHERE e.workspace_id = workspaceid
-        AND e.from_email != 'hello@instasdr.ai'
+        AND e.from_email != 'hello@reachpilot.ai'
         GROUP BY e.campaign_id
     ),
     planned_emails AS (

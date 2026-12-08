@@ -7,7 +7,7 @@ const config = {
     // REQUIRED: a short description of your app for SEO tags (can be overwritten)
     appDescription: "",
     // REQUIRED (no https://, not trialing slash at the end, just the naked domain)
-    domainName: "app.instasdr.ai",
+    domainName: "app.reachpilot.ai",
     campaigns: {
         startWorkingHours:
             toNumber(process.env.NEXT_PUBLIC_CAMPAIGNS_START_WORKING_HOURS) ??

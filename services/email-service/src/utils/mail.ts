@@ -92,7 +92,7 @@ async function getMailOptions(emails: EmailRow[], linkTrackingUrl?: string) {
         if (
             html &&
             linkTrackingUrl &&
-            email.from_email !== "hello@instasdr.ai" &&
+            email.from_email !== "hello@reachpilot.ai" &&
             email.campaign_id &&
             campaignTrackingMap.get(email.campaign_id) !== false
         ) {

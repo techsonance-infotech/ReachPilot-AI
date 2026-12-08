@@ -22,7 +22,7 @@ async function main() {
         .from("emails")
         .select("*")
         .eq("status", "Scheduled")
-        .neq("from_email", "hello@instasdr.ai")
+        .neq("from_email", "hello@reachpilot.ai")
         .in(
             "workspace_id",
             data.map((company) => company.workspace_id),

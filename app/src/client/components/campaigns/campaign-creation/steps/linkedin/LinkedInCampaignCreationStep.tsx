@@ -589,7 +589,7 @@ export const LinkedInCampaignCreationStep = ({
           ),
           current_workspace_id: user?.user?.app_metadata?.current_workspace_id,
           isDraftCampaign: true,
-          instaSDRCampaignId: generatedCampaign.id,
+          reachPilotCampaignId: generatedCampaign.id,
           total_recipients: generatedCampaign.lead_count,
           excludeLeadsFromCampaignIds:
             generatedCampaign.exclude_leads_from_campaign_ids,

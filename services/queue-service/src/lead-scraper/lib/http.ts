@@ -4,7 +4,7 @@ import { getCachedPage, setCachedPage } from "./cache";
 import { isBlockedScrapeUrl, normalizeHostname } from "./domain";
 
 const USER_AGENT =
-    "InstaSDRLeadBot/1.0 (+https://instasdr.com; polite-rate-limited)";
+    "ReachPilotLeadBot/1.0 (+https://reachpilot.ai; polite-rate-limited)";
 
 const lastRequestByHost = new Map<string, number>();
 const robotsDisallowCache = new Map<

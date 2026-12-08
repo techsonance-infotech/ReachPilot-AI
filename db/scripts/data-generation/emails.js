@@ -30,8 +30,8 @@ const statuses = [
     "Received", // Low weight for Bounced and Received and Cancelled
 ];
 const mailboxEmails = [
-    "instasdrtesting@outlook.com",
-    "instasdrtesting2@outlook.com",
+    "reachpilottesting@outlook.com",
+    "reachpilottesting2@outlook.com",
 ];
 const contactEmails = Array.from(
     { length: 50 },
@@ -135,40 +135,40 @@ function getSentimentsForStatus(status, receiveTextBody) {
 }
 
 const sendSubjects = [
-    "Discover Instasdr Features",
-    "Instasdr for Effective Campaigns",
-    "Getting Started with Instasdr",
-    "Instasdr: Your Email Companion",
-    "Tips for Using Instasdr",
-    "Instasdr: Simplifying Email Tasks",
-    "Maximize Your Instasdr Experience",
-    "Instasdr Insights for Better Results",
-    "Navigating Instasdr's Interface",
-    "Instasdr: A Guide to Success",
+    "Discover ReachPilot AI Features",
+    "ReachPilot AI for Effective Campaigns",
+    "Getting Started with ReachPilot AI",
+    "ReachPilot AI: Your Email Companion",
+    "Tips for Using ReachPilot AI",
+    "ReachPilot AI: Simplifying Email Tasks",
+    "Maximize Your ReachPilot AI Experience",
+    "ReachPilot AI Insights for Better Results",
+    "Navigating ReachPilot AI's Interface",
+    "ReachPilot AI: A Guide to Success",
 ];
 
 const sendHtmlBodies = [
-    '<p>Hi,</p><p>I\'m Jane from InstaSDR. I came across New You Medical Center and thought about the challenges you might be facing with lead generation, especially in such a competitive space.</p><p>With ReachPilot-AI, you can launch multi-channel campaigns that engage real leads with personalized outreach. For example, a marketing manager recently automated her email and LinkedIn outreach for a product launch, allowing her to focus on strategy instead of manual tasks.</p><p>I\'d love to hear your thoughts on how we can support your goals!</p><br>Jane Doe<br>SDR, ReachPilot-AI<br>LinkedIn: https://www.linkedin.com/in/jane-doe-123<br>Website: https://instasdr.ai<br>Book a Meeting: https://calendly.com/jane-doe-instasdr/30-min<div style="color: #888888; font-size: 14px;">Address: San Mateo, CA</div><div style="color: #888888; margin-top: 16px; font-size: 12px;">If you\'re not interested, reply with the words "No dice" and we\'ll no longer email you.</div>',
-    "<p>Hi,</p><p>I'm Jane from InstaSDR. I see that managing quality leads can be a challenge for you and your team at Entradium, especially in the competitive event ticketing space.</p><p>With our AI-driven platform, you can automate your outreach and effortlessly create multi-channel campaigns to engage real leads from our vast database. For instance, a marketing manager recently launched a campaign targeting potential clients for a product launch, automating personalized emails and follow-ups—all while focusing on strategy rather than manual tasks.</p><p>What do you think? I'd love to hear your thoughts!</p><br>Jane Doe<br>SDR, ReachPilot-AI<br>LinkedIn: https://www.linkedin.com/in/jane-doe-123<br>Website: https://instasdr.ai<br>Book a Meeting: https://calendly.com/jane-doe-instasdr/30-min<div style='color: #888888; font-size: 14px;'>Address: San Mateo, CA</div><div style='color: #888888; margin-top: 16px; font-size: 12px;'>If you're not interested, reply with the words 'No dice' and we'll no longer email you.</div>",
-    "<p>Hey,</p><p>I'm Jane from ReachPilot-AI, and I totally get how challenging it can be to manage low lead conversion rates while trying to pinpoint potential customers. Our AI-driven platform could be just what you need!</p><p>For example, imagine a marketing manager launching a campaign for a new product launch—she can automate personalized emails, schedule LinkedIn requests, and set up follow-up calls, all while keeping track of engagement metrics. It's all about making your outreach smoother and more effective.</p><p>If you're curious to see how it works, why not check it out? </p><p><a href='https://instasdr.ai/start-trial'>Start Your Free Trial</a></p><p>Looking forward to chatting!</p><br>Jane Doe<br>SDR, ReachPilot-AI<br>LinkedIn: https://www.linkedin.com/in/jane-doe-123<br>Website: https://instasdr.ai<br>Book a Meeting: https://calendly.com/jane-doe-instasdr/30-min<div style='color: #888888; font-size: 14px;'>Address: San Mateo, CA</div><div style='color: #888888; margin-top: 16px; font-size: 12px;'>If you're not interested, reply with the words 'No dice' and we'll no longer email you.</div>",
+    '<p>Hi,</p><p>I\'m Jane from ReachPilot AI. I came across New You Medical Center and thought about the challenges you might be facing with lead generation, especially in such a competitive space.</p><p>With ReachPilot-AI, you can launch multi-channel campaigns that engage real leads with personalized outreach. For example, a marketing manager recently automated her email and LinkedIn outreach for a product launch, allowing her to focus on strategy instead of manual tasks.</p><p>I\'d love to hear your thoughts on how we can support your goals!</p><br>Jane Doe<br>SDR, ReachPilot-AI<br>LinkedIn: https://www.linkedin.com/in/jane-doe-123<br>Website: https://reachpilot.ai<br>Book a Meeting: https://calendly.com/jane-doe-reachpilot/30-min<div style="color: #888888; font-size: 14px;">Address: San Mateo, CA</div><div style="color: #888888; margin-top: 16px; font-size: 12px;">If you\'re not interested, reply with the words "No dice" and we\'ll no longer email you.</div>',
+    "<p>Hi,</p><p>I'm Jane from ReachPilot AI. I see that managing quality leads can be a challenge for you and your team at Entradium, especially in the competitive event ticketing space.</p><p>With our AI-driven platform, you can automate your outreach and effortlessly create multi-channel campaigns to engage real leads from our vast database. For instance, a marketing manager recently launched a campaign targeting potential clients for a product launch, automating personalized emails and follow-ups—all while focusing on strategy rather than manual tasks.</p><p>What do you think? I'd love to hear your thoughts!</p><br>Jane Doe<br>SDR, ReachPilot-AI<br>LinkedIn: https://www.linkedin.com/in/jane-doe-123<br>Website: https://reachpilot.ai<br>Book a Meeting: https://calendly.com/jane-doe-reachpilot/30-min<div style='color: #888888; font-size: 14px;'>Address: San Mateo, CA</div><div style='color: #888888; margin-top: 16px; font-size: 12px;'>If you're not interested, reply with the words 'No dice' and we'll no longer email you.</div>",
+    "<p>Hey,</p><p>I'm Jane from ReachPilot-AI, and I totally get how challenging it can be to manage low lead conversion rates while trying to pinpoint potential customers. Our AI-driven platform could be just what you need!</p><p>For example, imagine a marketing manager launching a campaign for a new product launch—she can automate personalized emails, schedule LinkedIn requests, and set up follow-up calls, all while keeping track of engagement metrics. It's all about making your outreach smoother and more effective.</p><p>If you're curious to see how it works, why not check it out? </p><p><a href='https://reachpilot.ai/start-trial'>Start Your Free Trial</a></p><p>Looking forward to chatting!</p><br>Jane Doe<br>SDR, ReachPilot-AI<br>LinkedIn: https://www.linkedin.com/in/jane-doe-123<br>Website: https://reachpilot.ai<br>Book a Meeting: https://calendly.com/jane-doe-reachpilot/30-min<div style='color: #888888; font-size: 14px;'>Address: San Mateo, CA</div><div style='color: #888888; margin-top: 16px; font-size: 12px;'>If you're not interested, reply with the words 'No dice' and we'll no longer email you.</div>",
 ];
 
 const sendTextBodies = [
-    "Hi,\nI'm Jane from InstaSDR. I came across New You Medical Center and thought about the challenges you might be facing with lead generation, especially in such a competitive space.\nWith ReachPilot-AI, you can launch multi-channel campaigns that engage real leads with personalized outreach. For example, a marketing manager recently automated her email and LinkedIn outreach for a product launch, allowing her to focus on strategy instead of manual tasks.\nI'd love to hear your thoughts on how we can support your goals!\n\nJane Doe\nSDR, ReachPilot-AI\nLinkedIn: https://www.linkedin.com/in/jane-doe-123\nWebsite: https://instasdr.ai\nBook a Meeting: https://calendly.com/jane-doe-instasdr/30-min\n\nAddress: San Mateo, CA\n\nIf you're not interested, reply with the words \"No dice\" and we'll no longer email you.",
-    "Hi,\nI'm Jane from InstaSDR. I see that managing quality leads can be a challenge for you and your team at Entradium, especially in the competitive event ticketing space.\nWith our AI-driven platform, you can automate your outreach and effortlessly create multi-channel campaigns to engage real leads from our vast database. For instance, a marketing manager recently launched a campaign targeting potential clients for a product launch, automating personalized emails and follow-ups—all while focusing on strategy rather than manual tasks.\nWhat do you think? I'd love to hear your thoughts!\n\nJane Doe\nSDR, ReachPilot-AI\nLinkedIn: https://www.linkedin.com/in/jane-doe-123\nWebsite: https://instasdr.ai\nBook a Meeting: https://calendly.com/jane-doe-instasdr/30-min\n\nAddress: San Mateo, CA\n\nIf you're not interested, reply with the words 'No dice' and we'll no longer email you.",
-    "Hey,\nI'm Jane from ReachPilot-AI, and I totally get how challenging it can be to manage low lead conversion rates while trying to pinpoint potential customers. Our AI-driven platform could be just what you need!\nFor example, imagine a marketing manager launching a campaign for a new product launch—she can automate personalized emails, schedule LinkedIn requests, and set up follow-up calls, all while keeping track of engagement metrics. It's all about making your outreach smoother and more effective.\nIf you're curious to see how it works, why not check it out? \n\nStart Your Free Trial\n\nLooking forward to chatting!\n\nJane Doe\nSDR, ReachPilot-AI\nLinkedIn: https://www.linkedin.com/in/jane-doe-123\nWebsite: https://instasdr.ai\nBook a Meeting: https://calendly.com/jane-doe-instasdr/30-min\n\nAddress: San Mateo, CA\n\nIf you're not interested, reply with the words 'No dice' and we'll no longer email you.",
+    "Hi,\nI'm Jane from ReachPilot AI. I came across New You Medical Center and thought about the challenges you might be facing with lead generation, especially in such a competitive space.\nWith ReachPilot-AI, you can launch multi-channel campaigns that engage real leads with personalized outreach. For example, a marketing manager recently automated her email and LinkedIn outreach for a product launch, allowing her to focus on strategy instead of manual tasks.\nI'd love to hear your thoughts on how we can support your goals!\n\nJane Doe\nSDR, ReachPilot-AI\nLinkedIn: https://www.linkedin.com/in/jane-doe-123\nWebsite: https://reachpilot.ai\nBook a Meeting: https://calendly.com/jane-doe-reachpilot/30-min\n\nAddress: San Mateo, CA\n\nIf you're not interested, reply with the words \"No dice\" and we'll no longer email you.",
+    "Hi,\nI'm Jane from ReachPilot AI. I see that managing quality leads can be a challenge for you and your team at Entradium, especially in the competitive event ticketing space.\nWith our AI-driven platform, you can automate your outreach and effortlessly create multi-channel campaigns to engage real leads from our vast database. For instance, a marketing manager recently launched a campaign targeting potential clients for a product launch, automating personalized emails and follow-ups—all while focusing on strategy rather than manual tasks.\nWhat do you think? I'd love to hear your thoughts!\n\nJane Doe\nSDR, ReachPilot-AI\nLinkedIn: https://www.linkedin.com/in/jane-doe-123\nWebsite: https://reachpilot.ai\nBook a Meeting: https://calendly.com/jane-doe-reachpilot/30-min\n\nAddress: San Mateo, CA\n\nIf you're not interested, reply with the words 'No dice' and we'll no longer email you.",
+    "Hey,\nI'm Jane from ReachPilot-AI, and I totally get how challenging it can be to manage low lead conversion rates while trying to pinpoint potential customers. Our AI-driven platform could be just what you need!\nFor example, imagine a marketing manager launching a campaign for a new product launch—she can automate personalized emails, schedule LinkedIn requests, and set up follow-up calls, all while keeping track of engagement metrics. It's all about making your outreach smoother and more effective.\nIf you're curious to see how it works, why not check it out? \n\nStart Your Free Trial\n\nLooking forward to chatting!\n\nJane Doe\nSDR, ReachPilot-AI\nLinkedIn: https://www.linkedin.com/in/jane-doe-123\nWebsite: https://reachpilot.ai\nBook a Meeting: https://calendly.com/jane-doe-reachpilot/30-min\n\nAddress: San Mateo, CA\n\nIf you're not interested, reply with the words 'No dice' and we'll no longer email you.",
 ];
 
 const receiveSubjects = [
-    "Re: Discover Instasdr Features",
-    "Re: Instasdr for Effective Campaigns",
-    "Re: Getting Started with Instasdr",
-    "Re: Instasdr: Your Email Companion",
-    "Re: Tips for Using Instasdr",
-    "Re: Instasdr: Simplifying Email Tasks",
-    "Re: Maximize Your Instasdr Experience",
-    "Re: Instasdr Insights for Better Results",
-    "Re: Navigating Instasdr's Interface",
+    "Re: Discover ReachPilot AI Features",
+    "Re: ReachPilot AI for Effective Campaigns",
+    "Re: Getting Started with ReachPilot AI",
+    "Re: ReachPilot AI: Your Email Companion",
+    "Re: Tips for Using ReachPilot AI",
+    "Re: ReachPilot AI: Simplifying Email Tasks",
+    "Re: Maximize Your ReachPilot AI Experience",
+    "Re: ReachPilot AI Insights for Better Results",
+    "Re: Navigating ReachPilot AI's Interface",
 ];
 
 const receiveTextBodies = [

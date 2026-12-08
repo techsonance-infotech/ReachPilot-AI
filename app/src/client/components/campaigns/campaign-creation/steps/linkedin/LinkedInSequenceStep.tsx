@@ -389,7 +389,7 @@ export function LinkedInSequenceStep() {
 
   // Check if current campaign has an in-progress LinkedIn campaign (moved here to avoid TDZ error)
   const currentLinkedInCampaign = linkedInCampaignsData?.campaigns?.find(
-    (liCampaign) => liCampaign.instaSDRCampaignId === campaignId,
+    (liCampaign) => liCampaign.reachPilotCampaignId === campaignId,
   );
   const isLinkedInCampaignInProgress =
     currentLinkedInCampaign?.status === LinkedInCampaignStatus.IN_PROGRESS;
@@ -439,7 +439,7 @@ export function LinkedInSequenceStep() {
 
             // Update LinkedIn campaign if it exists
             const linkedInCampaign = linkedInCampaignsData?.campaigns?.find(
-              (liCampaign) => liCampaign.instaSDRCampaignId === campaignId,
+              (liCampaign) => liCampaign.reachPilotCampaignId === campaignId,
             );
 
             if (linkedInCampaign?._id) {

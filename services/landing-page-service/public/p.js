@@ -39,7 +39,7 @@
         }
 
         setCookie("isdr_last_seen", nowSessionID.toString(), 30);
-        window.instasdr_session_id = sessionId; // Expose session ID globally
+        window.reachpilot_session_id = sessionId; // Expose session ID globally
         return sessionId;
     }
 

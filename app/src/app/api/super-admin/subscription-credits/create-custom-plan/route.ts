@@ -193,10 +193,10 @@ export const POST = route(
                     uploaded_contacts_per_month:
                         (creditsToUse.uploaded_contacts_per_month ||
                             0) as number,
-                    instasdr_leads_per_month:
-                        (creditsToUse.instasdr_leads_per_month || 0) as number,
-                    instasdr_emails_per_month:
-                        (creditsToUse.instasdr_emails_per_month || 0) as number,
+                    reachpilot_leads_per_month:
+                        (creditsToUse.reachpilot_leads_per_month || 0) as number,
+                    reachpilot_emails_per_month:
+                        (creditsToUse.reachpilot_emails_per_month || 0) as number,
                     ab_tests: (creditsToUse.ab_tests || 0) as number,
                     ai_research_credits: (creditsToUse.ai_research_credits ||
                         0) as number,
@@ -342,8 +342,8 @@ export const POST = route(
                         bundle_credits: 0,
                         one_time_setup_credits: 0,
                         uploaded_contacts_per_month: 0,
-                        instasdr_leads_per_month: 0,
-                        instasdr_emails_per_month: 0,
+                        reachpilot_leads_per_month: 0,
+                        reachpilot_emails_per_month: 0,
                         ab_tests: 0,
                         ai_research_credits: 0,
                         dedicated_ip_credits: 0,

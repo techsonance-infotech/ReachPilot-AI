@@ -325,8 +325,8 @@ export async function createFreePlanSubscriptionForWorkspace(
         one_time_setup_credits: 0,
         visitor_reveal_credits: plan.visitor_reveal_credits || 0,
         uploaded_contacts_per_month: plan.uploaded_contacts_per_month,
-        instasdr_leads_per_month: plan.instasdr_leads_per_month,
-        instasdr_emails_per_month: plan.instasdr_emails_per_month,
+        reachpilot_leads_per_month: plan.reachpilot_leads_per_month,
+        reachpilot_emails_per_month: plan.reachpilot_emails_per_month,
         ab_tests: plan.ab_tests,
         ai_research_credits: plan.ai_research_credits,
         chat_support: plan.chat_support,
@@ -403,8 +403,8 @@ export async function renewSubscription(
         credits.email_warmup_credits = plan.email_warmup_credits;
         credits.linkedin_credits = plan.linkedin_credits;
         credits.uploaded_contacts_per_month = plan.uploaded_contacts_per_month;
-        credits.instasdr_leads_per_month = plan.instasdr_leads_per_month;
-        credits.instasdr_emails_per_month = plan.instasdr_emails_per_month;
+        credits.reachpilot_leads_per_month = plan.reachpilot_leads_per_month;
+        credits.reachpilot_emails_per_month = plan.reachpilot_emails_per_month;
         credits.ab_tests = plan.ab_tests;
         credits.ai_research_credits = plan.ai_research_credits;
         credits.dedicated_ip_credits = plan.dedicated_ip_credits || 0;
@@ -525,8 +525,8 @@ export async function renewSubscription(
         one_time_setup_credits: credits.one_time_setup_credits || 0,
         visitor_reveal_credits: credits.visitor_reveal_credits || 0,
         uploaded_contacts_per_month: credits.uploaded_contacts_per_month || 0,
-        instasdr_leads_per_month: credits.instasdr_leads_per_month || 0,
-        instasdr_emails_per_month: credits.instasdr_emails_per_month || 0,
+        reachpilot_leads_per_month: credits.reachpilot_leads_per_month || 0,
+        reachpilot_emails_per_month: credits.reachpilot_emails_per_month || 0,
         ab_tests: credits.ab_tests || 0,
         chat_support: plan.chat_support,
         export_capabilities: plan.export_capabilities,
@@ -784,8 +784,8 @@ export async function getSubscriptionUsage(
     const linkedinLeadsearchesUsed =
         linkedinAccountUsage.linkedin_leadsearch_used;
 
-    const instasdr_leads_per_month = 0;
-    const instasdr_emails_per_month = 0;
+    const reachpilot_leads_per_month = 0;
+    const reachpilot_emails_per_month = 0;
 
     return {
         campaign_credits: campaignsUsed,
@@ -802,9 +802,9 @@ export async function getSubscriptionUsage(
         one_time_setup_credits: mailboxesUsed,
         visitor_reveal_credits: 0,
         uploaded_contacts_per_month: numberOfImportedContacts ?? 0,
-        instasdr_leads_per_month,
+        reachpilot_leads_per_month,
         ai_research_credits: +(aiResearchSearchCredits ?? 0).toFixed(2),
-        instasdr_emails_per_month, // Need to confirm if this is a duplicate of email_credits
+        reachpilot_emails_per_month, // Need to confirm if this is a duplicate of email_credits
         ab_tests: numberOfABTestsCreated ?? 0,
         dedicated_ip_credits: dedicatedIpCredits ?? 0,
         // LinkedIn-specific usage
@@ -970,8 +970,8 @@ export async function processBoughtSubscription(
         one_time_setup_credits: addonCredits.one_time_setup_credits,
         visitor_reveal_credits: newPricingPlan.visitor_reveal_credits || 0,
         uploaded_contacts_per_month: newPricingPlan.uploaded_contacts_per_month,
-        instasdr_leads_per_month: newPricingPlan.instasdr_leads_per_month,
-        instasdr_emails_per_month: newPricingPlan.instasdr_emails_per_month,
+        reachpilot_leads_per_month: newPricingPlan.reachpilot_leads_per_month,
+        reachpilot_emails_per_month: newPricingPlan.reachpilot_emails_per_month,
         ab_tests: newPricingPlan.ab_tests,
         ai_research_credits: newPricingPlan.ai_research_credits,
         chat_support: newPricingPlan.chat_support,
@@ -1079,8 +1079,8 @@ export async function processBoughtBundle(
         expires_at: dayjs().add(1, "month").toISOString(),
         visitor_reveal_credits: 0,
         uploaded_contacts_per_month: 0,
-        instasdr_leads_per_month: 0,
-        instasdr_emails_per_month: 0,
+        reachpilot_leads_per_month: 0,
+        reachpilot_emails_per_month: 0,
         ab_tests: 0,
         ai_research_credits: 0,
         source: subscriptionCreditSource.Values.Addon,
@@ -1120,8 +1120,8 @@ export async function checkBundleBalance(
         "email_warmup_credits",
         "linkedin_credits",
         "uploaded_contacts_per_month",
-        "instasdr_leads_per_month",
-        "instasdr_emails_per_month",
+        "reachpilot_leads_per_month",
+        "reachpilot_emails_per_month",
         "ab_tests",
         "ai_research_credits",
     ];

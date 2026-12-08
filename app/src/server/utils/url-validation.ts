@@ -21,7 +21,7 @@ export function validateUrl(
 ): boolean {
     const {
         allowHttp = false,
-        allowedDomains = ["instasdr.ai"],
+        allowedDomains = ["reachpilot.ai"],
         allowLocalhost = true,
         allowPrivateNetworks = false,
     } = options;

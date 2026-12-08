@@ -199,8 +199,8 @@ export const CampaignDetailedStatsLinkedIn = ({
   workflowTypes,
 }: CampaignDetailedStatsLinkedInProps) => {
   const { data: campaignDetails } = useQuery({
-    ...campaignApi.single(campaign.instaSDRCampaignId),
-    enabled: !!campaign.instaSDRCampaignId,
+    ...campaignApi.single(campaign.reachPilotCampaignId),
+    enabled: !!campaign.reachPilotCampaignId,
   });
 
   const router = useRouter();
@@ -237,7 +237,7 @@ export const CampaignDetailedStatsLinkedIn = ({
     const emailStepParam = getEmailStepParam(statement);
 
     router.push(
-      `/lists/${campaign?.instaSDRCampaignId}?type=CAMPAIGN&name=${campaign.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20${emailStepParam}`,
+      `/lists/${campaign?.reachPilotCampaignId}?type=CAMPAIGN&name=${campaign.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20${emailStepParam}`,
     );
   };
 
@@ -249,7 +249,7 @@ export const CampaignDetailedStatsLinkedIn = ({
     const emailStepParam = getEmailStepParam(statement);
 
     router.push(
-      `/lists/${campaign?.instaSDRCampaignId}?type=CAMPAIGN&name=${campaign.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20${emailStepParam}`,
+      `/lists/${campaign?.reachPilotCampaignId}?type=CAMPAIGN&name=${campaign.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20${emailStepParam}`,
     );
   };
 
@@ -260,7 +260,7 @@ export const CampaignDetailedStatsLinkedIn = ({
     const emailStepParam = getEmailStepParam(sentiment);
 
     router.push(
-      `/unibox?type=campaign&id=${campaign?.instaSDRCampaignId}&campaign_type=linkedin&sentiments=${encodeURIComponent(sentiment)}&campaign_name=${encodeURIComponent(campaign.campaignName)}${emailStepParam}`,
+      `/unibox?type=campaign&id=${campaign?.reachPilotCampaignId}&campaign_type=linkedin&sentiments=${encodeURIComponent(sentiment)}&campaign_name=${encodeURIComponent(campaign.campaignName)}${emailStepParam}`,
     );
   };
 

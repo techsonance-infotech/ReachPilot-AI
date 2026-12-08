@@ -18,8 +18,8 @@ interface CreditsUsageOverviewProps {
 }
 
 const keysToIgnore = [
-  "instasdr_emails_per_month",
-  "instasdr_leads_per_month",
+  "reachpilot_emails_per_month",
+  "reachpilot_leads_per_month",
   "customer_fit_credits",
   "linkedin_leadsearch_per_day",
   "linkedin_connects_per_day",
