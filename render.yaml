@@ -85,7 +85,6 @@ services:
     dockerfilePath: ./services/email-service/Dockerfile
     dockerContext: .
     plan: free
-    numInstances: 1
     healthCheckPath: /healthcheck
     envVars:
       - fromGroup: reachpilot-shared
@@ -123,18 +122,21 @@ services:
 
   # ---------------------------------------------------------------------------
   # 3. Queue Service (Graphile Worker: launcher, linker, follower, leads, emails)
-  # Background worker: no public port or HTTP health check on Render.
+  # Configured as web service (free tier) using its built-in HTTP healthcheck.
   # ---------------------------------------------------------------------------
-  - type: worker
+  - type: web
     name: reachpilot-queue-service
     branch: main
     autoDeploy: true
     runtime: docker
     dockerfilePath: ./services/queue-service/Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
+    healthCheckPath: /healthcheck
     envVars:
       - fromGroup: reachpilot-shared
+      - key: PORT
+        value: "3002"
       # Session-mode pooler (port 5432 on pooler host) required for Graphile LISTEN/NOTIFY over IPv4
       - key: DATABASE_URL
         sync: false
