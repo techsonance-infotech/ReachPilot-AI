@@ -6,7 +6,7 @@ import {
     CustomDomainRow,
     UnsubscribeType,
     unsubscribeType as unsubscribeTypeEnum,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import Baunsu, { BounceResult } from "baunsu";
 import linkifyHtml from "linkify-html";
 

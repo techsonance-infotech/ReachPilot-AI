@@ -1,6 +1,6 @@
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import logger from "@/server/utils/log";
-import { Json } from "@instasdr/db/src/models/common";
+import { Json } from "@reachpilot-ai/db/src/models/common";
 
 export interface CompletedDomain {
     domain: string;

@@ -161,7 +161,7 @@ I noticed TechCorp Solutions has been expanding rapidly in the enterprise softwa
 
 Companies like Stripe and Snowflake are leveraging AI to enhance their engineering processes, and I thought you might find our approach relevant.
 
-Our solution at InstaSDR.ai has helped similar tech companies increase their engineering productivity by 40% within 3 months, directly contributing to faster time-to-market.
+Our solution at ReachPilot-AI has helped similar tech companies increase their engineering productivity by 40% within 3 months, directly contributing to faster time-to-market.
 
 Given your role as CTO at TechCorp, I'd LOVE to explore how we can achieve similar results for your team.
 
@@ -170,7 +170,7 @@ Would you be open to a quick 15-minute call this week?
 Best regards,
 Pro Tier User
 Senior Solutions Engineer
-InstaSDR.ai
+ReachPilot-AI
 https://instasdr.ai
 
 If you're not interested, reply with "No dice" and we'll remove you from our list.`,
@@ -178,13 +178,13 @@ If you're not interested, reply with "No dice" and we'll remove you from our lis
 <p>Hi Alex,</p>
 <p>I noticed TechCorp Solutions has been expanding rapidly in the enterprise software space.</p>
 <p>Companies like Stripe and Snowflake are leveraging AI to enhance their engineering processes, and I thought you might find our approach relevant.</p>
-<p>Our solution at InstaSDR.ai has helped similar tech companies increase their engineering productivity by 40% within 3 months, directly contributing to faster time-to-market.</p>
+<p>Our solution at ReachPilot-AI has helped similar tech companies increase their engineering productivity by 40% within 3 months, directly contributing to faster time-to-market.</p>
 <p>Given your role as CTO at TechCorp, I'd LOVE to explore how we can achieve similar results for your team.</p>
 <p>Would you be open to a quick 15-minute call this week?</p>
 <p>Best regards,<br>
 Pro Tier User<br>
 Senior Solutions Engineer<br>
-InstaSDR.ai<br>
+ReachPilot-AI<br>
 <a href="https://instasdr.ai">https://instasdr.ai</a></p>
 <p><small>If you're not interested, reply with "No dice" and we'll remove you from our list.</small></p>
 </div>`,
@@ -206,7 +206,7 @@ InstaSDR.ai<br>
 
 We're currently evaluating several solutions for our engineering team.
 
-How does InstaSDR compare to tools like GitHub Copilot or Cursor AI?
+How does ReachPilot-AI compare to tools like GitHub Copilot or Cursor AI?
 
 Alex
 
@@ -217,7 +217,7 @@ On ${emails[0].timestamp.toDateString()} at ${emails[0].timestamp.toLocaleTimeSt
             body_html: `<div>
 <p>Interesting approach. Can you tell me more about the specific AI capabilities you offer?</p>
 <p>We're currently evaluating several solutions for our engineering team.</p>
-<p>How does InstaSDR compare to tools like GitHub Copilot or Cursor AI?</p>
+<p>How does ReachPilot-AI compare to tools like GitHub Copilot or Cursor AI?</p>
 <p>Alex</p>
 <blockquote style="margin-left: 20px; border-left: 3px solid #ccc; padding-left: 10px;">
 <p>On ${emails[0].timestamp.toDateString()} at ${emails[0].timestamp.toLocaleTimeString()}, Pro Tier User &lt;${mailbox_email}&gt; wrote:</p>
@@ -241,7 +241,7 @@ On ${emails[0].timestamp.toDateString()} at ${emails[0].timestamp.toLocaleTimeSt
             subject: "Re: Scale TechCorp's Engineering with AI Solutions",
             body_text: `Hi Alex,
 
-Great questions! While GitHub Copilot and Cursor AI focus primarily on code generation and completion, InstaSDR.ai takes a broader approach to engineering productivity.
+Great questions! While GitHub Copilot and Cursor AI focus primarily on code generation and completion, ReachPilot-AI takes a broader approach to engineering productivity.
 
 Here are the key differentiators:
 
@@ -260,10 +260,10 @@ I'd love to show you a 10-minute demo of how this works in practice. Would Thurs
 Best regards,
 Pro Tier User
 Senior Solutions Engineer
-InstaSDR.ai`,
+ReachPilot-AI`,
             body_html: `<div>
 <p>Hi Alex,</p>
-<p>Great questions! While GitHub Copilot and Cursor AI focus primarily on code generation and completion, InstaSDR.ai takes a broader approach to engineering productivity.</p>
+<p>Great questions! While GitHub Copilot and Cursor AI focus primarily on code generation and completion, ReachPilot-AI takes a broader approach to engineering productivity.</p>
 <p>Here are the key differentiators:</p>
 <ol>
 <li><strong>End-to-End Workflow Automation</strong>: Unlike Copilot which helps with individual coding tasks, we automate entire workflows from requirement gathering to deployment.</li>
@@ -276,7 +276,7 @@ InstaSDR.ai`,
 <p>Best regards,<br>
 Pro Tier User<br>
 Senior Solutions Engineer<br>
-InstaSDR.ai</p>
+ReachPilot-AI</p>
 </div>`,
             from_email: mailbox_email,
             to_email: [testContact.email],
@@ -344,7 +344,7 @@ Looking forward to Friday!
 Best regards,
 Pro Tier User
 Senior Solutions Engineer
-InstaSDR.ai
+ReachPilot-AI
 📅 https://calendly.com/pro-tier-user/demo`,
             body_html: `<div>
 <p>Perfect! Here's my calendar link: <a href="https://calendly.com/pro-tier-user/demo">https://calendly.com/pro-tier-user/demo</a></p>
@@ -359,7 +359,7 @@ InstaSDR.ai
 <p>Best regards,<br>
 Pro Tier User<br>
 Senior Solutions Engineer<br>
-InstaSDR.ai<br>
+ReachPilot-AI<br>
 📅 <a href="https://calendly.com/pro-tier-user/demo">https://calendly.com/pro-tier-user/demo</a></p>
 </div>`,
             from_email: mailbox_email,

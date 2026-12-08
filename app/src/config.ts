@@ -3,7 +3,7 @@ import { toNumber } from "@/common/utils/convert";
 
 const config = {
     // REQUIRED
-    appName: "InstaSDR",
+    appName: "ReachPilot-AI",
     // REQUIRED: a short description of your app for SEO tags (can be overwritten)
     appDescription: "",
     // REQUIRED (no https://, not trialing slash at the end, just the naked domain)

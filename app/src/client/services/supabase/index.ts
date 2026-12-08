@@ -1,6 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
 import { SupabaseClientOptions } from "@supabase/supabase-js";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 
 function getEnvironmentVariables() {
     const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;

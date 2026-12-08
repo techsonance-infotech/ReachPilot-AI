@@ -25,7 +25,7 @@ import {
     campaignCompanyUpdate,
     WorkspaceRow,
     Json,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     createIntentCampaignBody,
     triggerCampaignBody,

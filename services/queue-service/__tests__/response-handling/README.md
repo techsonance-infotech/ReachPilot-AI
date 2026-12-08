@@ -432,7 +432,7 @@ I'd love to show you how this could work for your specific use case. Here's my c
 
 Best,
 Raja Rao
-CEO, InstaSDR
+CEO, ReachPilot-AI
 ```
 
 **Improvements**: Natural language, real name, specific benefits, conversational tone

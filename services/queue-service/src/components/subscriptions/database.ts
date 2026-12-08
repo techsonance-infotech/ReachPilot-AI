@@ -22,7 +22,7 @@ import {
     thirdPartyService,
     ThirdPartyServiceEndpoint,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     sanitizeSubscriptionId,
     sanitizeStringArray,

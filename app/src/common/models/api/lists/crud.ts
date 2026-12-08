@@ -1,5 +1,5 @@
 import { csvHeader, csvRow } from "@/common/models/api/lists";
-import { listType, listRow } from "@instasdr/db";
+import { listType, listRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const getListsSearchParams = z.object({

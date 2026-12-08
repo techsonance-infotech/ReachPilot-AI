@@ -1,4 +1,4 @@
-import type { ScraperSource } from "@instasdr/db";
+import type { ScraperSource } from "@reachpilot-ai/db";
 
 export interface RawItem {
     source: ScraperSource;

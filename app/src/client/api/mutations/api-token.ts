@@ -5,7 +5,7 @@ import {
     createApiToken,
     deleteApiToken,
 } from "@/server/components/api-tokens/database";
-import { ApiTokenRow, ApiTokenInsert } from "@instasdr/db";
+import { ApiTokenRow, ApiTokenInsert } from "@reachpilot-ai/db";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 
 export const useRegenerateApiToken = (

@@ -72,7 +72,7 @@ export const AddonItem: React.FC<AddonItemProps> = ({
                 {itemData.name}
               </h3>
               {itemData.isNew && (
-                <span className="rounded-sm bg-green-600 px-1.5 py-0.5 text-xs text-white">
+                <span className="rounded-sm bg-blue-600 px-1.5 py-0.5 text-xs text-white">
                   NEW
                 </span>
               )}

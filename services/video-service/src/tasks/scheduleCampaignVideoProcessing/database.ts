@@ -1,5 +1,5 @@
 import logger from "@/services/log";
-import { CampaignVideoRow, videoJobStatus } from "@instasdr/db";
+import { CampaignVideoRow, videoJobStatus } from "@reachpilot-ai/db";
 import db from "@/services/db";
 
 export async function getProcessingCampaignVideos(log = logger) {

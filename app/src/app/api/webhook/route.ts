@@ -13,7 +13,7 @@ import {
     SubscriptionCreditProductRow,
     SubscriptionCreditInsert,
     campaignStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { z } from "zod";
 import dayjs from "@/common/utils/dayjs";
 import { addCreditsMetadata } from "@/common/models/api/subscriptions";

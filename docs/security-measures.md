@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document outlines the security measures implemented to prevent SQL injection and other database-related vulnerabilities in the InstaSDR application.
+This document outlines the security measures implemented to prevent SQL injection and other database-related vulnerabilities in the ReachPilot-AI application.
 
 ## Security Issue Addressed
 

@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { SalesforceAuthRow, SalesforceAuthUpdate } from "@instasdr/db";
+import { SalesforceAuthRow, SalesforceAuthUpdate } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 
 export const useSyncSalesforceData = () => {

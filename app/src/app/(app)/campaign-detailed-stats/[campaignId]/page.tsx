@@ -291,7 +291,7 @@ export default function CampaignDetailedStatsPage({
         borderColor: "#2a2a2c",
         strokeDashArray: 4,
       },
-      colors: ["#3b82f6", "#eab308", "#22c55e", "#a855f7"],
+      colors: ["#3b82f6", "#eab308", "#3b82f6", "#a855f7"],
     }),
     [processedData],
   );
@@ -305,7 +305,7 @@ export default function CampaignDetailedStatsPage({
     return [
       { name: "Sent", data: sent, color: "#3b82f6" },
       { name: "Opened", data: opened, color: "#eab308" },
-      { name: "Clicked", data: clicked, color: "#22c55e" },
+      { name: "Clicked", data: clicked, color: "#3b82f6" },
       { name: "Replied", data: replied, color: "#a855f7" },
     ];
   }, [processedData]);
@@ -434,7 +434,7 @@ export default function CampaignDetailedStatsPage({
                   {
                     label: "Click Rate",
                     value: "--",
-                    color: "text-[#22c55e]",
+                    color: "text-[#3b82f6]",
                     icon: Mail,
                   },
                   {
@@ -489,7 +489,7 @@ export default function CampaignDetailedStatsPage({
                     {
                       label: "Clicks",
                       value: `${clickRate}%`,
-                      color: "text-[#22c55e]",
+                      color: "text-[#3b82f6]",
                       icon: Mail,
                       count: totals.clicked,
                       rate: clickRate,

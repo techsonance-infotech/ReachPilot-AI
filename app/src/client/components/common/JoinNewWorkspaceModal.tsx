@@ -80,7 +80,7 @@ const JoinNewWorkspaceModal = ({ handleClose }: Props) => {
             onClick={handleClose}>
             Cancel
           </button>
-          <button className="flex items-center rounded-md bg-[#006239] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#00733e]">
+          <button className="flex items-center rounded-md bg-[#2563eb] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1d4ed8]">
             <ExternalLink className="mr-2 h-5 w-5" />
             {isPending ? <Loader position="relative" /> : "Join Workspace"}
           </button>

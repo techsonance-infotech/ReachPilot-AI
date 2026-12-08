@@ -34,7 +34,7 @@ import {
     isIntentCampaign,
     isLinkedInCampaignType,
     ContactInsert,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import type { Organization as _Organization } from "@/models/apollo";
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { z } from "zod";

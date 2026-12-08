@@ -1,6 +1,6 @@
 import logger from "@/utils/log";
 import pg from "@/services/db";
-import { contactNextAction } from "@instasdr/db";
+import { contactNextAction } from "@reachpilot-ai/db";
 
 export async function getActiveWorkflowEntryPoints(log = logger) {
     try {

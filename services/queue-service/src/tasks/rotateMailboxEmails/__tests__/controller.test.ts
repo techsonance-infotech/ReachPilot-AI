@@ -10,7 +10,7 @@ import {
     unsubscribeType,
     campaignRecipientTimezoneSetting,
     weekday,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import config from "@/config";
 import dotenv from "dotenv";

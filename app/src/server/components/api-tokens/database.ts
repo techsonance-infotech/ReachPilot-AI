@@ -2,7 +2,7 @@
 
 import log from "@/client/utils/log";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
-import { ApiTokenInsert } from "@instasdr/db";
+import { ApiTokenInsert } from "@reachpilot-ai/db";
 import { v4 as uuidv4 } from "uuid";
 
 export const getApiTokens = async (workspaceId: string) => {

@@ -3,7 +3,7 @@ import {
     CreditType,
     creditType,
     CampaignRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "dayjs";
 import log from "@/utils/log";
 import { createPaymentIntent } from "@/components/payments/payment-intent";

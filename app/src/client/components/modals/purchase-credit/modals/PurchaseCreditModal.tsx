@@ -3,7 +3,7 @@ import {
   PurchaseCreditsForm,
   PurchaseCreditsFormValues,
 } from "@/client/components/forms/subscriptions/PurchaseCreditsForm";
-import { SubscriptionCreditProductRow } from "@instasdr/db";
+import { SubscriptionCreditProductRow } from "@reachpilot-ai/db";
 import { Text } from "@/client/components/ui/text";
 import {
   Dialog,

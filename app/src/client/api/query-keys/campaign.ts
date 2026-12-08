@@ -7,13 +7,13 @@ import {
     CampaignRowWithSellerPersonas,
     CampaignRowLightweight,
     EmailPromptCardRow,
-} from "@instasdr/db";
-import { SellerPersonaRow } from "@instasdr/db";
+} from "@reachpilot-ai/db";
+import { SellerPersonaRow } from "@reachpilot-ai/db";
 import {
     CampaignRow,
     CampaignWithStats,
     EnhancedCampaignWithStats,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 import { QueryClient } from "@tanstack/react-query";
 

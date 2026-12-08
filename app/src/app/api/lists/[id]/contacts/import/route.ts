@@ -4,7 +4,7 @@ import { executeAllSettled as _executeAllSettled } from "@/common/utils/promise"
 import logger from "@/server/utils/log";
 import { route } from "@/server/utils/routes";
 import { ApiError } from "@/common/models/api/ApiError";
-import { ImportedContactInsert, ImportedContactRow } from "@instasdr/db";
+import { ImportedContactInsert, ImportedContactRow } from "@reachpilot-ai/db";
 import { importContactsBody } from "@/common/models/api/lists/crud";
 import { updateListRow } from "@/server/components/lists/database";
 import { CsvHeader } from "@/common/models/api/lists";

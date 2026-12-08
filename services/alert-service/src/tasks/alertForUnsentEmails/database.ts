@@ -1,5 +1,5 @@
 import pg from "@/services/db";
-import { emailStatus, mailboxStatus, campaignStatus } from "@instasdr/db";
+import { emailStatus, mailboxStatus, campaignStatus } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 
 export async function hasUnsentScheduledEmails(minutesAgo: number = 25) {

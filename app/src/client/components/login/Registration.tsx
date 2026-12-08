@@ -9,6 +9,7 @@ import config from "@/config";
 import { createSupabaseClient } from "@/client/services/supabase";
 import { getOrigin } from "@/common/utils/convert";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import log from "@/client/utils/log";
@@ -205,10 +206,20 @@ export const Registration = () => {
 
         <Card className="border-border/40 bg-gradient-to-br from-zinc-700/95 via-zinc-800/95 to-zinc-900/95 shadow-2xl shadow-black/60 backdrop-blur">
           <CardHeader className="pb-4">
+            <div className="mb-2 flex justify-center">
+              <Image
+                src="/logo.png"
+                alt={config.appName || "ReachPilot-AI"}
+                width={200}
+                height={40}
+                className="h-auto w-[200px] object-contain"
+                priority
+              />
+            </div>
             <CardTitle className="text-center text-2xl font-bold">
               {showOtpForm
                 ? "Confirm your email address"
-                : "Register to InstaSDR.ai 🚀"}
+                : "Register to ReachPilot-AI 🚀"}
             </CardTitle>
           </CardHeader>
 

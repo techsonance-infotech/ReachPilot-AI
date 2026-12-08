@@ -12,7 +12,7 @@
         "noImplicitAny": true,
         "paths": {
             "@/*": ["./src/*"],
-            "@instasdr/db": ["../../db/src"]
+            "@reachpilot-ai/db": ["../../db/src"]
         }
     },
     "include": ["src"],

@@ -42,8 +42,8 @@ function CompleteStep({
       <AccountInfoCard {...{ iconBgColor, icon, account }} />
 
       <div className="flex flex-col items-center justify-center py-6">
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20">
-          <CheckCircle2 className="h-10 w-10 text-emerald-500" />
+        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500/20">
+          <CheckCircle2 className="h-10 w-10 text-blue-500" />
         </div>
 
         <h2 className="mb-2 text-center text-xl font-bold text-white">
@@ -67,7 +67,7 @@ function CompleteStep({
                 <p className="text-xs text-zinc-400">Total</p>
               </div>
               <div>
-                <p className="text-lg font-bold text-green-500">
+                <p className="text-lg font-bold text-blue-500">
                   {syncStats.imported}
                 </p>
                 <p className="text-xs text-zinc-400">Imported</p>
@@ -124,7 +124,7 @@ function CompleteStep({
 
           <Button
             onClick={handleViewContacts}
-            className="flex items-center rounded-md bg-[#006239] px-4 py-2 text-sm text-white transition-colors hover:bg-opacity-90">
+            className="flex items-center rounded-md bg-[#2563eb] px-4 py-2 text-sm text-white transition-colors hover:bg-opacity-90">
             <CheckCircle2 className="mr-1.5 h-4 w-4" />
             View Contacts
           </Button>

@@ -4,7 +4,7 @@ import {
     emailPsychology,
     UnsubscribeType,
     unsubscribeType as unsubscribeTypeEnum,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { EmailQualityScore } from "@/common/models/email";
 import TextStatistics from "@/server/utils/text/statistics";
 import config from "@/server/config";

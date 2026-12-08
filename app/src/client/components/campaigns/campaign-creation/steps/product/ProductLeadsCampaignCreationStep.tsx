@@ -1,4 +1,4 @@
-import { campaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
 import { CampaignCreationHeader } from "../../CampaignCreationHeader";
 import { LeadCampaignCreationForm } from "../shared/leads/LeadCampaignCreationForm";
 

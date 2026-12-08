@@ -1,4 +1,4 @@
-import { CampaignRow, WorkspaceRow } from "@instasdr/db";
+import { CampaignRow, WorkspaceRow } from "@reachpilot-ai/db";
 import { sendEmail } from "../mailgun";
 import logger from "../../utils/log";
 import { getOrigin } from "@/common/utils/convert";
@@ -254,7 +254,7 @@ export async function sendCampaignResumeNotification(
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
           <!-- Header -->
           <tr>
-            <td style="background-color: #059669; padding: 24px 32px; text-align: left;">
+            <td style="background-color: #2563eb; padding: 24px 32px; text-align: left;">
               <h1 style="margin: 0; font-size: 24px; font-weight: 600; color: #ffffff;">✅ Campaign Successfully Resumed!</h1>
             </td>
           </tr>
@@ -265,10 +265,10 @@ export async function sendCampaignResumeNotification(
               <p style="margin: 0 0 16px 0; font-size: 16px;">Excellent! Your LinkedIn campaign <strong style="color: #111827;">"${campaign.name}"</strong> has been successfully resumed and is now running smoothly.</p>
 
               <!-- Success Box -->
-              <table width="100%" style="margin: 24px 0; padding: 16px 20px; background-color: #d1fae5; border-left: 4px solid #059669; border-radius: 4px;">
+              <table width="100%" style="margin: 24px 0; padding: 16px 20px; background-color: #dbeafe; border-left: 4px solid #2563eb; border-radius: 4px;">
                 <tr>
                   <td>
-                    <p style="margin: 0 0 8px 0; font-weight: 600; color: #059669;">What This Means</p>
+                    <p style="margin: 0 0 8px 0; font-weight: 600; color: #2563eb;">What This Means</p>
                     <p style="margin: 0;">Your campaign is now actively sending messages and connecting with prospects. All systems are operational and your outreach efforts are back on track!</p>
                   </td>
                 </tr>
@@ -438,7 +438,7 @@ export async function sendCampaignsBatchResumeNotification(
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
           <!-- Header -->
           <tr>
-            <td style="background-color: #059669; padding: 24px 32px; text-align: left;">
+            <td style="background-color: #2563eb; padding: 24px 32px; text-align: left;">
               <h1 style="margin: 0; font-size: 24px; font-weight: 600; color: #ffffff;">✅ Campaigns Automatically Resumed</h1>
             </td>
           </tr>
@@ -453,10 +453,10 @@ export async function sendCampaignsBatchResumeNotification(
                             } been automatically resumed.</p>
 
               <!-- Success Box -->
-              <table width="100%" style="margin: 24px 0; padding: 16px 20px; background-color: #d1fae5; border-left: 4px solid #059669; border-radius: 4px;">
+              <table width="100%" style="margin: 24px 0; padding: 16px 20px; background-color: #dbeafe; border-left: 4px solid #2563eb; border-radius: 4px;">
                 <tr>
                   <td>
-                    <p style="margin: 0 0 8px 0; font-weight: 600; color: #059669;">Reason for Resume</p>
+                    <p style="margin: 0 0 8px 0; font-weight: 600; color: #2563eb;">Reason for Resume</p>
                     <p style="margin: 0;">${reason}</p>
                   </td>
                 </tr>

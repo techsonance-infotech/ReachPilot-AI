@@ -1,7 +1,7 @@
 import * as salesforce from "@/services/salesforce";
 import { getErrorMessage } from "@/utils/error";
 import logger from "@/utils/log";
-import { genericStatus, SalesforceAuthRow } from "@instasdr/db";
+import { genericStatus, SalesforceAuthRow } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import {
     convertMembersToDatabaseContacts,

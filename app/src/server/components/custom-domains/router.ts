@@ -3,7 +3,7 @@ import * as db from "./database";
 import * as controller from "./controller";
 import { ApiError } from "@/common/models/api/ApiError";
 import { createCustomDomainBody } from "@/common/models/api/custom-domains/crud";
-import { customDomainRow } from "@instasdr/db";
+import { customDomainRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const GET = route(

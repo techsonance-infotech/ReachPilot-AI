@@ -1,5 +1,5 @@
 import { toName } from "@/common/utils/text/convert";
-import { BuyerPersona } from "@instasdr/db";
+import { BuyerPersona } from "@reachpilot-ai/db";
 import Loader from "../Loader";
 import {
   Avatar,

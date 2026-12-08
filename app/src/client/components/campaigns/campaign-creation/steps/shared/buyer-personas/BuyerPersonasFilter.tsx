@@ -15,7 +15,7 @@ import { useQuery } from "@tanstack/react-query";
 import { featureCheckApi } from "@/client/api/query-keys/featureCheck";
 import { Input } from "@/client/components/ui/input";
 import { CompanySize } from "@/client/components/company-size/CompanySize";
-import { CompanySizes } from "@instasdr/db";
+import { CompanySizes } from "@reachpilot-ai/db";
 
 // Safe logger that only runs in development
 const safeLog = (message: string, data?: unknown): void => {
@@ -1119,7 +1119,7 @@ function BuyerPersonaFilter({ onSearchLeads }: BuyerPersonaFilterProps) {
       <div className="sticky bottom-0 z-10 border-t border-zinc-700/40 bg-zinc-900 pb-2 pt-4">
         <Button
           type="button"
-          className="flex h-12 w-full items-center justify-center gap-2 bg-emerald-700 text-white hover:bg-emerald-600 disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2 bg-blue-700 text-white hover:bg-blue-600 disabled:opacity-50"
           onClick={handleSearchLeads}
           disabled={
             isViewOnly ||

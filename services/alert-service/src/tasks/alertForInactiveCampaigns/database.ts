@@ -1,5 +1,5 @@
 import pg from "@/services/db";
-import { campaignStatus, campaignType } from "@instasdr/db";
+import { campaignStatus, campaignType } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 
 export async function getRunningCampaigns() {

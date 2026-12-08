@@ -20,7 +20,7 @@ import {
 import { Pagination } from "@/models/common";
 import { splitIntoChunks } from "@/utils/array";
 import log from "@/utils/log";
-import { ContactRow, thirdPartyServiceEndpoint } from "@instasdr/db";
+import { ContactRow, thirdPartyServiceEndpoint } from "@reachpilot-ai/db";
 import { AxiosError } from "axios";
 import { sqs } from "@/services/sqs";
 import dayjs from "@/utils/dayjs";

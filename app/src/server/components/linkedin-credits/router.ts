@@ -4,7 +4,7 @@ import { getActiveSubscriptionForWorkspace } from "@/server/components/subscript
 import { getSubscriptionCredits } from "@/server/components/subscriptions/database";
 import { getSubscriptionUsage } from "@/server/components/subscriptions/controller";
 import { deductCreditByLinkedin } from "@/server/components/subscription-credits/credit-manager";
-import { CreditType } from "@instasdr/db/src/types/knex";
+import { CreditType } from "@reachpilot-ai/db/src/types/knex";
 import { z } from "zod";
 import { getLinkedInAccountsUsageForWorkspace } from "@/server/components/linkedin-accounts/credit-manager";
 

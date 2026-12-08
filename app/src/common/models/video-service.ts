@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { videoJobStatus } from "@instasdr/db";
+import { videoJobStatus } from "@reachpilot-ai/db";
 
 export const videoJobLeadInfo = z.object({
     email: z.string(),

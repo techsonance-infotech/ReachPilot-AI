@@ -1,4 +1,4 @@
-import { videoLandingPageSettingsRow } from "@instasdr/db";
+import { videoLandingPageSettingsRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export interface VideoLandingPageType {

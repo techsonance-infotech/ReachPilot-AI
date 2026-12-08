@@ -96,7 +96,7 @@ export function WorkflowValidationModal({
           {mode === "save" && onSaveAnyway && (
             <Button
               onClick={onSaveAnyway}
-              className="bg-green-600 text-white hover:bg-green-700">
+              className="bg-blue-600 text-white hover:bg-blue-700">
               Save Anyway
             </Button>
           )}

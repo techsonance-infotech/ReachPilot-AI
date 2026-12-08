@@ -323,9 +323,9 @@ export default function AccountDetailsPage() {
       case "contacted":
         return "bg-yellow-500/20 text-yellow-400 border-yellow-500/30";
       case "qualified":
-        return "bg-green-500/20 text-green-400 border-green-500/30";
+        return "bg-blue-500/20 text-blue-400 border-blue-500/30";
       case "converted":
-        return "bg-emerald-500/20 text-emerald-400 border-emerald-500/30";
+        return "bg-blue-500/20 text-blue-400 border-blue-500/30";
       case "unqualified":
         return "bg-red-500/20 text-red-400 border-red-500/30";
       default:
@@ -338,7 +338,7 @@ export default function AccountDetailsPage() {
       return "bg-zinc-500/20 text-zinc-400";
     }
     if (score >= 80) {
-      return "bg-green-500/20 text-green-400";
+      return "bg-blue-500/20 text-blue-400";
     }
     if (score >= 60) {
       return "bg-yellow-500/20 text-yellow-400";
@@ -352,13 +352,13 @@ export default function AccountDetailsPage() {
   const getAccountStatusColor = (status?: string) => {
     switch (status?.toLowerCase()) {
       case "active":
-        return "bg-green-500/20 text-green-400 border-green-500/30";
+        return "bg-blue-500/20 text-blue-400 border-blue-500/30";
       case "inactive":
         return "bg-red-500/20 text-red-400 border-red-500/30";
       case "prospect":
         return "bg-blue-500/20 text-blue-400 border-blue-500/30";
       case "customer":
-        return "bg-emerald-500/20 text-emerald-400 border-emerald-500/30";
+        return "bg-blue-500/20 text-blue-400 border-blue-500/30";
       default:
         return "bg-zinc-500/20 text-zinc-400 border-zinc-500/30";
     }
@@ -389,7 +389,7 @@ export default function AccountDetailsPage() {
           </p>
           <button
             onClick={() => router.push("/crm/accounts")}
-            className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-white transition-colors hover:bg-emerald-700">
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700">
             <ArrowLeft className="h-4 w-4" />
             Back to Accounts
           </button>
@@ -434,11 +434,11 @@ export default function AccountDetailsPage() {
         </div>
 
         {/* Account Header */}
-        <div className="mb-8 rounded-xl border border-blue-500/20 bg-gradient-to-r from-blue-500/10 to-emerald-500/10 p-6">
+        <div className="mb-8 rounded-xl border border-blue-500/20 bg-gradient-to-r from-blue-500/10 to-blue-500/10 p-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex items-start gap-4">
               <div className="relative">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-emerald-400 text-xl font-bold text-white">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-400 text-xl font-bold text-white">
                   <Building2 className="h-8 w-8" />
                 </div>
                 <div className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-blue-500">
@@ -470,7 +470,7 @@ export default function AccountDetailsPage() {
                     <Phone className="h-4 w-4" />
                     <a
                       href={`tel:${account.phone_number}`}
-                      className="transition-colors hover:text-emerald-400">
+                      className="transition-colors hover:text-blue-400">
                       {account.phone_number}
                     </a>
                   </div>
@@ -542,8 +542,8 @@ export default function AccountDetailsPage() {
           {account.annual_revenue && (
             <div className="rounded-lg border border-zinc-700 bg-zinc-800/50 p-6">
               <div className="mb-3 flex items-center gap-3">
-                <div className="rounded-lg bg-green-500/20 p-2">
-                  <DollarSign className="h-5 w-5 text-green-400" />
+                <div className="rounded-lg bg-blue-500/20 p-2">
+                  <DollarSign className="h-5 w-5 text-blue-400" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-zinc-400">
@@ -559,8 +559,8 @@ export default function AccountDetailsPage() {
 
           <div className="rounded-lg border border-zinc-700 bg-zinc-800/50 p-6">
             <div className="mb-3 flex items-center gap-3">
-              <div className="rounded-lg bg-emerald-500/20 p-2">
-                <Calendar className="h-5 w-5 text-emerald-400" />
+              <div className="rounded-lg bg-blue-500/20 p-2">
+                <Calendar className="h-5 w-5 text-blue-400" />
               </div>
               <div>
                 <p className="text-sm font-medium text-zinc-400">Added Date</p>
@@ -600,7 +600,7 @@ export default function AccountDetailsPage() {
                   placeholder="Search leads..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-64 rounded-lg border border-zinc-700 bg-zinc-800 py-2 pl-10 pr-4 text-white placeholder-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="w-64 rounded-lg border border-zinc-700 bg-zinc-800 py-2 pl-10 pr-4 text-white placeholder-zinc-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                 />
               </div>
               <button className="flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-white hover:bg-zinc-700">
@@ -652,8 +652,8 @@ export default function AccountDetailsPage() {
                       <div className="flex items-center justify-between">
                         {/* Left side - Contact info */}
                         <div className="flex flex-1 items-center gap-3">
-                          <Avatar className="h-10 w-10 border border-emerald-500/20">
-                            <AvatarFallback className="bg-gradient-to-br from-emerald-400 to-purple-400 text-sm font-semibold text-white">
+                          <Avatar className="h-10 w-10 border border-blue-500/20">
+                            <AvatarFallback className="bg-gradient-to-br from-blue-400 to-purple-400 text-sm font-semibold text-white">
                               {getInitials(
                                 lead.first_name,
                                 lead.last_name,
@@ -664,14 +664,14 @@ export default function AccountDetailsPage() {
 
                           <div className="min-w-0 flex-1">
                             <div className="mb-1 flex items-center gap-2">
-                              <h4 className="font-medium text-white transition-colors group-hover:text-emerald-400">
+                              <h4 className="font-medium text-white transition-colors group-hover:text-blue-400">
                                 {getDisplayName(
                                   lead.first_name,
                                   lead.last_name,
                                   lead.email,
                                 )}
                               </h4>
-                              <ArrowRight className="h-3 w-3 text-zinc-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-emerald-400" />
+                              <ArrowRight className="h-3 w-3 text-zinc-500 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-blue-400" />
                             </div>
 
                             <div className="flex items-center gap-4 text-sm text-zinc-400">
@@ -689,7 +689,7 @@ export default function AccountDetailsPage() {
                                     e.stopPropagation();
                                     router.push(`/crm/leads/${lead.id}`);
                                   }}
-                                  className="text-emerald-400 underline hover:text-emerald-300">
+                                  className="text-blue-400 underline hover:text-blue-300">
                                   {lead.email}
                                 </button>
                               </div>
@@ -732,7 +732,7 @@ export default function AccountDetailsPage() {
                                 lead.campaign_names.map((campaignName, idx) => (
                                   <Badge
                                     key={`${campaignName}-${idx}`}
-                                    className="border-emerald-500/30 bg-emerald-500/20 text-emerald-400">
+                                    className="border-blue-500/30 bg-blue-500/20 text-blue-400">
                                     📧 {campaignName}
                                   </Badge>
                                 ))}
@@ -746,7 +746,7 @@ export default function AccountDetailsPage() {
                                 if (source === "campaign_contacts") {
                                   displayName = "Campaign";
                                   colorClass =
-                                    "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
+                                    "bg-blue-500/10 text-blue-400 border-blue-500/20";
                                 } else if (source === "imported_contacts") {
                                   displayName = "CSV";
                                   colorClass =
@@ -786,7 +786,7 @@ export default function AccountDetailsPage() {
                             e.stopPropagation();
                             router.push(`/crm/leads/${lead.id}`);
                           }}
-                          className="border-zinc-700 bg-zinc-800 text-white transition-all hover:bg-zinc-700 group-hover:border-emerald-500/50 group-hover:text-emerald-400">
+                          className="border-zinc-700 bg-zinc-800 text-white transition-all hover:bg-zinc-700 group-hover:border-blue-500/50 group-hover:text-blue-400">
                           <Eye className="h-4 w-4" />
                         </Button>
                       </div>
@@ -817,7 +817,7 @@ export default function AccountDetailsPage() {
                           onClick={() => setCurrentPage(page)}
                           className={`rounded-lg px-3 py-2 text-sm ${
                             isActive
-                              ? "bg-emerald-500 text-white"
+                              ? "bg-blue-500 text-white"
                               : "border border-zinc-700 bg-zinc-800 text-white hover:bg-zinc-700"
                           }`}>
                           {page}
@@ -873,7 +873,7 @@ export default function AccountDetailsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, name: e.target.value })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -886,7 +886,7 @@ export default function AccountDetailsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, domain: e.target.value })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -902,7 +902,7 @@ export default function AccountDetailsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, industry: e.target.value })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -917,7 +917,7 @@ export default function AccountDetailsPage() {
                             company_size: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Select size</option>
                         <option value="1-10">1-10</option>
                         <option value="11-50">11-50</option>
@@ -939,7 +939,7 @@ export default function AccountDetailsPage() {
                             account_status: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Select status</option>
                         <option value="active">Active</option>
                         <option value="inactive">Inactive</option>
@@ -963,7 +963,7 @@ export default function AccountDetailsPage() {
                             account_type: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -979,7 +979,7 @@ export default function AccountDetailsPage() {
                             lead_source: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -997,7 +997,7 @@ export default function AccountDetailsPage() {
                           website_url: e.target.value,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -1015,7 +1015,7 @@ export default function AccountDetailsPage() {
                             phone_number: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -1032,7 +1032,7 @@ export default function AccountDetailsPage() {
                             annual_revenue: parseInt(e.target.value) || 0,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -1050,7 +1050,7 @@ export default function AccountDetailsPage() {
                           address_line1: e.target.value,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -1067,7 +1067,7 @@ export default function AccountDetailsPage() {
                           address_line2: e.target.value,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -1082,7 +1082,7 @@ export default function AccountDetailsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, city: e.target.value })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -1095,7 +1095,7 @@ export default function AccountDetailsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, state: e.target.value })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -1111,7 +1111,7 @@ export default function AccountDetailsPage() {
                             postal_code: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -1129,7 +1129,7 @@ export default function AccountDetailsPage() {
                           description: e.target.value,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -1142,7 +1142,7 @@ export default function AccountDetailsPage() {
                       onChange={(e) =>
                         setEditForm({ ...editForm, owner: e.target.value })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <option value="">Select owner</option>
                       {crmUsers?.map((user) => (
                         <option key={user.id} value={user.id}>
@@ -1156,7 +1156,7 @@ export default function AccountDetailsPage() {
                     <button
                       type="submit"
                       disabled={updateAccountMutation.isPending}
-                      className="flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-600/20 px-3 py-2 text-sm text-emerald-400 transition-all duration-200 hover:border-emerald-500/50 hover:bg-emerald-600/30 hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-50">
+                      className="flex items-center gap-1.5 rounded-md border border-blue-500/30 bg-blue-600/20 px-3 py-2 text-sm text-blue-400 transition-all duration-200 hover:border-blue-500/50 hover:bg-blue-600/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50">
                       {updateAccountMutation.isPending ? (
                         <Loader className="h-3.5 w-3.5 animate-spin" />
                       ) : (
@@ -1230,7 +1230,7 @@ export default function AccountDetailsPage() {
                                     e.target.value as "delete" | "orphan",
                                   )
                                 }
-                                className="mt-0.5 text-emerald-500 focus:ring-emerald-500"
+                                className="mt-0.5 text-blue-500 focus:ring-blue-500"
                               />
                               <div>
                                 <span className="font-medium text-white">

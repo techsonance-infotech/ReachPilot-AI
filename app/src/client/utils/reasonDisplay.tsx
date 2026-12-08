@@ -105,7 +105,7 @@ export const getReasonColorScheme = (status: string): string => {
     case "send_email_4":
       return "bg-purple-600/20 text-purple-400 border-purple-600/30";
     case "completed":
-      return "bg-green-600/20 text-green-400 border-green-600/30";
+      return "bg-blue-600/20 text-blue-400 border-blue-600/30";
     default:
       return "bg-zinc-600/20 text-zinc-400 border-zinc-600/30";
   }

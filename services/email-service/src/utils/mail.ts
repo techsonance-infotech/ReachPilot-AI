@@ -20,7 +20,7 @@ import {
     EmailRow,
     mailboxProvider,
     MailboxRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { OpenEvent, LinkClickEvent } from "@/models/tracking";
 import sanitizeHTML from "sanitize-html";
 import MailComposer from "nodemailer/lib/mail-composer";

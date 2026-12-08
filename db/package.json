@@ -1,5 +1,5 @@
 {
-    "name": "@instasdr/db",
+    "name": "@reachpilot-ai/db",
     "version": "1.0.0",
     "scripts": {
         "build": "tsc",

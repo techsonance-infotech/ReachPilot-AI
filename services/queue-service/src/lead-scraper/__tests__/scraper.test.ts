@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { ScraperRawItemRow } from "@instasdr/db";
+import type { ScraperRawItemRow } from "@reachpilot-ai/db";
 
 vi.mock("@/config", () => ({
     default: {
@@ -19,6 +19,7 @@ vi.mock("@/config", () => ({
             productHuntToken: "",
             reacherApiUrl: "",
             reacherApiKey: "",
+            reacherProxy: null,
             emailVerifierProvider: "reacher",
             crons: {
                 techCrunch: "15 */6 * * *",
@@ -49,7 +50,13 @@ import {
 import { extractPageSignals, parseRssXml } from "../lib/html";
 import { buildDedupeKey } from "../pipeline/dedupe";
 import { generateEmailPatterns } from "../pipeline/findEmail";
+import {
+    clearReverseEnrichCache,
+    md5Email,
+    reverseEnrichEmail,
+} from "../pipeline/reverseEnrichEmail";
 import { scoreLead } from "../pipeline/score";
+import { verifyBestEmail } from "../pipeline/verifyEmail";
 import type { ClassifiedItem } from "../pipeline/classify";
 import type { ResolvedCompany } from "../pipeline/resolveCompany";
 import { buildScraperCronItems } from "../../workers/scraperCrons";
@@ -300,5 +307,79 @@ describe("Buying-Signal Lead Scraper", () => {
                 lastName: "Doe",
             }),
         ).toBe("dl:acme.ai:doe");
+    });
+
+    it("falls back safely when no verifier is configured", async () => {
+        const axios = (await import("axios")).default;
+        const getSpy = vi.spyOn(axios, "get").mockResolvedValue({
+            status: 404,
+            data: {},
+        } as never);
+        clearReverseEnrichCache();
+
+        const directResult = await verifyBestEmail([
+            { email: "founders@acme.ai", source: "public_page" },
+            { email: "jane@acme.ai", source: "pattern" },
+        ]);
+        expect(directResult).toEqual({
+            email: "founders@acme.ai",
+            emailStatus: "risky",
+        });
+
+        const patternOnlyResult = await verifyBestEmail([
+            { email: "jane@acme.ai", source: "pattern" },
+        ]);
+        expect(patternOnlyResult).toEqual({
+            email: null,
+            emailStatus: "none",
+        });
+
+        getSpy.mockRestore();
+    });
+
+    it("enriches profile details and confirms email patterns via Gravatar reverse lookup", async () => {
+        const axios = (await import("axios")).default;
+        clearReverseEnrichCache();
+        const trimmedHash = md5Email(" Jane@Acme.AI ");
+        expect(trimmedHash).toBe(md5Email("jane@acme.ai"));
+        expect(trimmedHash).toHaveLength(32);
+
+        const getSpy = vi.spyOn(axios, "get").mockImplementation(async (url) => {
+            if (String(url).includes("gravatar.com")) {
+                return {
+                    status: 200,
+                    data: {
+                        entry: [
+                            {
+                                displayName: "Jane Doe",
+                                name: { formatted: "Jane Doe" },
+                                aboutMe: "Founder at Acme AI",
+                                profileUrl: "https://gravatar.com/janedoe",
+                            },
+                        ],
+                    },
+                } as never;
+            }
+            return { status: 404, data: {} } as never;
+        });
+
+        const enriched = await reverseEnrichEmail("jane@acme.ai");
+        expect(enriched).toEqual({
+            matched: true,
+            source: "gravatar",
+            fullName: "Jane Doe",
+            bio: "Founder at Acme AI",
+            profileUrl: "https://gravatar.com/janedoe",
+        });
+
+        const verified = await verifyBestEmail([
+            { email: "jane@acme.ai", source: "pattern" },
+        ]);
+        expect(verified).toEqual({
+            email: "jane@acme.ai",
+            emailStatus: "risky",
+        });
+
+        getSpy.mockRestore();
     });
 });

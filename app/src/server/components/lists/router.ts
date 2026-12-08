@@ -5,7 +5,7 @@ import { ApiError } from "@/common/models/api/ApiError";
 import { createListBody } from "@/common/models/api/lists/crud";
 import * as controller from "./controller";
 import { getListsSearchParams } from "@/common/models/api/lists/crud";
-import { listRow, listUpdate } from "@instasdr/db";
+import { listRow, listUpdate } from "@reachpilot-ai/db";
 
 export const POST = route(
     {

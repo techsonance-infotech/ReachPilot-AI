@@ -47,7 +47,7 @@ import {
     CampaignOrganizationRow,
     CampaignContactInsert,
     Json,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { CampaignRowWithRelationships } from "@/common/models/api/campaigns/relationships";
 import {
     sellerPersonaRowWithMailboxes,
@@ -64,7 +64,7 @@ import {
 import dayjs from "@/common/utils/dayjs";
 import config from "@/server/config";
 import axios, { AxiosInstance } from "axios";
-import { EmailSentiment } from "@instasdr/db/src/types/knex";
+import { EmailSentiment } from "@reachpilot-ai/db/src/types/knex";
 
 interface Record {
     name: string;

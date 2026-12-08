@@ -1,4 +1,4 @@
-import { importedDomainRow } from "@instasdr/db";
+import { importedDomainRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const importedDomainsWithPageCount = z.object({

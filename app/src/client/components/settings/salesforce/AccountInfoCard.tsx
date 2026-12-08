@@ -24,7 +24,7 @@ const AccountInfoCard = ({ account, icon, iconBgColor }: Props) => {
             className={`flex h-12 w-12 items-center justify-center rounded-full ${iconBgColor}`}>
             {icon}
           </div>
-          <div className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-zinc-800 bg-green-500">
+          <div className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full border-2 border-zinc-800 bg-blue-500">
             <TiTick className="h-4 w-4 text-white" />
           </div>
         </div>

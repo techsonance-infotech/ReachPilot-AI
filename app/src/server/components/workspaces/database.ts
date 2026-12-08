@@ -1,12 +1,12 @@
 import { ApiError } from "@/common/models/api/ApiError";
-import { WithId, WorkspaceRole, WorkspaceUpdate } from "@instasdr/db";
+import { WithId, WorkspaceRole, WorkspaceUpdate } from "@reachpilot-ai/db";
 import {
     invitationInsert,
     InvitationInsert,
     invitationRow,
     InvitationUpdate,
-} from "@instasdr/db";
-import { workspaceInsert, WorkspaceInsert, workspaceRow } from "@instasdr/db";
+} from "@reachpilot-ai/db";
+import { workspaceInsert, WorkspaceInsert, workspaceRow } from "@reachpilot-ai/db";
 import {
     workspaceUserInsert,
     WorkspaceUserInsert,
@@ -14,7 +14,7 @@ import {
     WorkspaceUserRowWithRelationships,
     workspaceUserUpdate,
     WorkspaceUserUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     createSupabaseServiceClient,
     getUserById,

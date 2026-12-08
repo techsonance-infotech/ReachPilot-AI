@@ -1,5 +1,5 @@
 import pg from "@/services/db";
-import { mailboxStatus } from "@instasdr/db";
+import { mailboxStatus } from "@reachpilot-ai/db";
 
 export async function getMailboxStatusCounts() {
     const connectedRow = await pg("mailboxes")

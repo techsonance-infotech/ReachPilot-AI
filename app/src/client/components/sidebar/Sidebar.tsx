@@ -8,6 +8,7 @@ import {
 import config from "@/config";
 import { Button } from "../ui/button";
 import Link from "next/link";
+import Image from "next/image";
 import { ElementType, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { HiOutlineDotsCircleHorizontal } from "react-icons/hi";
@@ -510,11 +511,16 @@ export const Sidebar = () => {
       className={`fixed top-0 h-screen overflow-y-auto overflow-x-hidden bg-gradient-to-r from-black via-[#101010] to-[#181818ab] shadow-md ${isSettings ? "z-[49]" : "w-[255px]"}`}>
       <div className="relative flex h-full flex-col items-center justify-between">
         <div className="w-full">
-          <div className="pb-2 pl-8 pt-4">
+          <div className="pb-2 pl-6 pt-4">
             <Link href="/">
-              <div className="bg-gradient-to-r from-white to-gray-400 bg-clip-text text-xl font-bold text-transparent">
-                {config.appName || "InstaSDR.ai"}
-              </div>
+              <Image
+                src="/logo.png"
+                alt={config.appName || "ReachPilot-AI"}
+                width={185}
+                height={37}
+                className="h-auto w-[185px] object-contain"
+                priority
+              />
               <div className="mt-2 h-[2px] w-[60px] rounded-sm bg-gradient-to-r from-white/70 to-white/10"></div>
             </Link>
           </div>

@@ -2,7 +2,7 @@ import { getErrorMessage } from "@/utils/error";
 import logger from "@/utils/log";
 import { Connection, StandardSchema } from "jsforce";
 import config from "@/config";
-import { SalesforceAuthRow } from "@instasdr/db";
+import { SalesforceAuthRow } from "@reachpilot-ai/db";
 import { queueLimiter } from "@/services/rate-limiter";
 
 export async function getSalesforceCampaigns(

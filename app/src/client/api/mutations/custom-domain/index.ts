@@ -1,7 +1,7 @@
 import { customDomainApi } from "@/client/api/query-keys/customDomain";
 import { queryClient } from "@/client/components/LayoutClient";
 import apiClient from "@/client/services/api";
-import { CustomDomainRow } from "@instasdr/db";
+import { CustomDomainRow } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 
 export function useCreateCustomDomain() {

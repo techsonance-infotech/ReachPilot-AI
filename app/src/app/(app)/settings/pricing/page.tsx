@@ -247,7 +247,7 @@ export default function PricingPage() {
       toast("Payment successful. Changes will be reflected soon. 🎉", {
         duration: 5000,
         style: {
-          background: "#22c55e", // green-500
+          background: "#3b82f6", // green-500
           color: "#fff",
         },
       });
@@ -436,7 +436,7 @@ export default function PricingPage() {
         toast("Redirecting to checkout...", {
           duration: 5000,
           style: {
-            background: "#22c55e", // green-500
+            background: "#3b82f6", // green-500
             color: "#fff",
           },
         });

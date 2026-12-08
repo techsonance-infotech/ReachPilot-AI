@@ -120,7 +120,7 @@ export function EmailQAStep() {
                   {/* Simple Icon */}
                   <div className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center ${
                     isCompleted 
-                      ? "bg-[#006239]/20 text-[#006239]"
+                      ? "bg-[#2563eb]/20 text-[#2563eb]"
                       : "bg-zinc-800 text-zinc-500"
                   }`}>
                     {isCompleted ? (
@@ -134,7 +134,7 @@ export function EmailQAStep() {
                   <div className="flex-1">
                     <div className={`p-3 rounded-lg border ${
                       isCompleted 
-                        ? "border-[#006239]/30 bg-zinc-900/50"
+                        ? "border-[#2563eb]/30 bg-zinc-900/50"
                         : "border-zinc-800 bg-zinc-900/50"
                     }`}>
                       <div className="flex items-center justify-between">
@@ -142,11 +142,11 @@ export function EmailQAStep() {
                           <h4 className="text-sm font-medium text-white">{check.title}</h4>
                           <p className="text-xs text-zinc-400">{check.description}</p>
                           {isCompleted && check.details && (
-                            <p className="text-xs text-[#006239] mt-1">✓ {check.details}</p>
+                            <p className="text-xs text-[#2563eb] mt-1">✓ {check.details}</p>
                           )}
                         </div>
                         {isCompleted && (
-                          <Badge className="bg-[#006239] hover:bg-[#006239]/80 text-xs">
+                          <Badge className="bg-[#2563eb] hover:bg-[#2563eb]/80 text-xs">
                             Complete
                           </Badge>
                         )}

@@ -147,10 +147,10 @@ export default function PlanModal({
           <div
             className={cn(
               "rounded-full p-2.5",
-              isUpgrade ? "bg-[#0f2b23]" : "bg-[#4A2618]",
+              isUpgrade ? "bg-[#172554]" : "bg-[#4A2618]",
             )}>
             {isUpgrade ? (
-              <ArrowUpCircle className="h-6 w-6 text-green-400" />
+              <ArrowUpCircle className="h-6 w-6 text-blue-400" />
             ) : (
               <ArrowDownCircle className="h-6 w-6 text-orange-200" />
             )}
@@ -172,12 +172,12 @@ export default function PlanModal({
           className={cn(
             "mb-4 rounded-lg border p-3",
             isUpgrade
-              ? "border-[#224e3c] bg-[#122223]"
+              ? "border-[#1e40af] bg-[#122223]"
               : "border-[#70391b] bg-[#291a17]",
           )}>
           <div className="flex gap-2">
             {isUpgrade ? (
-              <CheckCircle className="h-6 w-6 text-green-400" />
+              <CheckCircle className="h-6 w-6 text-blue-400" />
             ) : (
               <Info className="h-6 w-6 text-[#f5d664]" />
             )}
@@ -185,7 +185,7 @@ export default function PlanModal({
               <p
                 className={cn(
                   "font-semibold",
-                  isUpgrade ? "text-green-200" : "text-[#f5d664]",
+                  isUpgrade ? "text-blue-200" : "text-[#f5d664]",
                 )}>
                 {isUpgrade
                   ? "Plan benefits will be activated immediately"
@@ -194,7 +194,7 @@ export default function PlanModal({
               <p
                 className={cn(
                   "text-md font-medium",
-                  isUpgrade ? "text-green-400" : "text-[#c89f42]",
+                  isUpgrade ? "text-blue-400" : "text-[#c89f42]",
                 )}>
                 {isUpgrade
                   ? `Your ${plan.plan_name} benefits will be available immediately after upgrading. Any unused credits from your ${activeSubscription?.pricing_plan?.plan_name} will carry over.`
@@ -359,7 +359,7 @@ export default function PlanModal({
                           <Checkbox
                             checked={selectedAddons[key] || false}
                             onCheckedChange={() => handleAddonToggle(key)}
-                            className="border-zinc-700 data-[state=checked]:border-green-600 data-[state=checked]:bg-green-600"
+                            className="border-zinc-700 data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600"
                           />
                           <div className="flex-1">
                             <div className="flex items-center justify-between">
@@ -403,7 +403,7 @@ export default function PlanModal({
         <div className="mb-6 rounded-lg border border-gray-700 bg-gray-800 p-4">
           <div className="flex items-center justify-between">
             <span className="text-lg font-semibold">Total Amount:</span>
-            <span className="text-xl font-bold text-green-400">
+            <span className="text-xl font-bold text-blue-400">
               ${calculateAmount()}
             </span>
           </div>
@@ -421,7 +421,7 @@ export default function PlanModal({
               isDowngradeBlocked
                 ? "cursor-not-allowed bg-gray-600 opacity-50"
                 : isUpgrade
-                  ? "bg-[#347658] hover:bg-green-600"
+                  ? "bg-[#1d4ed8] hover:bg-blue-600"
                   : "bg-[#8c2823] hover:bg-[#9B2C2C]",
             )}
             onClick={handleConfirm}

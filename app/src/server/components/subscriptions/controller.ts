@@ -18,7 +18,7 @@ import {
     SubscriptionCreditColumn,
     subscriptionCreditSource,
     emailProxyStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "@/common/utils/dayjs";
 import {
     getAllWorkspacesBySubscription,

@@ -1,5 +1,5 @@
 import { Input } from "@/client/components/forms/components/Input";
-import { CampaignRow, campaignType } from "@instasdr/db";
+import { CampaignRow, campaignType } from "@reachpilot-ai/db";
 import {
   Tooltip,
   TooltipContent,

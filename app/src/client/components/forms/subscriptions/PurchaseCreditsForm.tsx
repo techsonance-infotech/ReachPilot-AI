@@ -2,7 +2,7 @@
 
 import { Slider } from "../../ui/slider";
 import { Text } from "@/client/components/ui/text";
-import { SubscriptionCreditProductRow } from "@instasdr/db";
+import { SubscriptionCreditProductRow } from "@reachpilot-ai/db";
 import { Formik, Form, FormikConfig, Field, FieldProps } from "formik";
 import { z } from "zod";
 import { toFormikValidationSchema } from "zod-formik-adapter";

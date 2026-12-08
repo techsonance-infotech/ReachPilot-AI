@@ -1,7 +1,7 @@
 import { useDeleteMailbox } from "@/client/api/mutations/mailbox";
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
 import { useUser } from "@/client/hooks/useUser";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Mail, Trash2, Users, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -194,7 +194,7 @@ export const DeleteMailboxAlertDialog = ({
                           </span>
                         </div>
                         <div className="mt-1 flex items-center gap-2 text-zinc-300">
-                          <Mail className="h-4 w-4 text-green-400" />
+                          <Mail className="h-4 w-4 text-blue-400" />
                           <span>Used in campaign:</span>
                           <span className="font-medium text-white">
                             {usage.campaign}

@@ -1,4 +1,4 @@
-import type { ScraperRawItemRow } from "@instasdr/db";
+import type { ScraperRawItemRow } from "@reachpilot-ai/db";
 import {
     domainFromEmail,
     extractApexDomain,

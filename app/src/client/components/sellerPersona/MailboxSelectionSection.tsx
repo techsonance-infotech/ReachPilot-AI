@@ -7,7 +7,7 @@ import {
   Square,
   X,
 } from "lucide-react";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import { NewCreateSelect } from "@/client/components/forms/components/NewCreateSelect";
 import { PersonaFormikProps } from "./formTypes";
 import { sellerPersonaApi } from "@/client/api/query-keys/sellerPersona";

@@ -21,7 +21,7 @@ import {
     campaignType,
     ContactUpdate,
     CampaignContactUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { DomainFilters, ExtendedContact } from "@/tasks/base.task";
 import pg from "@/services/db";
 

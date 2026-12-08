@@ -1,4 +1,4 @@
-import { CampaignEmailSequence, videoJobStatus } from "@instasdr/db";
+import { CampaignEmailSequence, videoJobStatus } from "@reachpilot-ai/db";
 import {
     getCampaignMetadata,
     getPendingTestEmailRequests,
@@ -12,7 +12,7 @@ import {
     insertVideoIntoHtml,
     insertVideoIntoText,
 } from "@/utils/email";
-import { GenerateEmailOutput } from "@instasdr/prompts/src/models/emails/generate-email";
+import { GenerateEmailOutput } from "@reachpilot-ai/prompts/src/models/emails/generate-email";
 
 export const processPendingTestEmailRequests = async () => {
     const pendingTestEmailRequests = await getPendingTestEmailRequests();

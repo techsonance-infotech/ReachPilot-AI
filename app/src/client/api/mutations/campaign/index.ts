@@ -38,7 +38,7 @@ import {
     CampaignCompanyUpdate,
     SellerPersonaRow,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 
 export function useLaunchCampaign() {

@@ -29,7 +29,7 @@ import {
   genericStatus,
   videoJobStatus,
   WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import React, {
   createContext,

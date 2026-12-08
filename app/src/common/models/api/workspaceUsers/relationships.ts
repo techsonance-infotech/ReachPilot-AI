@@ -1,4 +1,4 @@
-import { workspaceUserRow, userRow } from "@instasdr/db";
+import { workspaceUserRow, userRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const workspaceUserRowWithRelationships = workspaceUserRow.extend({

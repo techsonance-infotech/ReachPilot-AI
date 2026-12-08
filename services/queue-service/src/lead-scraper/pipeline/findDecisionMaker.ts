@@ -1,4 +1,4 @@
-import type { ScraperRawItemRow } from "@instasdr/db";
+import type { ScraperRawItemRow } from "@reachpilot-ai/db";
 import { fetchJson } from "../lib/http";
 import type { ClassifiedItem } from "./classify";
 import type { ResolvedCompany } from "./resolveCompany";

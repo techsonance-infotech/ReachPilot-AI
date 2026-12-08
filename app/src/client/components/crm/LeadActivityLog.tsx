@@ -110,13 +110,13 @@ const ActivityIcon = ({ type }: { type: string }) => {
     case "LinkClick":
       return <MousePointer className="h-4 w-4 text-purple-400" />;
     case "Reply":
-      return <Reply className="h-4 w-4 text-green-400" />;
+      return <Reply className="h-4 w-4 text-blue-400" />;
     case "Unsubscribe":
       return <UserX className="h-4 w-4 text-red-400" />;
     case "Bounced":
       return <AlertCircle className="h-4 w-4 text-yellow-400" />;
     case "Send":
-      return <Send className="h-4 w-4 text-emerald-400" />;
+      return <Send className="h-4 w-4 text-blue-400" />;
     case "Schedule":
       return <Calendar className="h-4 w-4 text-blue-400" />;
     case "VideoClick":
@@ -139,13 +139,13 @@ const getActivityColor = (type: string) => {
     case "LinkClick":
       return "text-purple-400";
     case "Reply":
-      return "text-green-400";
+      return "text-blue-400";
     case "Unsubscribe":
       return "text-red-400";
     case "Bounced":
       return "text-yellow-400";
     case "Send":
-      return "text-emerald-400";
+      return "text-blue-400";
     case "Schedule":
       return "text-blue-400";
     case "VideoClick":
@@ -318,7 +318,7 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
                   : activity.lead_status === "contacted"
                     ? "bg-yellow-500/20 text-yellow-400"
                     : activity.lead_status === "qualified"
-                      ? "bg-green-500/20 text-green-400"
+                      ? "bg-blue-500/20 text-blue-400"
                       : "bg-zinc-500/20 text-zinc-400"
               }`}>
               {activity.lead_status || "Unknown"}
@@ -331,14 +331,14 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
       <div className="grid grid-cols-2 gap-4 px-6 py-4 sm:grid-cols-4 lg:grid-cols-7">
         <div className="rounded-lg border border-zinc-700 bg-zinc-800 p-3">
           <div className="mb-1 flex items-center gap-2">
-            <Send className="h-4 w-4 text-emerald-400" />
+            <Send className="h-4 w-4 text-blue-400" />
             <span className="text-xs text-zinc-400">Sent</span>
           </div>
           <div className="text-lg font-bold">{activity.total_emails_sent}</div>
         </div>
         <div className="rounded-lg border border-zinc-700 bg-zinc-800 p-3">
           <div className="mb-1 flex items-center gap-2">
-            <Reply className="h-4 w-4 text-green-400" />
+            <Reply className="h-4 w-4 text-blue-400" />
             <span className="text-xs text-zinc-400">Replies</span>
           </div>
           <div className="text-lg font-bold">{activity.total_replies}</div>
@@ -373,7 +373,7 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
         </div>
         <div className="rounded-lg border border-zinc-700 bg-zinc-800 p-3">
           <div className="mb-1 flex items-center gap-2">
-            <Activity className="h-4 w-4 text-emerald-400" />
+            <Activity className="h-4 w-4 text-blue-400" />
             <span className="text-xs text-zinc-400">Score</span>
           </div>
           <div className="text-lg font-bold">{activity.lead_score || 0}</div>
@@ -398,7 +398,7 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
               }
               className={`flex items-center gap-2 border-b-2 py-4 text-sm font-medium ${
                 activeTab === tab.id
-                  ? "border-emerald-500 text-emerald-500"
+                  ? "border-blue-500 text-blue-500"
                   : "border-transparent text-zinc-400 hover:text-zinc-300"
               }`}>
               <tab.icon className="h-4 w-4" />
@@ -429,11 +429,11 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
                           <div
                             className={`flex h-8 w-8 items-center justify-center rounded-full ${
                               item.data.direction === "sent"
-                                ? "bg-emerald-500/20"
+                                ? "bg-blue-500/20"
                                 : "bg-blue-500/20"
                             }`}>
                             {item.data.direction === "sent" ? (
-                              <ArrowRight className="h-4 w-4 text-emerald-400" />
+                              <ArrowRight className="h-4 w-4 text-blue-400" />
                             ) : (
                               <ArrowLeft className="h-4 w-4 text-blue-400" />
                             )}
@@ -493,7 +493,7 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
                       {/* Campaign Info */}
                       {item.data.campaign_name && (
                         <div className="mb-3">
-                          <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2 py-1 text-xs text-emerald-400">
+                          <span className="inline-flex items-center rounded-full bg-blue-500/20 px-2 py-1 text-xs text-blue-400">
                             Campaign: {item.data.campaign_name}
                           </span>
                         </div>
@@ -567,11 +567,11 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
                       <div
                         className={`flex h-8 w-8 items-center justify-center rounded-full ${
                           email.direction === "sent"
-                            ? "bg-emerald-500/20"
+                            ? "bg-blue-500/20"
                             : "bg-blue-500/20"
                         }`}>
                         {email.direction === "sent" ? (
-                          <ArrowRight className="h-4 w-4 text-emerald-400" />
+                          <ArrowRight className="h-4 w-4 text-blue-400" />
                         ) : (
                           <ArrowLeft className="h-4 w-4 text-blue-400" />
                         )}
@@ -633,7 +633,7 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
                   {/* Campaign Info */}
                   {email.campaign_name && (
                     <div className="mb-3">
-                      <span className="inline-flex items-center rounded-full bg-emerald-500/20 px-2 py-1 text-xs text-emerald-400">
+                      <span className="inline-flex items-center rounded-full bg-blue-500/20 px-2 py-1 text-xs text-blue-400">
                         Campaign: {email.campaign_name}
                       </span>
                     </div>
@@ -792,7 +792,7 @@ export const LeadActivityLog: React.FC<LeadActivityLogProps> = ({
                   {activity.campaigns.map((campaign, index) => (
                     <span
                       key={index}
-                      className="inline-flex items-center rounded-full bg-emerald-500/20 px-3 py-1 text-sm text-emerald-400">
+                      className="inline-flex items-center rounded-full bg-blue-500/20 px-3 py-1 text-sm text-blue-400">
                       {campaign}
                     </span>
                   ))}

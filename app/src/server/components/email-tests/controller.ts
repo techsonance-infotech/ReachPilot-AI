@@ -8,7 +8,7 @@ import {
     videoJobStatus,
     emailStatus,
     EmailInsert,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     getCampaignVideoHTML,
     getCampaignVideoText,

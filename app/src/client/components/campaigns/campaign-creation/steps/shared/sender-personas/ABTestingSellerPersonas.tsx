@@ -44,8 +44,8 @@ export function ABTestingSellerPersonas({
               <UserCircle2 className="h-8 w-8 text-blue-400" />
             </div>
             <Plus className="mx-2 h-5 w-5 text-zinc-500" />
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-green-500/20">
-              <UserCircle2 className="h-8 w-8 text-green-400" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-500/20">
+              <UserCircle2 className="h-8 w-8 text-blue-400" />
             </div>
           </div>
           <p className="mt-3 text-center text-xs text-zinc-500">

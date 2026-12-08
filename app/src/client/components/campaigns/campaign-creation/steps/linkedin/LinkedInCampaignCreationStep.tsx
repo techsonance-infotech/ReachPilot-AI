@@ -29,7 +29,7 @@ import { useUser } from "@/client/hooks/useUser";
 import { isMissingAccountInfo } from "@/client/services/isMissingAccountInfo";
 import { GenerateCampaignResponse } from "@/common/models/api/campaigns/generate";
 import { cn } from "@/client/utils/cn";
-import { campaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { FormikHelpers } from "formik";
@@ -41,7 +41,7 @@ import { URLForm, UrlFormValues } from "../shared/url/URLForm";
 import { useCampaignCreationContext } from "../../CampaignCreationContext";
 import { useRouter } from "next/navigation";
 import { Weekday } from "@/types/linkedin";
-import { CampaignType } from "@instasdr/db/src/types/knex";
+import { CampaignType } from "@reachpilot-ai/db/src/types/knex";
 import { formatCompanyDetails } from "../shared/url/URLStep";
 
 type CampaignCreationWizardProps = {

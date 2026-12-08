@@ -94,7 +94,7 @@ import {
     responseMode,
     ListRow,
     CampaignLeadListType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { CampaignRowWithRelationships } from "@/common/models/api/campaigns/relationships";
 import { Person as ApolloPerson, EnrichedPerson } from "@/common/models/apollo";
 import {
@@ -125,14 +125,14 @@ import { deductCredits } from "../subscription-credits/credit-manager";
 import { CreditType, UnsubscribeType } from "../../../../../db/src/types/knex";
 import _ from "lodash";
 import { getAllImportedDomains } from "../domainsList/database";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 import {
     ChannelType,
     generateEmail,
     GenerateEmailOptions,
     getCustomBodyPrompt,
     getCustomSubjectPrompt,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 import { getCustomDomainByDomain } from "@/server/components/custom-domains/database";
 import { extractDomainFromEmail } from "@/common/utils/emails/convert";
 import {
@@ -168,7 +168,7 @@ import { getWorkspace } from "@/server/components/workspaces/database";
 import {
     clearResearchCache,
     getCacheStats,
-} from "@instasdr/prompts/src/functions/emails/enhance-email";
+} from "@reachpilot-ai/prompts/src/functions/emails/enhance-email";
 import {
     createList,
     getNewListName,
@@ -6096,26 +6096,26 @@ export function getEmailDetails(
 ) {
     const contactDetails = `${toName(contact)} (${contact.email})`;
 
-    let subject = "InstaSDR - Response from a lead";
+    let subject = "ReachPilot-AI - Response from a lead";
     let bodyText = `${contactDetails} has responded to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
-    let bodyHtml = `<p>${contactDetails} has responded to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>InstaSDR Team</p><br><br><hr><br><br>${email.body_html}`;
+    let bodyHtml = `<p>${contactDetails} has responded to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
 
     if (
         emailSentiment.email_sentiment ===
         responseType.Values.positive_interested
     ) {
-        subject = "InstaSDR - Positive response from a lead";
+        subject = "ReachPilot-AI - Positive response from a lead";
         bodyText = `${contactDetails} has responded positively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
-        bodyHtml = `<p>${contactDetails} has responded positively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>InstaSDR Team</p><br><br><hr><br><br>${email.body_html}`;
+        bodyHtml = `<p>${contactDetails} has responded positively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 
     if (
         emailSentiment.email_sentiment ===
         responseType.Values.negative_nasty_unsubscribe
     ) {
-        subject = "InstaSDR - Negative response from a lead";
+        subject = "ReachPilot-AI - Negative response from a lead";
         bodyText = `${contactDetails} has responded negatively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
-        bodyHtml = `<p>${contactDetails} has responded negatively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>InstaSDR Team</p><br><br><hr><br><br>${email.body_html}`;
+        bodyHtml = `<p>${contactDetails} has responded negatively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 
     return {

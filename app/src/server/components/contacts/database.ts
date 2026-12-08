@@ -4,7 +4,7 @@ import {
     ContactInsert,
     ContactRow,
     ContactUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import log from "@/server/utils/log";
 import { splitIntoChunks } from "@/server/utils/array";

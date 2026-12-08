@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from "@/client/components/ui/select";
 import { Textarea } from "@/client/components/ui/textarea";
-import { campaignLeadListType, campaignType } from "@instasdr/db";
+import { campaignLeadListType, campaignType } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { ErrorMessage, Field, FieldProps, Form, Formik } from "formik";
 import {
@@ -580,7 +580,7 @@ export const ABMMarketingCampaignCreationForm = () => {
                     type="submit"
                     variant="prominent"
                     className={cn(
-                      "mb-6 rounded-xl !bg-gradient-to-r !from-[#006239] !to-[#006239] text-xl opacity-100 hover:!from-[#005c33] hover:!to-[#005c33]",
+                      "mb-6 rounded-xl !bg-gradient-to-r !from-[#2563eb] !to-[#2563eb] text-xl opacity-100 hover:!from-[#1d4ed8] hover:!to-[#1d4ed8]",
                       {
                         "opacity-50":
                           isGenerating || !isValid || !values?.listId,

@@ -18,7 +18,7 @@ import {
     EmailResponseInsert,
     mailboxProvider,
     mailboxStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import logger from "@/utils/log";
 import config from "@/config";
 import {

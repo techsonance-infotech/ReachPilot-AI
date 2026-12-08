@@ -8,7 +8,7 @@ import {
     contactDoNotSendReason,
     thirdPartyServiceEndpoint,
     CampaignOffer,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     searchApolloContacts,
     searchOrganizations,

@@ -7,7 +7,7 @@ import {
     CreateCompanyDetailsBody,
     GenerateCompanyDetailsBody,
 } from "@/common/models/api/company/generate";
-import { CompanyDetailRow } from "@instasdr/db";
+import { CompanyDetailRow } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 
 export const useGenerateCompanyDetails = () => {

@@ -11,7 +11,7 @@ import {
 } from "@/tasks/enrichLeads/controller";
 import { splitIntoChunks } from "@/utils/array";
 import { isVideoCampaign } from "@/tasks/base.task";
-import { isIntentCampaign, isLinkedInCampaignType } from "@instasdr/db";
+import { isIntentCampaign, isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 const enrichLeadsPayload = z.object({
     campaignId: z.string().optional(),

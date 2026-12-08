@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { knex as dbTypes } from "@instasdr/db";
+import { knex as dbTypes } from "@reachpilot-ai/db";
 import pg from "@/services/db";
 
 const DEFAULT_TTL_MS = 24 * 60 * 60 * 1000;

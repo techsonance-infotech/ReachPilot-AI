@@ -23,7 +23,7 @@ import {
     CampaignContactUpdate,
     contactNextAction,
     campaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { supabase } from "@/services/supabase";
 import { addJob } from "@/workers";
 import {

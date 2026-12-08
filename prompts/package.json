@@ -1,5 +1,5 @@
 {
-    "name": "@instasdr/prompts",
+    "name": "@reachpilot-ai/prompts",
     "version": "1.0.0",
     "main": "src/index.js",
     "scripts": {},
@@ -8,8 +8,8 @@
     "license": "ISC",
     "description": "",
     "devDependencies": {
-        "@instasdr/app": "1.0.0",
-        "@instasdr/db": "1.0.0",
+        "@reachpilot-ai/app": "1.0.0",
+        "@reachpilot-ai/db": "1.0.0",
         "@langchain/core": "^0.3.3",
         "@langchain/openai": "^0.3.0",
         "dotenv": "^16.4.5",

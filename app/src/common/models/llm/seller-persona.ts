@@ -1,4 +1,4 @@
-import { emailPsychology } from "@instasdr/db";
+import { emailPsychology } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const sellerPersonaTraitsFromLLM = z.object({

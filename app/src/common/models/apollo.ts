@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { pagination } from "./common";
-import { companySizes } from "@instasdr/db";
+import { companySizes } from "@reachpilot-ai/db";
 
 export const leadSearchOptions = z.object({
     jobTitles: z.array(z.string()),

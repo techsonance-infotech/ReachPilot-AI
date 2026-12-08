@@ -8,7 +8,7 @@ import {
     SubscriptionCreditInsert,
     SubscriptionRowWithRelationships,
     subscriptionCreditSource,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     createSupabaseServiceClient,
     getUserById,

@@ -5,7 +5,7 @@ import {
   EnhancedCampaignWithStats,
   isLinkedInCampaignType,
   CampaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
   Target,
   CheckCircle,
@@ -104,7 +104,7 @@ const WorkflowNode: React.FC<WorkflowNodeProps> = ({
   const getIconClasses = () => {
     switch (variant) {
       case "success":
-        return "text-green-400";
+        return "text-blue-400";
       case "warning":
         return "text-yellow-400";
       case "error":

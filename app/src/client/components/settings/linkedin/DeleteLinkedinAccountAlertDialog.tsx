@@ -195,7 +195,7 @@ export const DeleteLinkedinAccountAlertDialog = ({
                               </span>
                             </div>
                             <div className="mt-1 flex items-center gap-2 text-zinc-300">
-                              <Mail className="h-4 w-4 text-green-400" />
+                              <Mail className="h-4 w-4 text-blue-400" />
                               <span className="whitespace-nowrap">
                                 Used in campaign:
                               </span>
@@ -274,7 +274,7 @@ export const DeleteLinkedinAccountAlertDialog = ({
                     <Button
                       onClick={handleAutomatedDelete}
                       disabled={isDeletingAutomated}
-                      className="w-full border border-green-500/20 bg-green-500/10 text-green-400 hover:bg-green-500/20">
+                      className="w-full border border-blue-500/20 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20">
                       {isDeletingAutomated ? (
                         <>
                           <Loader2 className="mr-2 h-4 w-4 animate-spin" />

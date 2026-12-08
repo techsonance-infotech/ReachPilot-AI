@@ -10,7 +10,7 @@ import {
     campaignType,
     isIntentCampaign,
     isLinkedInCampaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     scheduleEmailGenerationTask,
     scheduleVideoGenerationTask,

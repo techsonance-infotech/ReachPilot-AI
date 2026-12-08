@@ -3,7 +3,7 @@ import {
     createSupabaseServerClient,
 } from "@/server/services/supabase";
 import { leadActivityService } from "@/server/services/lead-activity";
-import { Json } from "@instasdr/db/src/models/common";
+import { Json } from "@reachpilot-ai/db/src/models/common";
 import logger from "@/server/utils/log";
 import { getCrmAccountsByCampaignStatus } from "./database";
 
@@ -1485,7 +1485,7 @@ export async function createDefaultOpportunityStages(workspaceId: string) {
             position: 6,
             is_closed_won: true,
             is_closed_lost: false,
-            stage_color: "#10B981",
+            stage_color: "#3b82f6",
         },
         {
             name: "Closed Lost",

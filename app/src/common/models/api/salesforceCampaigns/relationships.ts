@@ -1,4 +1,4 @@
-import { salesforceCampaignRow } from "@instasdr/db";
+import { salesforceCampaignRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const salesforceCampaignRowWithCount = salesforceCampaignRow.extend({

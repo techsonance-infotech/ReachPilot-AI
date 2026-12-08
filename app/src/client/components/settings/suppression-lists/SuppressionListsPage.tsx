@@ -155,26 +155,26 @@ export default function SuppressionListsPage() {
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
             {/* Domain Suppression Instructions */}
-            <div className="rounded-md border border-emerald-800 bg-emerald-950/30 p-4">
+            <div className="rounded-md border border-blue-800 bg-blue-950/30 p-4">
               <h3 className="mb-3 flex items-center text-base font-medium text-white">
                 <Globe className="mr-2 h-4 w-4" />
                 Domain Suppression
               </h3>
               <div className="space-y-2 text-sm text-zinc-300">
                 <div className="flex items-start">
-                  <span className="mr-2 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+                  <span className="mr-2 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
                     1
                   </span>
                   <span>Upload a CSV with domains</span>
                 </div>
                 <div className="flex items-start">
-                  <span className="mr-2 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+                  <span className="mr-2 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
                     2
                   </span>
                   <span>Select that domain list below</span>
                 </div>
                 <div className="flex items-start">
-                  <span className="mr-2 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+                  <span className="mr-2 flex h-5 w-5 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">
                     3
                   </span>
                   <span>Save your settings</span>
@@ -186,7 +186,7 @@ export default function SuppressionListsPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-emerald-600 text-emerald-300 hover:bg-emerald-600/20">
+                  className="border-blue-600 text-blue-300 hover:bg-blue-600/20">
                   <Upload className="mr-1 h-3 w-3" />
                   Upload Domain CSV
                   <ExternalLink className="ml-1 h-3 w-3" />
@@ -245,7 +245,7 @@ export default function SuppressionListsPage() {
 
       {/* Success notification */}
       {savedSuccessfully && (
-        <div className="mb-6 flex items-center justify-center rounded-md border border-green-900/30 bg-green-950/20 p-3 text-green-400">
+        <div className="mb-6 flex items-center justify-center rounded-md border border-blue-900/30 bg-blue-950/20 p-3 text-blue-400">
           <Check className="mr-2 h-5 w-5" />
           <span>Suppression lists saved successfully</span>
         </div>
@@ -294,7 +294,7 @@ export default function SuppressionListsPage() {
                         key={list.id}
                         className={`flex cursor-pointer items-center rounded-md border p-3 transition-colors ${
                           workspaceSuppressedLists.includes(list.id)
-                            ? "border-green-600 bg-green-950/20"
+                            ? "border-blue-600 bg-blue-950/20"
                             : "border-zinc-800 hover:border-zinc-700"
                         } `}
                         onClick={() => toggleWorkspaceList(list.id)}>
@@ -369,7 +369,7 @@ export default function SuppressionListsPage() {
                               key={list.id}
                               className={`flex cursor-pointer items-center rounded-md border p-3 transition-colors ${
                                 workspaceSuppressedLists.includes(list.id)
-                                  ? "border-green-600 bg-green-950/20"
+                                  ? "border-blue-600 bg-blue-950/20"
                                   : "border-zinc-800 hover:border-zinc-700"
                               } `}
                               onClick={() => toggleWorkspaceList(list.id)}>
@@ -425,7 +425,7 @@ export default function SuppressionListsPage() {
                               key={list.id}
                               className={`flex cursor-pointer items-center rounded-md border p-3 transition-colors ${
                                 workspaceSuppressedLists.includes(list.id)
-                                  ? "border-green-600 bg-green-950/20"
+                                  ? "border-blue-600 bg-blue-950/20"
                                   : "border-zinc-800 hover:border-zinc-700"
                               } `}
                               onClick={() => toggleWorkspaceList(list.id)}>
@@ -481,7 +481,7 @@ export default function SuppressionListsPage() {
                               key={list.id}
                               className={`flex cursor-pointer items-center rounded-md border p-3 transition-colors ${
                                 workspaceSuppressedLists.includes(list.id)
-                                  ? "border-green-600 bg-green-950/20"
+                                  ? "border-blue-600 bg-blue-950/20"
                                   : "border-zinc-800 hover:border-zinc-700"
                               } `}
                               onClick={() => toggleWorkspaceList(list.id)}>

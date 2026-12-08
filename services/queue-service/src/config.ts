@@ -186,6 +186,14 @@ const config = {
         productHuntToken: env.PRODUCT_HUNT_TOKEN?.trim() || "",
         reacherApiUrl: env.REACHER_API_URL?.trim() || "",
         reacherApiKey: env.REACHER_API_KEY?.trim() || "",
+        reacherProxy: env.REACHER_PROXY_HOST?.trim()
+            ? {
+                  host: env.REACHER_PROXY_HOST.trim(),
+                  port: getNumber("REACHER_PROXY_PORT", 1080),
+                  username: env.REACHER_PROXY_USERNAME?.trim() || undefined,
+                  password: env.REACHER_PROXY_PASSWORD?.trim() || undefined,
+              }
+            : null,
         emailVerifierProvider:
             (env.EMAIL_VERIFIER_PROVIDER || "reacher").toLowerCase() ===
             "million_verifier"

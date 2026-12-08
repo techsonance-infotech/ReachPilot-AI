@@ -34,7 +34,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/dialog";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import { useUser } from "@/client/hooks/useUser";
 import {
   LinkedInAccount,
@@ -427,7 +427,7 @@ export default function SellerPersonaForm({
 
               <Button
                 type="button"
-                className="h-auto gap-0 bg-[#006239] !px-6 !py-2.5 text-base hover:bg-opacity-90"
+                className="h-auto gap-0 bg-[#2563eb] !px-6 !py-2.5 text-base hover:bg-opacity-90"
                 disabled={
                   !user.canEdit ||
                   isSellerPersonaCreationPending ||

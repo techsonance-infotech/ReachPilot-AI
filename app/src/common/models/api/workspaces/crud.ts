@@ -1,5 +1,5 @@
-import { workspaceRole } from "@instasdr/db";
-import { workspaceUpdate } from "@instasdr/db";
+import { workspaceRole } from "@reachpilot-ai/db";
+import { workspaceUpdate } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const updateWorkspaceBody = workspaceUpdate

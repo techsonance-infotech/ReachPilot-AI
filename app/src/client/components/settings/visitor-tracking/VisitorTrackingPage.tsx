@@ -176,7 +176,7 @@ type CustomDomain = {
           {loading && (
             <div className="flex items-center justify-center py-20">
               <div className="text-center space-y-4">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#00724c] mx-auto"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#3b82f6] mx-auto"></div>
                 <p className="text-zinc-400">Loading tracking pixels...</p>
               </div>
             </div>
@@ -191,7 +191,7 @@ type CustomDomain = {
                 <h3 className="text-lg font-medium">Implementation Steps</h3>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                    <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                       <Copy className="w-4 h-4 text-white" />
                     </div>
                     <div>
@@ -202,7 +202,7 @@ type CustomDomain = {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                    <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                       <Code className="w-4 h-4 text-white" />
                     </div>
                     <div>
@@ -211,7 +211,7 @@ type CustomDomain = {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                    <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                       <Link className="w-4 h-4 text-white" />
                     </div>
                     <div>
@@ -220,7 +220,7 @@ type CustomDomain = {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                    <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                       <Check className="w-4 h-4 text-white" />
                     </div>
                     <div>
@@ -257,7 +257,7 @@ type CustomDomain = {
                     <div>
                       <label className="mb-2 block text-sm text-zinc-300">Name</label>
                       <input
-                        className="w-full rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 placeholder-zinc-500 focus:border-[#00724c] focus:outline-none focus:ring-1 focus:ring-[#00724c]/20"
+                        className="w-full rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 placeholder-zinc-500 focus:border-[#3b82f6] focus:outline-none focus:ring-1 focus:ring-[#3b82f6]/20"
                         placeholder="Website Pixel"
                         value={newName}
                         onChange={(e) => setNewName(e.target.value)}
@@ -268,7 +268,7 @@ type CustomDomain = {
                         Custom Domain <span className="text-zinc-500">(Optional)</span>
                       </label>
                       <select
-                        className="w-full rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 focus:border-[#00724c] focus:outline-none focus:ring-1 focus:ring-[#00724c]/20"
+                        className="w-full rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 focus:border-[#3b82f6] focus:outline-none focus:ring-1 focus:ring-[#3b82f6]/20"
                         value={selectedCustomDomainId}
                         onChange={(e) => setSelectedCustomDomainId(e.target.value)}
                       >
@@ -288,7 +288,7 @@ type CustomDomain = {
                     <div>
                       <label className="mb-2 block text-sm text-zinc-300">Initial allowed domains (comma-separated)</label>
                       <input
-                        className="w-full rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 placeholder-zinc-500 focus:border-[#00724c] focus:outline-none focus:ring-1 focus:ring-[#00724c]/20"
+                        className="w-full rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 placeholder-zinc-500 focus:border-[#3b82f6] focus:outline-none focus:ring-1 focus:ring-[#3b82f6]/20"
                         placeholder="example.com, sub.example.com"
                         value={newAllowedDomains}
                         onChange={(e) => setNewAllowedDomains(e.target.value)}
@@ -299,7 +299,7 @@ type CustomDomain = {
                       <Button 
                         type="submit" 
                         disabled={creating} 
-                        className="bg-[#006239] border border-[#00724c] hover:bg-[#005c33]"
+                        className="bg-[#2563eb] border border-[#3b82f6] hover:bg-[#1d4ed8]"
                       >
                         {creating ? "Creating..." : "Create Pixel"}
                       </Button>
@@ -317,7 +317,7 @@ type CustomDomain = {
                 <h3 className="text-lg font-medium">Implementation Steps</h3>
                 <div className="space-y-4">
                                      <div className="flex items-start gap-3">
-                     <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                     <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                        <Copy className="w-4 h-4 text-white" />
                      </div>
                      <div>
@@ -326,7 +326,7 @@ type CustomDomain = {
                      </div>
                    </div>
                    <div className="flex items-start gap-3">
-                     <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                     <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                        <Code className="w-4 h-4 text-white" />
                      </div>
                      <div>
@@ -335,7 +335,7 @@ type CustomDomain = {
                      </div>
                    </div>
                    <div className="flex items-start gap-3">
-                     <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                     <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                        <Link className="w-4 h-4 text-white" />
                      </div>
                      <div>
@@ -344,7 +344,7 @@ type CustomDomain = {
                      </div>
                    </div>
                    <div className="flex items-start gap-3">
-                     <div className="flex-shrink-0 w-8 h-8 bg-[#006239] rounded-full flex items-center justify-center">
+                     <div className="flex-shrink-0 w-8 h-8 bg-[#2563eb] rounded-full flex items-center justify-center">
                        <Check className="w-4 h-4 text-white" />
                      </div>
                      <div>
@@ -365,9 +365,9 @@ type CustomDomain = {
                     </div>
                                          {/* Tracking Script */}
                      <div className="relative">
-                       <div className="bg-[#006239]/10 border border-[#00724c]/30 rounded-lg p-4">
+                       <div className="bg-[#2563eb]/10 border border-[#3b82f6]/30 rounded-lg p-4">
                          <div className="flex items-center justify-between mb-2">
-                           <span className="text-sm text-[#00724c]">Tracking Script</span>
+                           <span className="text-sm text-[#3b82f6]">Tracking Script</span>
                            <Button
                              variant="ghost"
                              size="sm"
@@ -375,19 +375,19 @@ type CustomDomain = {
                                const customDomain = customDomains.find(d => d.id === p.custom_domain_id);
                                copyToClipboard(baseSnippet(p.token, customDomain?.domain));
                              }}
-                             className="text-[#00724c] hover:text-[#006239]"
+                             className="text-[#3b82f6] hover:text-[#2563eb]"
                            >
                              <Copy className="w-4 h-4" />
                            </Button>
                          </div>
-                         <code className="block text-xs text-[#00724c] overflow-auto">
+                         <code className="block text-xs text-[#3b82f6] overflow-auto">
                            {(() => {
                              const customDomain = customDomains.find(d => d.id === p.custom_domain_id);
                              return baseSnippet(p.token, customDomain?.domain);
                            })()}
                          </code>
                          {p.custom_domain_id ? (
-                           <div className="mt-2 text-xs text-green-400">
+                           <div className="mt-2 text-xs text-blue-400">
                              ✅ Using custom domain for better deliverability
                            </div>
                          ) : (
@@ -479,7 +479,7 @@ type CustomDomain = {
                           <label className="text-sm text-zinc-300">Add Custom Domain for Better Deliverability</label>
                           <div className="flex items-center gap-2">
                             <select
-                              className="flex-1 rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 focus:border-[#00724c] focus:outline-none focus:ring-1 focus:ring-[#00724c]/20"
+                              className="flex-1 rounded-md border border-zinc-700 bg-zinc-900 p-2.5 text-sm text-zinc-200 focus:border-[#3b82f6] focus:outline-none focus:ring-1 focus:ring-[#3b82f6]/20"
                               onChange={(e) => {
                                 const selectedDomainId = e.target.value;
                                 if (selectedDomainId) {
@@ -521,10 +521,10 @@ type CustomDomain = {
                               
                               return customDomainList.length > 0 ? (
                                 customDomainList.map((domain, index) => (
-                                  <div key={index} className="flex items-center justify-between bg-green-900/20 border border-green-700/30 rounded-md p-2">
+                                  <div key={index} className="flex items-center justify-between bg-blue-900/20 border border-blue-700/30 rounded-md p-2">
                                     <div className="flex items-center gap-2">
                                       <span className="text-sm text-zinc-200">{domain}</span>
-                                      <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded">
+                                      <span className="text-xs bg-blue-500/20 text-blue-400 px-2 py-1 rounded">
                                         Custom Domain
                                       </span>
                                     </div>
@@ -556,14 +556,14 @@ type CustomDomain = {
                        <div className="flex items-center justify-between pt-2">
                          <span className="text-sm text-zinc-300">Pixel Status</span>
                          <div className="flex items-center gap-2">
-                           <span className={`text-sm ${p.active ? 'text-green-400' : 'text-red-400'}`}>
+                           <span className={`text-sm ${p.active ? 'text-blue-400' : 'text-red-400'}`}>
                              {p.active ? '● Active' : '○ Inactive'}
                            </span>
                            <Button
                              variant={p.active ? "secondary" : "default"}
                              size="sm"
                              onClick={() => updatePixel(p.id, { active: !p.active })}
-                             className={p.active ? "bg-red-600 hover:bg-red-700" : "bg-[#006239] hover:bg-[#005c33]"}
+                             className={p.active ? "bg-red-600 hover:bg-red-700" : "bg-[#2563eb] hover:bg-[#1d4ed8]"}
                            >
                              {p.active ? "Deactivate" : "Activate"}
                            </Button>

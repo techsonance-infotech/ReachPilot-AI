@@ -27,10 +27,10 @@ import {
     emailStatus,
     SubscriptionRow,
     videoJobStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { checkBundleBalance } from "../subscriptions/controller";
 import { getAllLinkedinAccounts } from "@/server/components/linkedin/database";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 export async function getCampaignsUsedInSubscription(
     subscription: SubscriptionRow,

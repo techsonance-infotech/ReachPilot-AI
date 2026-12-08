@@ -11,7 +11,7 @@ import {
 } from "@/server/components/campaign-videos/database";
 import { getCampaign } from "@/server/components/campaigns/database";
 import { route } from "@/server/utils/routes";
-import { campaignVideoInsert, campaignVideoUpdate } from "@instasdr/db";
+import { campaignVideoInsert, campaignVideoUpdate } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const campaignVideo = {

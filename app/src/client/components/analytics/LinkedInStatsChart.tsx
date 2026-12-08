@@ -76,7 +76,7 @@ const LinkedInStatsChart: React.FC<LinkedInStatsChartProps> = ({
     {
       label: "Connections Accepted",
       value: values.connectionsAccepted,
-      color: "text-green-500",
+      color: "text-blue-500",
       icon: Users,
     },
     {
@@ -163,7 +163,7 @@ const LinkedInStatsChart: React.FC<LinkedInStatsChartProps> = ({
     {
       label: "Connections Accepted",
       value: totalConnectionsAccepted.toString(),
-      color: "text-green-500",
+      color: "text-blue-500",
       icon: Users,
     },
     {
@@ -186,7 +186,7 @@ const LinkedInStatsChart: React.FC<LinkedInStatsChartProps> = ({
     {
       name: "Connections Accepted",
       data: connectionsAccepted,
-      color: "#22c55e",
+      color: "#3b82f6",
     },
     { name: "Messages Sent", data: messagesSent, color: "#eab308" },
     { name: "Replies Received", data: repliesReceived, color: "#a855f7" },

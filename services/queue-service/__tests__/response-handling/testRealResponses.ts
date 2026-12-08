@@ -8,7 +8,7 @@
  * Run with: npx tsx __tests__/response-handling/testRealResponses.ts
  */
 
-import { AIResponseService } from "@instasdr/prompts";
+import { AIResponseService } from "@reachpilot-ai/prompts";
 import perplexityPrompt from "../../src/services/llm/perplexity";
 import { denodoCampaign, isvContacts } from "./denodoMockData";
 
@@ -73,7 +73,7 @@ const testScenarios = [
 
 // Enhanced company context for better responses
 const enhancedCompanyContext = {
-    name: "InstaSDR",
+    name: "ReachPilot-AI",
     website: "https://instasdr.ai",
     industry: "Sales Technology",
     valueProps: [
@@ -94,7 +94,7 @@ const enhancedSellerInfo = {
     name: "Raja Rao",
     title: "CEO & Founder",
     signature:
-        "Raja Rao\nCEO & Founder, InstaSDR\n📧 raja@instasdr.ai\n📞 (555) 123-4567",
+        "Raja Rao\nCEO & Founder, ReachPilot-AI\n📧 raja@instasdr.ai\n📞 (555) 123-4567",
 };
 
 async function testResponseGeneration(): Promise<void> {

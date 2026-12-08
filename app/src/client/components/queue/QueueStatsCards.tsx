@@ -91,9 +91,9 @@ export function QueueStatsCards({
       title: "SQS Messages",
       count: stats.totalSqsMessages,
       icon: Radio,
-      color: "text-emerald-400",
-      bg: "bg-emerald-950/20 border-emerald-900/40",
-      activeBg: "ring-2 ring-emerald-400 bg-emerald-950/40",
+      color: "text-blue-400",
+      bg: "bg-blue-950/20 border-blue-900/40",
+      activeBg: "ring-2 ring-blue-400 bg-blue-950/40",
       description: "Total messages across SQS queues",
     },
   ];

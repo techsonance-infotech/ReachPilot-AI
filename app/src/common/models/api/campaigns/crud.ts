@@ -4,7 +4,7 @@ import {
     campaignStatus,
     campaignType,
     intentConfigSchema,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const createIntentCampaignBody = z.object({

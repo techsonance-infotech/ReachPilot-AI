@@ -5,7 +5,7 @@ import {
     mailboxStatus,
     customDomainStatus,
     CustomDomainRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import logger from "@/utils/log";
 
 export async function getCompanyDetail(

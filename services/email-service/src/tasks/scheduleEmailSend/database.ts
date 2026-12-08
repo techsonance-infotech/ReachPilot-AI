@@ -1,7 +1,7 @@
 import config from "@/config";
 import pg from "@/services/db";
 import log from "@/utils/log";
-import { campaignStatus, emailStatus, mailboxStatus } from "@instasdr/db";
+import { campaignStatus, emailStatus, mailboxStatus } from "@reachpilot-ai/db";
 import dayjs from "dayjs";
 
 export async function getAllMailboxesWithEmailsToSend(

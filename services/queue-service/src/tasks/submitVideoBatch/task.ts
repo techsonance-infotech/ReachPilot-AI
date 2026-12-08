@@ -4,7 +4,7 @@ import { isVideoCampaign } from "@/tasks/base.task";
 import { processJob } from "@/tasks/submitVideoBatch/controller";
 import { z } from "zod";
 import { scheduleEmailGenerationTask } from "@/tasks/enrichLeads/controller";
-import { isIntentCampaign, isLinkedInCampaignType } from "@instasdr/db";
+import { isIntentCampaign, isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 export const submitVideoBatchPayload = z.object({
     campaignId: z.string(),

@@ -1,5 +1,5 @@
 import { createSupabaseServiceClient } from "@/server/services/supabase";
-import { emailStatus } from "@instasdr/db";
+import { emailStatus } from "@reachpilot-ai/db";
 import logger from "@/server/utils/log";
 
 interface ReplaceMailboxesParams {

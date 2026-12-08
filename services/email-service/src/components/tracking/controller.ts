@@ -9,7 +9,7 @@ import {
 } from "@/components/tracking/database";
 import { TrackingEvent } from "@/models/tracking";
 import logger from "@/utils/log";
-import { emailSentiment } from "@instasdr/db";
+import { emailSentiment } from "@reachpilot-ai/db";
 import dayjs from "dayjs";
 
 export async function handleTrackingEvent(

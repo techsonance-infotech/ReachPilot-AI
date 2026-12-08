@@ -35,7 +35,7 @@ import {
     SubscriptionRow,
     CustomDomainRow,
     campaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { insertEmail } from "@/components/follower/database";
 import { getCampaignVideo } from "@/tasks/submitVideoBatch/database";
 import { splitIntoChunks } from "@/utils/array";
@@ -68,7 +68,7 @@ import {
     GenerateEmailOptions,
     getCustomBodyPrompt,
     getCustomSubjectPrompt,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 import { calculateMailboxStats } from "@/tasks/generateEmails/mailboxStats";
 
 /**

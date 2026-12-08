@@ -9,7 +9,7 @@ import {
     WithId,
     HubspotAuthRow,
     HubspotAuthUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { Member } from "@/types/config";
 
 export async function insertHubspotSyncLog(workspaceId: string, log = logger) {

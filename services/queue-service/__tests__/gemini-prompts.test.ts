@@ -14,7 +14,7 @@ import {
     generateLinkedInFAQResponsePrompt,
     generateGeminiEmailPrompt,
     ChannelType,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 
 describe("Gemini Campaign and Generation Prompts", () => {
     it("should select OpenAI prompt when provider is openai", () => {

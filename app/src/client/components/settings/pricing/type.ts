@@ -1,5 +1,5 @@
 import { SubscriptionWithUsage } from "@/common/models/api/subscriptions";
-import { Database, PricingPlanRow } from "@instasdr/db";
+import { Database, PricingPlanRow } from "@reachpilot-ai/db";
 import { QueryObserverResult } from "@tanstack/react-query";
 import { LucideIcon } from "lucide-react";
 import { CurrentUsage, DefaultAddonValues } from "./addons/type";

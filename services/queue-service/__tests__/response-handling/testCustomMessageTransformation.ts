@@ -98,7 +98,7 @@ async function testCustomMessageTransformation() {
                         sellerName: "Raja Rao",
                         sellerTitle: "CEO & Founder",
                         companyContext:
-                            "InstaSDR - AI-powered sales automation",
+                            "ReachPilot-AI - AI-powered sales automation",
                         ctaUrl: "https://calendly.com/raja-instasdr/demo",
                     });
 

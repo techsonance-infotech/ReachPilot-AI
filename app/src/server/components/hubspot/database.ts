@@ -4,7 +4,7 @@ import {
     hubspotContactsWithPageCount,
     HubspotContactsWithPageCount,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import log from "@/server/utils/log";
 import { getPagination } from "@/server/utils/pagination";

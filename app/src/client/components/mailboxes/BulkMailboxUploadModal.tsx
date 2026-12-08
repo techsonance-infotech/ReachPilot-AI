@@ -141,7 +141,7 @@ export function BulkMailboxUploadModal({
       case "processing":
         return "bg-blue-500";
       case "completed":
-        return "bg-green-500";
+        return "bg-blue-500";
       case "failed":
         return "bg-red-500";
       default:
@@ -473,7 +473,7 @@ export function BulkMailboxUploadModal({
             />
             <div className="mt-4 rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
               <h3 className="mb-4 flex items-center font-medium">
-                <HelpCircle className="mr-2 h-4 w-4 text-emerald-500" />
+                <HelpCircle className="mr-2 h-4 w-4 text-blue-500" />
                 CSV Format Requirements
               </h3>
 
@@ -515,7 +515,7 @@ export function BulkMailboxUploadModal({
               <div className="rounded-lg border border-zinc-800 p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
-                    <CheckCircle className="mr-2 h-5 w-5 text-green-500" />
+                    <CheckCircle className="mr-2 h-5 w-5 text-blue-500" />
                     <span className="font-medium">{file.name}</span>
                   </div>
                   <Button
@@ -594,7 +594,7 @@ export function BulkMailboxUploadModal({
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-zinc-300">Valid mailboxes:</span>
-                  <span className="font-medium text-green-400">{data.length}</span>
+                  <span className="font-medium text-blue-400">{data.length}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-zinc-300">Invalid rows:</span>
@@ -668,7 +668,7 @@ export function BulkMailboxUploadModal({
               <Clock className="h-5 w-5 text-blue-500 animate-pulse" />
             )}
             {progress.status === "completed" && (
-              <CheckCircle className="h-5 w-5 text-green-500" />
+              <CheckCircle className="h-5 w-5 text-blue-500" />
             )}
             {progress.status === "failed" && (
               <AlertCircle className="h-5 w-5 text-red-500" />
@@ -701,7 +701,7 @@ export function BulkMailboxUploadModal({
               <div className="text-xs text-zinc-400">Processed</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-400">
+              <div className="text-2xl font-bold text-blue-400">
                 {progress.successful}
               </div>
               <div className="text-xs text-zinc-400">Successful</div>
@@ -867,7 +867,7 @@ export function BulkMailboxUploadModal({
                   </div>
                   <div className="flex justify-between">
                     <span className="text-zinc-400">Successful:</span>
-                    <span className="font-medium text-green-400">{job.successful}</span>
+                    <span className="font-medium text-blue-400">{job.successful}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-zinc-400">Failed:</span>

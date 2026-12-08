@@ -44,14 +44,14 @@ export const AuthMethodCard = ({
               className={cn(
                 "mr-3 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full",
                 {
-                  "bg-gradient-to-r from-green-500/30 to-green-400/20":
+                  "bg-gradient-to-r from-blue-500/30 to-blue-400/20":
                     capability.isAvailable,
                   "bg-gradient-to-r from-red-500/30 to-red-400/20":
                     !capability.isAvailable,
                 },
               )}>
               {capability.isAvailable ? (
-                <CheckCircle className="h-4 w-4 text-green-400" />
+                <CheckCircle className="h-4 w-4 text-blue-400" />
               ) : (
                 <AlertCircle className="h-4 w-4 text-red-400" />
               )}

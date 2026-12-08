@@ -3,7 +3,7 @@ import config from "@/config";
 import { PublicObjectListSearchResult } from "@hubspot/api-client/lib/codegen/crm/lists";
 import { getErrorMessage } from "@/utils/error";
 import logger from "@/utils/log";
-import { HubspotAuthRow } from "@instasdr/db";
+import { HubspotAuthRow } from "@reachpilot-ai/db";
 import { supabase } from "@/services/supabase";
 import dayjs from "@/utils/dayjs";
 import { HubspotApiListMember, Member } from "@/types/config";

@@ -1,4 +1,4 @@
-import { EmailRow, emailRow, emailStatus } from "@instasdr/db";
+import { EmailRow, emailRow, emailStatus } from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import { getPagination } from "@/server/utils/pagination";
 import { z } from "zod";

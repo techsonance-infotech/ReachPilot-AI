@@ -19,7 +19,7 @@ import { Button } from "@/client/components/ui/button";
 import { Card } from "@/client/components/ui/card";
 import { GenerateCampaignResponse } from "@/common/models/api/campaigns/generate";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
-import { CampaignType, CompanyDetailRow, campaignLeadListType } from "@instasdr/db";
+import { CampaignType, CompanyDetailRow, campaignLeadListType } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { FormikHelpers } from "formik";

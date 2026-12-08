@@ -110,7 +110,7 @@ export function EmailLimitsSettings({ className }: EmailLimitsSettingsProps) {
 
         <div>
           <div className="mb-2 flex items-center gap-2">
-            <Mail className="h-4 w-4 text-green-400" />
+            <Mail className="h-4 w-4 text-blue-400" />
             <label className="text-sm font-medium text-white">
               Emails per domain per day
             </label>

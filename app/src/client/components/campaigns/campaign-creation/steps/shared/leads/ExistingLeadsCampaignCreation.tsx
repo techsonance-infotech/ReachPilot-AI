@@ -2,7 +2,7 @@
 
 import { useGenerateCampaign } from "@/client/api/mutations/campaign";
 import { campaignApi } from "@/client/api/query-keys/campaign";
-import { CampaignLeadListType, CampaignType, campaignType } from "@instasdr/db";
+import { CampaignLeadListType, CampaignType, campaignType } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";

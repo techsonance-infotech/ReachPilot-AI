@@ -1,7 +1,7 @@
 import apiClient from "@/client/services/api";
 import { SalesforceCampaignRowWithCount } from "@/common/models/api/salesforceCampaigns/relationships";
 import { SalesforceCampaignMembersRowsWithCount } from "@/common/models/api/salesforceCampaignMembers/relationships";
-import { SalesforceAuthRow } from "@instasdr/db";
+import { SalesforceAuthRow } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const salesforceApi = createQueryKeys("salesforce", {

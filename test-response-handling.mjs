@@ -28,13 +28,13 @@ const CAMPAIGN_CONTEXT = {
     offers: [
         {
             details:
-                "InstaSDR.ai offers a cutting-edge AI-powered sales development platform that automates hyper-personalized outreach and response handling, significantly boosting SDR productivity and meeting bookings.",
+                "ReachPilot-AI offers a cutting-edge AI-powered sales development platform that automates hyper-personalized outreach and response handling, significantly boosting SDR productivity and meeting bookings.",
             benefits:
-                "By automating personalized outreach and response handling, InstaSDR.ai enables sales teams to increase booked meetings by up to 40%, reduce manual workload by 50-60%, and improve email deliverability by decreasing spam complaints by 30%.",
+                "By automating personalized outreach and response handling, ReachPilot-AI enables sales teams to increase booked meetings by up to 40%, reduce manual workload by 50-60%, and improve email deliverability by decreasing spam complaints by 30%.",
             cta_text: "Request a personalized demo today",
             cta_url: "https://instasdr.ai/demo",
             social_proof:
-                "InstaSDR.ai's impact is demonstrated by a 42% increase in booked meetings for TechCorp, recognition as a top innovator in sales automation by SalesTech Awards 2024, and customer-reported improvements of 30% workload reduction and 28% higher response rates at BrightSales Inc.",
+                "ReachPilot-AI's impact is demonstrated by a 42% increase in booked meetings for TechCorp, recognition as a top innovator in sales automation by SalesTech Awards 2024, and customer-reported improvements of 30% workload reduction and 28% higher response rates at BrightSales Inc.",
         },
     ],
     response_handling_rules: [
@@ -67,7 +67,7 @@ Sales automation is becoming essential for teams to stay competitive.
 
 Companies like TechCorp and BrightSales Inc. are leveraging AI to enhance their sales processes.
 
-Our solution at InstaSDR.ai has helped TechCorp increase their booked meetings by 42% within 3 months, leading to a 25% revenue growth.
+Our solution at ReachPilot-AI has helped TechCorp increase their booked meetings by 42% within 3 months, leading to a 25% revenue growth.
 
 We're recognized as a top innovator in sales automation, and I'd LOVE to show you how we can help your team.
 
@@ -75,7 +75,7 @@ Can we connect for a quick chat?
 
 Best Regards,
 Raja Rao D.V,
-CXO, InstaSDR.ai
+CXO, ReachPilot-AI
 https://www.linkedin.com/in/rajaraodv
 https://instasdr.ai
 
@@ -86,12 +86,12 @@ If you're not interested, reply with the words "No dice" and we'll no longer ema
 <p>Hi Raja,</p>
 <p>Sales automation is becoming essential for teams to stay competitive.</p>
 <p>Companies like TechCorp and BrightSales Inc. are leveraging AI to enhance their sales processes.</p>
-<p>Our solution at InstaSDR.ai has helped TechCorp increase their booked meetings by 42% within 3 months, leading to a 25% revenue growth.</p>
+<p>Our solution at ReachPilot-AI has helped TechCorp increase their booked meetings by 42% within 3 months, leading to a 25% revenue growth.</p>
 <p>We're recognized as a top innovator in sales automation, and I'd LOVE to show you how we can help your team.</p>
 <p>Can we connect for a quick chat?</p>
 <p>Best Regards,<br>
 Raja Rao D.V,<br>
-CXO, InstaSDR.ai<br>
+CXO, ReachPilot-AI<br>
 <a href="https://www.linkedin.com/in/rajaraodv">https://www.linkedin.com/in/rajaraodv</a><br>
 <a href="https://instasdr.ai">https://instasdr.ai</a></p>
 <p style="color: #888888; font-size: 14px;">2625 Foster Street, San Mateo, CA, 94403</p>
@@ -104,7 +104,7 @@ CXO, InstaSDR.ai<br>
 const PROSPECT_RESPONSES = {
     first_response: {
         subject: "Re: Boost Your Sales Efficiency with AI Solutions",
-        body_text: `What's the difference between InstaSDR and 11X?
+        body_text: `What's the difference between ReachPilot-AI and 11X?
 
 On Fri, Jul 11, 2025 at 2:33 PM <pro_tier@test.com> wrote:
 
@@ -114,7 +114,7 @@ On Fri, Jul 11, 2025 at 2:33 PM <pro_tier@test.com> wrote:
 > Companies like TechCorp and BrightSales Inc. are leveraging AI to enhance
 > their sales processes.
 >
-> Our solution at InstaSDR.ai
+> Our solution at ReachPilot-AI
 > has helped TechCorp increase their booked meetings by 42% within 3 months,
 > leading to a 25% revenue growth.
 >
@@ -123,7 +123,7 @@ On Fri, Jul 11, 2025 at 2:33 PM <pro_tier@test.com> wrote:
 >
 > Can we connect for a quick chat?`,
         body_html: `<div>
-<p>What's the difference between InstaSDR and 11X?</p>
+<p>What's the difference between ReachPilot-AI and 11X?</p>
 <blockquote style="margin-left: 20px; border-left: 3px solid #ccc; padding-left: 10px;">
 <p>On Fri, Jul 11, 2025 at 2:33 PM &lt;pro_tier@test.com&gt; wrote:</p>
 <p>Hi Raja,</p>
@@ -134,7 +134,7 @@ On Fri, Jul 11, 2025 at 2:33 PM <pro_tier@test.com> wrote:
     },
     fourth_response: {
         subject: "Re: Boost Your Sales Efficiency with AI Solutions",
-        body_text: `I thought InstaSDR was better?
+        body_text: `I thought ReachPilot-AI was better?
 
 On Sat, Jul 12, 2025 at 7:24 AM <pro_tier@test.com> wrote:
 
@@ -146,7 +146,7 @@ On Sat, Jul 12, 2025 at 7:24 AM <pro_tier@test.com> wrote:
 > large number of emails to see meaningful results and comes with a higher
 > price point and longer contract commitments...`,
         body_html: `<div>
-<p>I thought InstaSDR was better?</p>
+<p>I thought ReachPilot-AI was better?</p>
 <blockquote style="margin-left: 20px; border-left: 3px solid #ccc; padding-left: 10px;">
 <p>On Sat, Jul 12, 2025 at 7:24 AM &lt;pro_tier@test.com&gt; wrote:</p>
 <p>Hi Raja,</p>

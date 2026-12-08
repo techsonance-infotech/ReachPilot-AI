@@ -17,7 +17,7 @@ import { Search, Users, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
 import { sellerPersonaApi } from "@/client/api/query-keys/sellerPersona";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import { useBulkAssignMailboxesToPersona } from "@/client/api/mutations/mailbox";
 import toast from "react-hot-toast";
 

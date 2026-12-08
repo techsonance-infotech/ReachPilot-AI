@@ -15,7 +15,7 @@ import { createSellerPersona, updateSellerpersona } from "./database";
 import * as db from "./database";
 import { ApiError, HTTP_CODES } from "@/common/models/api/ApiError";
 import { getPersonDetails } from "@/server/services/apollo";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import { EnrichedPerson } from "@/common/models/apollo";
 import { getMailbox } from "@/server/components/mailboxes/database";
 

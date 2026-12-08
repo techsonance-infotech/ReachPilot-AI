@@ -1,4 +1,4 @@
-import { hubspotContactRow } from "@instasdr/db";
+import { hubspotContactRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const hubspotContactsWithPageCount = z.object({

@@ -682,7 +682,7 @@ const linkedInStatusConfig: Record<
     label: "Running",
     bg: "green.500",
     showSpinner: true,
-    style: "border-[#78fab426] text-[#d2fae6f2] before:bg-emerald-500/50 !pl-5",
+    style: "border-[#78fab426] text-[#d2fae6f2] before:bg-blue-500/50 !pl-5",
   },
   [LinkedInCampaignStatusType.DRAFT]: {
     label: "Draft",
@@ -692,7 +692,7 @@ const linkedInStatusConfig: Record<
   [LinkedInCampaignStatusType.NEW]: {
     label: "New",
     bg: "#AE7C34",
-    style: "border-green-400/30 text-green-300 before:bg-green-500/50 !pl-5",
+    style: "border-blue-400/30 text-blue-300 before:bg-blue-500/50 !pl-5",
   },
   [LinkedInCampaignStatusType.PAUSED]: {
     label: "Paused",
@@ -722,7 +722,7 @@ const linkedInStatusConfig: Record<
   [LinkedInCampaignStatusType.START]: {
     label: "Start",
     bg: "green.400",
-    style: "border-emerald-400/30 text-emerald-300 before:bg-emerald-500/50",
+    style: "border-blue-400/30 text-blue-300 before:bg-blue-500/50",
   },
   [LinkedInCampaignStatusType.WAITING]: {
     label: "Waiting",

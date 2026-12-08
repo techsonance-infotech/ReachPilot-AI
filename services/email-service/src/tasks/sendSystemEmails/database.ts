@@ -1,5 +1,5 @@
 import { supabase } from "@/services/supabase";
-import { emailStatus } from "@instasdr/db";
+import { emailStatus } from "@reachpilot-ai/db";
 import config from "@/config";
 import logger from "@/utils/log";
 import dayjs from "@/utils/dayjs";

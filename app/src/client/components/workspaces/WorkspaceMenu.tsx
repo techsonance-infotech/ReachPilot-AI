@@ -13,7 +13,7 @@ import {
   useChangeCurrentWorkspace,
   useCreateWorkspace,
 } from "@/client/api/mutations/workspace";
-import { WorkspaceWithRole } from "@instasdr/db";
+import { WorkspaceWithRole } from "@reachpilot-ai/db";
 import { FormikHelpers } from "formik";
 import { AxiosError } from "axios";
 import toast from "react-hot-toast";
@@ -264,7 +264,7 @@ export function WorkspaceMenu() {
                           <span
                             className={`inline-block rounded px-1.5 py-0.5 text-xs font-medium ${
                               workspace.role === "Owner"
-                                ? "bg-emerald-900/60 text-emerald-300"
+                                ? "bg-blue-900/60 text-blue-300"
                                 : workspace.role === "Manager"
                                   ? "bg-blue-900/60 text-blue-300"
                                   : "bg-zinc-800 text-zinc-300"
@@ -301,7 +301,7 @@ export function WorkspaceMenu() {
 
                         onSelectWorkspace(workspace);
                       }}
-                      className={`rounded-md border px-3 py-1 text-xs font-medium ${isWorkspaceCurrent ? "border-green-800 bg-green-900/30 uppercase text-green-400" : "border-0 bg-zinc-700 hover:bg-zinc-600"} ${isFetching && isChanged ? "pointer-events-none" : "cursor-pointer"}`}>
+                      className={`rounded-md border px-3 py-1 text-xs font-medium ${isWorkspaceCurrent ? "border-blue-800 bg-blue-900/30 uppercase text-blue-400" : "border-0 bg-zinc-700 hover:bg-zinc-600"} ${isFetching && isChanged ? "pointer-events-none" : "cursor-pointer"}`}>
                       {isWorkspaceCurrent ? "current" : "Switch"}
                     </span>
                     {workspace.status !== "running" && !isWorkspaceCurrent && (

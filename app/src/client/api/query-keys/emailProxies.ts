@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { EmailProxyRow } from "@instasdr/db";
+import { EmailProxyRow } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const emailProxiesApi = createQueryKeys("emailProxies", {

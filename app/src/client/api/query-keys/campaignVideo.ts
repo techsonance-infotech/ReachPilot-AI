@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { CampaignVideoWithRelationships } from "@instasdr/db";
+import { CampaignVideoWithRelationships } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const campaignVideoApi = createQueryKeys("campaignVideos", {

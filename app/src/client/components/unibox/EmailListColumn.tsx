@@ -1,6 +1,6 @@
 "use client";
 
-import { EmailRow } from "@instasdr/db";
+import { EmailRow } from "@reachpilot-ai/db";
 
 import { getEmailAddress, getEmailDate } from "@/common/utils/emails/info";
 import {
@@ -46,7 +46,7 @@ export function EmailList({ onClickEmail, emails, selectedEmailId }: Props) {
       case "Replied":
         return {
           statusIcon: <Reply className="h-3 w-3" />,
-          statusColor: "bg-green-500/20 text-green-300 border-green-500/30",
+          statusColor: "bg-blue-500/20 text-blue-300 border-blue-500/30",
           statusLabel: "Replied",
         };
       case "Opened":
@@ -59,7 +59,7 @@ export function EmailList({ onClickEmail, emails, selectedEmailId }: Props) {
         return {
           statusIcon: <Link className="h-3 w-3" />,
           statusColor:
-            "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+            "bg-blue-500/20 text-blue-300 border-blue-500/30",
           statusLabel: "Clicked",
         };
       case "Out of office":
@@ -77,7 +77,7 @@ export function EmailList({ onClickEmail, emails, selectedEmailId }: Props) {
       case "Positive":
         return {
           statusIcon: <ThumbsUp className="h-3 w-3" />,
-          statusColor: "bg-green-500/20 text-green-300 border-green-500/30",
+          statusColor: "bg-blue-500/20 text-blue-300 border-blue-500/30",
           statusLabel: "Positive",
         };
       case "Question":

@@ -59,13 +59,13 @@ export const CampaignSidebarItems = memo<CampaignSidebarItemProps>(
           <div className="absolute left-[18px] -translate-x-1/2">
             {isVisited ? (
               <div
-                className="relative flex items-center justify-center rounded-full bg-[#006239]"
+                className="relative flex items-center justify-center rounded-full bg-[#2563eb]"
                 style={{ height: "24px", width: "24px" }}>
                 <span className="text-xs font-medium text-white">
                   {index + 1}
                 </span>
                 <div
-                  className={`absolute left-1/2 top-full h-5 w-0.5 -translate-x-1/2 bg-zinc-700 ${isVisited && "!bg-[#006239]"} group-last:hidden`}
+                  className={`absolute left-1/2 top-full h-5 w-0.5 -translate-x-1/2 bg-zinc-700 ${isVisited && "!bg-[#2563eb]"} group-last:hidden`}
                   style={{ top: "24px" }}></div>
               </div>
             ) : (

@@ -42,7 +42,7 @@ const INSIGHT_TYPE_CONFIG = {
   company_news: {
     label: "Company News",
     icon: Building2,
-    color: "text-green-500 bg-green-50 border-green-200",
+    color: "text-blue-500 bg-blue-50 border-blue-200",
     description: "Recent company announcements or developments",
   },
   timing_opportunity: {
@@ -81,8 +81,8 @@ const CONFIDENCE_CONFIG = {
   high: {
     label: "High Confidence",
     icon: CheckCircle,
-    color: "text-green-600",
-    bgColor: "bg-green-100",
+    color: "text-blue-600",
+    bgColor: "bg-blue-100",
     description: "Verified with specific sources and dates",
   },
   medium: {

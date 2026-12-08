@@ -535,7 +535,7 @@ const CardHeader = ({
         <div className="flex items-center gap-2 text-2xl font-bold">
           {title}{" "}
           {isVerified && (
-            <CheckCircleIcon className="size-5 text-green-500 transition-all duration-200" />
+            <CheckCircleIcon className="size-5 text-blue-500 transition-all duration-200" />
           )}
         </div>
 

@@ -8,7 +8,7 @@ import {
     WorkspaceRow,
     WorkspaceSettingInsert,
     WorkspaceSettingRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { JobHelpers } from "graphile-worker";
 
 const linkedInCampaignTypes = [

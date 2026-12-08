@@ -13,7 +13,7 @@
  */
 
 import { getEmailSentiment } from "../../src/services/llm";
-import { responseType } from "@instasdr/db";
+import { responseType } from "@reachpilot-ai/db";
 
 interface TestCase {
     name: string;

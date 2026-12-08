@@ -4,7 +4,7 @@ import { route } from "@/server/utils/routes";
 import * as controller from "./controller";
 import { uploadToS3 } from "@/server/services/aws-s3-upload";
 import { getSession } from "@/server/utils/routes/session";
-import { videoLandingPageSettingsUpdate } from "@instasdr/db";
+import { videoLandingPageSettingsUpdate } from "@reachpilot-ai/db";
 import { z } from "zod";
 import { createVideoLandingPageSettingsBody } from "@/common/models/api/video-landing-page-settings/types";
 

@@ -6,7 +6,7 @@ import { EventAggregationsInDay } from "@/common/models/api/emailMetrics/emailMe
 import config from "@/server/config";
 import log from "@/server/utils/log";
 import dayjs from "@/common/utils/dayjs";
-import { emailStatus } from "@instasdr/db";
+import { emailStatus } from "@reachpilot-ai/db";
 
 export const POST = route<typeof emailMetricsBody, "id">(
     {

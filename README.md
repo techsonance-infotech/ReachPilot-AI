@@ -1,6 +1,6 @@
 # Table of Contents
 
--   [InstaSDR](#instasdr)
+-   [ReachPilot-AI](#ReachPilot-AI)
 
     -   [Getting Started](#getting-started)
         -   [Installation using Docker (Linux / Mac / (maybe) Windows)](#installation-using-docker-linux--mac--maybe-windows)
@@ -14,13 +14,13 @@
 
     -   [Additional Docs and FAQs](#additional-docs-and-faqs)
 
-# InstaSDR
+# ReachPilot-AI
 
 <details>
 <summary>Click here to expand and see the details</summary>
 
 <p>
-InstaSDR is an innovative AI-powered platform designed to revolutionize your outreach and lead generation strategies.
+ReachPilot-AI is an innovative AI-powered platform designed to revolutionize your outreach and lead generation strategies.
 </p>
 
 Features:
@@ -73,7 +73,7 @@ This is a monorepo with the following main folders:
 
     ```
     git clone https://github.com/promarsal/instasdr.git
-    cd instasdr
+    cd ReachPilot-AI
     ```
 
 1.  Install dependencies
@@ -153,13 +153,13 @@ This is a monorepo with the following main folders:
         **If it started successfully, you should see the following output which shows keys and URLs for the local database instance (the `anon` and `secret_role` keys are already in the `.env` files):**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:start
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:start
 
-        > instasdr@1.0.0 db:start
-        > npm run -w @instasdr/db db:start
+        > ReachPilot-AI@1.0.0 db:start
+        > npm run -w @reachpilot-ai/db db:start
 
 
-        > @instasdr/db@1.0.0 db:start
+        > @reachpilot-ai/db@1.0.0 db:start
         > supabase start
 
         Started supabase local development setup.
@@ -182,12 +182,12 @@ This is a monorepo with the following main folders:
         Stopping containers...
         failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_instasdr-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
 
-        Try stopping the running project with supabase stop --project-id instasdr
+        Try stopping the running project with supabase stop --project-id ReachPilot-AI
         ```
 
         You need to stop that other supabase instance by running the following command:
 
-        1. `supabase stop --project-id instasdr`
+        1. `supabase stop --project-id ReachPilot-AI`
         2. `npm run db:stop`
         3. After running the two above commands, re-run `npm run db:start`.
 
@@ -208,13 +208,13 @@ This is a monorepo with the following main folders:
         **Output:**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:migrate-up
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:migrate-up
 
-        > instasdr@1.0.0 db:migrate-up
-        > npm run -w @instasdr/db db:migrate-up
+        > ReachPilot-AI@1.0.0 db:migrate-up
+        > npm run -w @reachpilot-ai/db db:migrate-up
 
 
-        > @instasdr/db@1.0.0 db:migrate-up
+        > @reachpilot-ai/db@1.0.0 db:migrate-up
         > supabase migration up --local
 
         Connecting to local database...
@@ -285,7 +285,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
 
     ```
     git clone https://github.com/promarsal/instasdr.git
-    cd instasdr
+    cd ReachPilot-AI
     ```
 
 1.  Install dependencies
@@ -360,13 +360,13 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
         **If it started successfully, you should see the following output which shows keys and URLs for the local database instance (the `anon` and `secret_role` keys are already in the `.env` files):**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:start
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:start
 
-        > instasdr@1.0.0 db:start
-        > npm run -w @instasdr/db db:start
+        > ReachPilot-AI@1.0.0 db:start
+        > npm run -w @reachpilot-ai/db db:start
 
 
-        > @instasdr/db@1.0.0 db:start
+        > @reachpilot-ai/db@1.0.0 db:start
         > supabase start
 
         Started supabase local development setup.
@@ -382,7 +382,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     service_role key: [REMOVED FOR SECURITY] ```
 
         If you get an error that the port is already in use (like below) that means that there is another supabase instance running.
-        You need to stop that other supabase instance by running the command listed in the output (for the below example: `supabase stop --project-id instasdr`).
+        You need to stop that other supabase instance by running the command listed in the output (for the below example: `supabase stop --project-id ReachPilot-AI`).
         Also run `npm run db:stop`.
         After running the two above commands, re-run `npm run db:start`.
 
@@ -390,7 +390,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
         Stopping containers...
         failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_instasdr-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
 
-        Try stopping the running project with supabase stop --project-id instasdr
+        Try stopping the running project with supabase stop --project-id ReachPilot-AI
         ```
 
         If you get a message that `supabase start is already running` then continue to the next step.
@@ -404,13 +404,13 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
         **Output:**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:migrate-up
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:migrate-up
 
-        > instasdr@1.0.0 db:migrate-up
-        > npm run -w @instasdr/db db:migrate-up
+        > ReachPilot-AI@1.0.0 db:migrate-up
+        > npm run -w @reachpilot-ai/db db:migrate-up
 
 
-        > @instasdr/db@1.0.0 db:migrate-up
+        > @reachpilot-ai/db@1.0.0 db:migrate-up
         > supabase migration up --local
 
         Connecting to local database...
@@ -458,7 +458,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     **Output:**
 
     ```
-    ➜  instasdr git:(main) ✗ localstack status
+    ➜  ReachPilot-AI git:(main) ✗ localstack status
     ┌─────────────────┬───────────────────────────────────────────────────────┐
     │ Runtime version │ 3.6.1.dev                                             │
     │ Docker image    │ tag: latest, id: d16e70dc5962, 📆 2024-08-02T13:10:51 │
@@ -491,7 +491,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     **Output:**
 
     ```
-    ➜  instasdr git:(main) ✗ awslocal sqs create-queue --queue-name launcher --region us-east-1
+    ➜  ReachPilot-AI git:(main) ✗ awslocal sqs create-queue --queue-name launcher --region us-east-1
           awslocal sqs create-queue --queue-name follower --region us-east-1
           awslocal sqs create-queue --queue-name linker --region us-east-1
           awslocal sqs create-queue --queue-name syncer --region us-east-1
@@ -520,7 +520,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     **Output (You should see all 10 queues):**
 
     ```
-    ➜  instasdr git:(main) ✗ awslocal sqs list-queues --region us-east-1
+    ➜  ReachPilot-AI git:(main) ✗ awslocal sqs list-queues --region us-east-1
     {
         "QueueUrls": [
             "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/launcher",
@@ -536,7 +536,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
 
 1.  Start the app and all services
 
-    Open 4 terminals in the root of the project (`instasdr`) and run each set of commands in a separate terminal.
+    Open 4 terminals in the root of the project (`ReachPilot-AI`) and run each set of commands in a separate terminal.
 
     **App:**
 
@@ -548,7 +548,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  app git:(main) ✗ npm run dev:turbo
 
-    > @instasdr/app@1.0.0 dev:turbo
+    > @reachpilot-ai/app@1.0.0 dev:turbo
     > next dev --turbo
 
       ▲ Next.js 14.2.13 (turbo)
@@ -570,7 +570,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  queue-service git:(main) ✗ npm run dev
 
-    > @instasdr/queue-service@1.0.0 dev
+    > @reachpilot-ai/queue-service@1.0.0 dev
     > tsx watch src/index.ts
 
     info: Starting linker consumer {"function":"start","location":"dr/services/queue-service/src/components/linker/consumer.ts:2","timestamp":"2024-10-03T10:45:01.622Z"}
@@ -591,7 +591,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  email-service git:(main) ✗ npm run dev
 
-    > @instasdr/email-service@1.0.0 dev
+    > @reachpilot-ai/email-service@1.0.0 dev
     > tsx watch src/index.ts
 
     info: Starting mailbox sync {"timestamp":"2024-10-02T16:11:33.174Z"}
@@ -611,7 +611,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  sync-service git:(main) ✗ npm run dev
 
-    > @instasdr/sync-service@1.0.0 dev
+    > @reachpilot-ai/sync-service@1.0.0 dev
     > tsx watch src/index.ts
 
     info: Server started on port 3003 {"function":null,"location":"dr/services/sync-service/src/index.ts:2","timestamp":"2024-10-03T10:46:13.813Z"}
@@ -680,7 +680,7 @@ You have 2 options.
 
     - Go to the Settings page (<a href="http://localhost:3000/settings" target="_blank">http://localhost:3000/settings</a>)
     - Go to the Company tab
-    - Fill in "Company name", "Company website" and "Company address" fields and save at the bottom of the page (you can use "InstaSDR" as the company)
+    - Fill in "Company name", "Company website" and "Company address" fields and save at the bottom of the page (you can use "ReachPilot-AI" as the company)
     - You need to fill in only the required (red asterisk) fields  
        ![image](https://github.com/user-attachments/assets/ec28a9f9-dba1-4fb0-bc82-8a6f9b005fcb)
 

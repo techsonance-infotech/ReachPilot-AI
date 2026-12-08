@@ -15,7 +15,7 @@ import {
     linkedinActionLogInsert,
     linkedinActionStatus,
     linkedinActionType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 describe("Phase 1: LINKEDIN_INTENT_SEARCH foundation", () => {
     it("registers LINKEDIN_INTENT_SEARCH separately from LINKEDIN_CAMPAIGN_TYPES", () => {

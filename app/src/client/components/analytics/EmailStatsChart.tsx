@@ -160,7 +160,7 @@ const EmailStatsChart: React.FC<EmailStatsChartProps> = ({
         {
           name: "Clicked",
           data: clicked,
-          color: "#22c55e",
+          color: "#3b82f6",
         },
         {
           name: "Responded",
@@ -217,7 +217,7 @@ const EmailStatsChart: React.FC<EmailStatsChartProps> = ({
     {
       label: "Total Clicks",
       value: `${Math.ceil(clickRate)}%`,
-      color: "text-[#22c55e]",
+      color: "text-[#3b82f6]",
       icon: Mail,
       count: totalClicked,
       rate: clickRate,
@@ -250,7 +250,7 @@ const EmailStatsChart: React.FC<EmailStatsChartProps> = ({
     {
       label: "Response Rate",
       value: "0",
-      color: "text-[#22c55e]",
+      color: "text-[#3b82f6]",
       icon: Mail,
     },
     {
@@ -269,7 +269,7 @@ const EmailStatsChart: React.FC<EmailStatsChartProps> = ({
         {
           name: "Response Rate",
           data: clicked,
-          color: "#22c55e",
+          color: "#3b82f6",
         },
         {
           name: "Conversion",
@@ -305,7 +305,7 @@ const EmailStatsChart: React.FC<EmailStatsChartProps> = ({
               {
                 label: "Clicks",
                 value: "--",
-                color: "text-[#22c55e]",
+                color: "text-[#3b82f6]",
                 icon: Mail,
                 count: 0,
                 rate: 0,

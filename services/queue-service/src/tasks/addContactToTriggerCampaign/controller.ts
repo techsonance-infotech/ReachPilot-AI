@@ -1,5 +1,5 @@
 import { getCampaignById } from "@/components/launcher/database";
-import { campaignType, campaignStatus, contactNextAction } from "@instasdr/db";
+import { campaignType, campaignStatus, contactNextAction } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import log from "@/utils/log";
 import { supabase } from "@/services/supabase";

@@ -1,4 +1,4 @@
-import { knex as dbTypes } from "@instasdr/db";
+import { knex as dbTypes } from "@reachpilot-ai/db";
 import pg from "@/services/db";
 
 export function buildDedupeKey(params: {

@@ -1,4 +1,4 @@
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import { ApiError, HTTP_CODES } from "@/common/models/api/ApiError";
 import logger from "@/server/utils/log";
 import { createSupabaseServiceClient } from "@/server/services/supabase";

@@ -505,7 +505,7 @@ export function ContactsUploadModal({
           />
           <div className="mt-4 rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
             <h3 className="mb-4 flex items-center font-medium">
-              <HelpCircle className="mr-2 h-4 w-4 text-emerald-500" />
+              <HelpCircle className="mr-2 h-4 w-4 text-blue-500" />
               CSV Import Tips
             </h3>
 
@@ -541,7 +541,7 @@ export function ContactsUploadModal({
             <div className="rounded-lg border border-zinc-800 p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
-                  <CheckCircle className="mr-2 h-5 w-5 text-green-500" />
+                  <CheckCircle className="mr-2 h-5 w-5 text-blue-500" />
                   <span className="font-medium">{file.name}</span>
                 </div>
                 <Button

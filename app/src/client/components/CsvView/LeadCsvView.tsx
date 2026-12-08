@@ -13,7 +13,7 @@ import { Table } from "../common/Table";
 import { useQuery } from "@tanstack/react-query";
 import { listApi } from "@/client/api/query-keys/list";
 import { importedContactApi } from "@/client/api/query-keys/importedContacts";
-import { ImportedContactRow } from "@instasdr/db";
+import { ImportedContactRow } from "@reachpilot-ai/db";
 import Pagination from "@/client/components/salesforce/Pagination";
 import { useDebouncedCallback } from "use-debounce";
 import { Spinner } from "../ui/spinner";

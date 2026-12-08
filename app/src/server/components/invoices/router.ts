@@ -1,7 +1,7 @@
 import { route } from "@/server/utils/routes";
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { workspaceRole } from "@instasdr/db";
+import { workspaceRole } from "@reachpilot-ai/db";
 import * as controller from "./controller";
 
 type DateRange =

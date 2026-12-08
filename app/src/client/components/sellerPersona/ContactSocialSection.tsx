@@ -1,7 +1,7 @@
 import { LinkedInAccount, PersonaFormikProps } from "./formTypes";
 import { MailboxSelectionSection } from "./MailboxSelectionSection";
 import { LinkedInSelectionSection } from "./LinkedInSelectionSection";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import { SellerPersonaRowWithMailboxes } from "@/common/models/api/sellerPersonas/relationships";
 
 interface ContactSocialSectionProps {

@@ -28,7 +28,7 @@ import {
 } from "./type";
 import { getAllSubscriptionCreditProducts } from "@/server/components/subscription-credit-products/database";
 import { SubscriptionApiResponse } from "@/client/api/query-keys/subscription";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 import { UNLIMITED_PLAN_CREDITS } from "@/common/constants";
 
 export const getPlanCTA = (
@@ -166,9 +166,9 @@ const getFeatures = (
     },
     {
       id: 2,
-      text: `${handleCreditSize(data.lead_enrichment_credits).credit} InstaSDR leads/mo`,
+      text: `${handleCreditSize(data.lead_enrichment_credits).credit} ReachPilot-AI leads/mo`,
       included: data.lead_enrichment_credits > 0,
-      tooltip: `Get up to ${handleCreditSize(data.lead_enrichment_credits).tooltipCredit} InstaSDR leads each month.`,
+      tooltip: `Get up to ${handleCreditSize(data.lead_enrichment_credits).tooltipCredit} ReachPilot-AI leads each month.`,
     },
     {
       id: 3,
@@ -576,8 +576,8 @@ function getCustomDescription(type: string) {
         Universal credits that can be used for AI Research, Lead Search, Video
         Emails, and Lead Enrichment. Purchase in increments of $50.
       </p>
-      <div className="mt-2 rounded-md border border-green-700/30 bg-green-900/20 p-2">
-        <p className="text-xs text-green-300">
+      <div className="mt-2 rounded-md border border-blue-700/30 bg-blue-900/20 p-2">
+        <p className="text-xs text-blue-300">
           <span className="font-semibold">Save 20%:</span> These universal
           credits are automatically used when you run out of specific credit
           types. More cost-effective than purchasing individual credits!

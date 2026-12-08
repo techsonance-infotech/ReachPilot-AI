@@ -14,7 +14,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#006239] border border-[#00724c] text-white shadow hover:bg-[#005c33]/90",
+          "bg-[#2563eb] border border-[#3b82f6] text-white shadow hover:bg-[#1d4ed8]/90",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
@@ -32,7 +32,7 @@ const buttonVariants = cva(
           "bg-destructive/20 hover:bg-destructive/30 text-destructive",
         "soft-success": "bg-success/20 hover:bg-success/30 text-success",
         supabase:
-          "bg-[#006239] border border-[#00724c] text-white shadow hover:bg-[#005c33]/90 rounded-[14px] font-semibold",
+          "bg-[#2563eb] border border-[#3b82f6] text-white shadow hover:bg-[#1d4ed8]/90 rounded-[14px] font-semibold",
       },
       size: {
         default: "h-9 px-4 py-2",

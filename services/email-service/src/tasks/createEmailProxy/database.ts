@@ -5,7 +5,7 @@ import {
     emailProxyStatus,
     EmailProxyUpdate,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 export async function getAllPendingEmailProxies() {
     try {

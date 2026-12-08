@@ -149,7 +149,7 @@ export const CreditsUsageOverview: React.FC<CreditsUsageOverviewProps> = ({
                       className={cn({
                         "text-red-400": isOverLimit,
                         "text-yellow-400": !isOverLimit && isNearLimit,
-                        "text-green-400": !isNearLimit && !isOverLimit,
+                        "text-blue-400": !isNearLimit && !isOverLimit,
                       })}>
                       {usedCreditsNum.toLocaleString()} /{" "}
                       {isUnlimited
@@ -160,7 +160,7 @@ export const CreditsUsageOverview: React.FC<CreditsUsageOverviewProps> = ({
                       className={cn("text-xs", {
                         "text-red-400": isOverLimit,
                         "text-yellow-400": !isOverLimit && isNearLimit,
-                        "text-green-400": !isNearLimit && !isOverLimit,
+                        "text-blue-400": !isNearLimit && !isOverLimit,
                       })}>
                       {usagePercent.toFixed(0)}%
                     </span>
@@ -173,7 +173,7 @@ export const CreditsUsageOverview: React.FC<CreditsUsageOverviewProps> = ({
                         {
                           "bg-red-500": isOverLimit,
                           "bg-yellow-500": !isOverLimit && isNearLimit,
-                          "bg-green-500": !isNearLimit && !isOverLimit,
+                          "bg-blue-500": !isNearLimit && !isOverLimit,
                         },
                       )}
                       style={{

@@ -6,7 +6,7 @@ import {
     ContactRow,
     CustomDomainRow,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import logger from "@/services/log";
 import db from "@/services/db";
 

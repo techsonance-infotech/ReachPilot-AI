@@ -24,7 +24,7 @@ import {
     selectBestFAQForQuestion,
     generateFAQBasedResponse,
 } from "../../src/services/llm";
-import { AIResponseService } from "@instasdr/prompts";
+import { AIResponseService } from "@reachpilot-ai/prompts";
 import perplexityPrompt from "../../src/services/llm/perplexity";
 import { normalizeSubject } from "../../src/utils/email";
 

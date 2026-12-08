@@ -150,7 +150,7 @@ Best, Raja
 **Subject**: Connecting with Your Procurement Team  
 **Body**: Hi Emma,
 
-Thanks for clarifying that the procurement team handles vendor evaluations. I’d love to connect with the right person there to discuss how InstaSDR can support GlobalManufacturing. Could you let me know who would be the best contact for this?
+Thanks for clarifying that the procurement team handles vendor evaluations. I’d love to connect with the right person there to discuss how ReachPilot-AI can support GlobalManufacturing. Could you let me know who would be the best contact for this?
 
 Looking forward to your reply!
 

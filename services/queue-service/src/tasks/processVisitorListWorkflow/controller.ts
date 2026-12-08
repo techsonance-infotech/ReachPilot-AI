@@ -1,6 +1,6 @@
 import { insertContacts } from "@/tasks/generateCampaignLeads/database";
 import { insertCampaignContacts } from "@/components/launcher/database";
-import { contactNextAction, ContactRow } from "@instasdr/db";
+import { contactNextAction, ContactRow } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import logger from "@/utils/log";
 import { supabase } from "@/services/supabase";

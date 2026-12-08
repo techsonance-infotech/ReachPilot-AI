@@ -56,7 +56,7 @@ export const PerformanceTrackingSection = ({
                   <p className="text-sm leading-relaxed text-blue-300">
                     To ensure high deliverability, add all your mailboxes to
                     custom domains so that the tracking pixel will match the
-                    sending domain instead of InstaSDR's default.
+                    sending domain instead of ReachPilot-AI's default.
                   </p>
                   <div className="rounded-md border border-blue-500/20 bg-blue-500/20 p-3">
                     <p className="mb-1 text-sm font-medium text-blue-200">

@@ -195,7 +195,7 @@ export const CustomFieldRenderer: React.FC<CustomFieldRendererProps> = ({
           <span
             className={`rounded px-2 py-1 text-xs ${
               value.boolean_value
-                ? "bg-green-100 text-green-800"
+                ? "bg-blue-100 text-blue-800"
                 : "bg-gray-100 text-gray-800"
             }`}>
             {value.boolean_value ? "Yes" : "No"}

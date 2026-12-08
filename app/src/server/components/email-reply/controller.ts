@@ -1,6 +1,6 @@
 import { SendEmailReplyBody } from "@/common/models/api/emailReply";
 import { ApiError } from "@/common/models/api/ApiError";
-import { EmailInsert, emailStatus } from "@instasdr/db";
+import { EmailInsert, emailStatus } from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import { insertEmails } from "@/server/components/emails/database";
 import log from "@/server/utils/log";

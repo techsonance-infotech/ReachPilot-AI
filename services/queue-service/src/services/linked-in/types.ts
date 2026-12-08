@@ -1,4 +1,4 @@
-import { Weekday } from "@instasdr/db";
+import { Weekday } from "@reachpilot-ai/db";
 
 export type AddContactsToLinkedInCampaignBody = {
     prospects: Array<{

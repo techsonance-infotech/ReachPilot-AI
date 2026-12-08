@@ -11,7 +11,7 @@ import {
     getNextMidnightLosAngeles,
     normalizeMessagesForGemini,
     UnifiedChatModel,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 
 export default function chat(
     temperature = 0.7,

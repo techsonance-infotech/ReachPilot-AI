@@ -109,7 +109,7 @@ export function LiOtpForm({
           <div className="rounded-lg bg-zinc-700/30 p-4">
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500/50">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/50">
                   <svg
                     className="h-4 w-4 text-white"
                     fill="none"
@@ -147,7 +147,7 @@ export function LiOtpForm({
               onChange={(e) => handleInputChange(e, setFieldValue)}
               disabled={isSubmitting || isLoading}
               placeholder="Enter 6-digit code"
-              className="h-16 w-full rounded-xl border border-zinc-700 bg-zinc-800/50 text-center text-2xl font-semibold text-white transition-all duration-200 placeholder:text-zinc-500 hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-green-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className="h-16 w-full rounded-xl border border-zinc-700 bg-zinc-800/50 text-center text-2xl font-semibold text-white transition-all duration-200 placeholder:text-zinc-500 hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-800 disabled:cursor-not-allowed disabled:opacity-50"
             />
 
             {/* Error Message */}
@@ -188,10 +188,10 @@ export function LiOtpForm({
                   isLoading ||
                   resendCountdown > 0
                 }
-                className="text-sm text-green-400 transition-colors duration-200 hover:text-green-300 disabled:opacity-50">
+                className="text-sm text-blue-400 transition-colors duration-200 hover:text-blue-300 disabled:opacity-50">
                 {isResending ? (
                   <span className="flex items-center justify-center gap-2">
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-green-400 border-r-transparent" />
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-blue-400 border-r-transparent" />
                     Resending...
                   </span>
                 ) : resendCountdown > 0 ? (

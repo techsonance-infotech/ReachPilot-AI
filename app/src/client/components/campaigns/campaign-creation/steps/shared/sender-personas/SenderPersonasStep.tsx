@@ -9,8 +9,8 @@ import { AlertCircle, Plus, Linkedin, UserCircle2 } from "lucide-react";
 import { ABTestingSellerPersonas } from "@/client/components/campaigns/campaign-creation/steps/shared/sender-personas/ABTestingSellerPersonas";
 import { Alert, AlertDescription } from "@/client/components/ui/alert";
 import { SellerPersonaCard } from "@/client/components/common/campaign/SellerPersonaCard";
-import { campaignType } from "@instasdr/db";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 import { SellerPersonaRowWithMailboxes } from "@/common/models/api/sellerPersonas/relationships";
 
 // LinkedIn-specific information component

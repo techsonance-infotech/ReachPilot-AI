@@ -67,7 +67,7 @@ For `LINKEDIN_INTENT_SEARCH`, `intent_posts` and `intent_classifications` serve 
 ## 3. How `li-automation` Is Invoked and Browser Acquisition
 
 ### 3.1 Architecture Finding: `li-automation` Is an External Microservice
-`li-automation` is **not** inside the `instasdr` repository. Within `instasdr`, it is invoked strictly over HTTP using an `x-api-key` header:
+`li-automation` is **not** inside the `ReachPilot-AI` repository. Within `ReachPilot-AI`, it is invoked strictly over HTTP using an `x-api-key` header:
 - **`app` server proxy**: `app/src/app/api/linkedin/proxy/[...path]/route.ts` forwards `/api/linkedin/proxy/*` to `config.linkedIn.apiUrl` (`LINKEDIN_API_URL`, e.g., `http://192.168.29.30:3005/api/` in `app/.env.docker`) with header `x-api-key: LINKEDIN_X_API_KEY`.
 - **`app` server DB helper**: `app/src/server/components/campaigns/database.ts` (`apiAxios`, lines 103-150) calls `POST v1/campaigns/${campaignId}/resume` (`callCampaignResumeAPI`).
 - **`app` client mutations**: `app/src/client/api/mutations/linkedin/index.ts` calls:
@@ -87,11 +87,11 @@ For `LINKEDIN_INTENT_SEARCH`, `intent_posts` and `intent_classifications` serve 
   - `getLinkedInCampaign(linkedInCampaignId)`: `GET /v1/campaigns/${linkedInCampaignId}/internal` returning `{ campaign: LinkedInCampaign, prospects: Prospect[] }`.
   - `pauseLinkedInCampaign(linkedInCampaignId)`: `POST /v1/campaigns/${linkedInCampaignId}/pause`.
 
-### 3.2 Browser Automation in `instasdr` vs `li-automation`
-- **No LinkedIn CDP browser code exists in `instasdr`.**
+### 3.2 Browser Automation in `ReachPilot-AI` vs `li-automation`
+- **No LinkedIn CDP browser code exists in `ReachPilot-AI`.**
   - `services/queue-service/package.json` already depends on `"playwright": "^1.45.2"`, though no runtime code in `services/queue-service/src/` currently imports `playwright` or calls `chromium.connectOverCDP(...)`.
   - `services/video-service/src/tasks/processCampaignVideo/controller.ts` uses `puppeteer-extra` (`puppeteer.launch(...)`) for video recording only (unrelated to LinkedIn).
-- **Gap / Boundary Note**: Because `li-automation` runs out-of-repo at `LINKED_IN_SERVICE_API_URL`, its internal queue job names, internal browser acquisition (whether it launches a browser or attaches over CDP), and internal action logging cannot be verified from `instasdr` alone.
+- **Gap / Boundary Note**: Because `li-automation` runs out-of-repo at `LINKED_IN_SERVICE_API_URL`, its internal queue job names, internal browser acquisition (whether it launches a browser or attaches over CDP), and internal action logging cannot be verified from `ReachPilot-AI` alone.
   - **Recommended integration**:
     1. Build the new browser attach layer (`chromium.connectOverCDP("http://localhost:9222")` with `BROWSER_NOT_AVAILABLE` on failure, no launch fallback), post search, GetProspect extension fallback, and `ENGAGE_POST` (like/comment) inside `services/queue-service` behind the new `linkedin_action_log` rate limiter and per-account lock.
     2. Hand off approved/engaged leads to the existing LinkedIn connect/message/reply-check/follow-up flow by calling `addContactsToLinkedInCampaign(campaign.id, { prospects })` (`POST /v1/prospects/${linkedInCampaignId}/add`) once a LinkedIn campaign exists on `li-automation` (or confirm whether `li-automation` also needs an endpoint/contract update to respect `linkedin_action_log` / per-account lock and `PAUSED_SAFETY`).
@@ -158,7 +158,7 @@ After the Gemini migration, LLM calls use LangChain (`@langchain/core`, `@langch
 ## 7. Test Structure and Regression Baseline
 
 ### 7.1 Queue Service (`services/queue-service`)
-- Runner: **Vitest** (`^3.2.3`, `vitest.config.ts` aliases `@`, `@instasdr/db`, `@instasdr/prompts`).
+- Runner: **Vitest** (`^3.2.3`, `vitest.config.ts` aliases `@`, `@reachpilot-ai/db`, `@reachpilot-ai/prompts`).
 - Existing test files:
   - `__tests__/mailboxStats.test.ts` (pure unit tests for mailbox limits)
   - `__tests__/gemini-prompts.test.ts` (prompt normalization/validation tests)

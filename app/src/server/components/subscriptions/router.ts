@@ -6,7 +6,7 @@ import {
     getSubscriptionUsage,
 } from "@/server/components/subscriptions/controller";
 import { ApiError } from "@/common/models/api/ApiError";
-import { workspaceRole } from "@instasdr/db";
+import { workspaceRole } from "@reachpilot-ai/db";
 import { getStripeSubscription, stripe } from "@/server/services/stripe";
 import { getAllPricingPlans } from "@/server/components/plans/database";
 import { getAllSubscriptionCreditProducts } from "../subscription-credit-products/database";

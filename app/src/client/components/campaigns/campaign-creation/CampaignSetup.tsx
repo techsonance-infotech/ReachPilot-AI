@@ -3,8 +3,8 @@
 import { URLStep } from "@/client/components/campaigns/campaign-creation/steps/shared/url/URLStep";
 import { CampaignSidebar } from "@/client/components/sidebar/CampaignSidebar";
 import { formContent } from "@/client/config/campaignCreation";
-import { campaignType } from "@instasdr/db";
-import { CampaignType } from "@instasdr/db/src/types/knex";
+import { campaignType } from "@reachpilot-ai/db";
+import { CampaignType } from "@reachpilot-ai/db/src/types/knex";
 import { useSearchParams } from "next/navigation";
 import { ExistingLeadsCampaignCreationStep } from "./steps/existing-leads/ExistingLeadsCampaignCreationStep";
 import { EventLeadsCampaignCreationStep } from "./steps/event/EventLeadsCampaignCreationStep";

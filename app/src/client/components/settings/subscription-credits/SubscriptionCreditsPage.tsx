@@ -333,9 +333,9 @@ export function SubscriptionCreditsPage() {
       uploaded_contacts_per_month:
         "Monthly limit for uploading contact lists. Resets monthly and controls how many contacts can be imported from CSV files.",
       instasdr_leads_per_month:
-        "Monthly limit for leads generated through InstaSdr's native lead generation tools.",
+        "Monthly limit for leads generated through ReachPilot-AI's native lead generation tools.",
       instasdr_emails_per_month:
-        "Monthly limit for emails sent through InstaSdr's managed email infrastructure.",
+        "Monthly limit for emails sent through ReachPilot-AI's managed email infrastructure.",
       ab_tests:
         "Used for creating A/B tests in campaigns. Each A/B test setup consumes 1 credit. Allows testing different response variations. Deleting a test releases the credit back to your plan.",
 
@@ -456,7 +456,7 @@ export function SubscriptionCreditsPage() {
                   {creditsData.planName && (
                     <Badge
                       variant="outline"
-                      className="border-green-500/15 bg-green-500/10 text-green-400">
+                      className="border-blue-500/15 bg-blue-500/10 text-blue-400">
                       Plan Name: {creditsData.planName}
                     </Badge>
                   )}
@@ -525,7 +525,7 @@ export function SubscriptionCreditsPage() {
                                   {typeof value === "boolean" ? (
                                     <Badge
                                       className={cn(
-                                        "bg-green-500/10 text-green-500 hover:bg-green-500/10",
+                                        "bg-blue-500/10 text-blue-500 hover:bg-blue-500/10",
                                         {
                                           "bg-white/5 text-white/50 hover:bg-white/5":
                                             !value,

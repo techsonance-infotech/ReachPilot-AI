@@ -2,7 +2,7 @@
 
 import { useCopyToClipboard } from "@/client/hooks/useCopyToClipboard";
 import { useUser } from "@/client/hooks/useUser";
-import { ApiTokenRow } from "@instasdr/db";
+import { ApiTokenRow } from "@reachpilot-ai/db";
 import { Check, Copy, Key, Loader2 } from "lucide-react";
 import { supabaseGreen } from "./ApiTokensPage";
 import { DeleteApiTokenButtonWithDialog } from "./DeleteApiTokenButtonWithDialog";
@@ -128,7 +128,7 @@ const CopyTokenButton = ({ token }: { token: string }) => {
       className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
       title="Copy token">
       {isCopied ? (
-        <Check className="h-4 w-4 text-green-500" />
+        <Check className="h-4 w-4 text-blue-500" />
       ) : (
         <Copy className="h-4 w-4" />
       )}

@@ -1,4 +1,4 @@
-import { SellerPersonaRow } from "@instasdr/db";
+import { SellerPersonaRow } from "@reachpilot-ai/db";
 import {
   Dialog,
   DialogContent,
@@ -110,7 +110,7 @@ const DeleteSellerPersonaDialog = ({
                             </span>
                           </div>
                           <div className="mt-1 flex items-center gap-2 text-zinc-300">
-                            <Users className="h-4 w-4 text-green-400" />
+                            <Users className="h-4 w-4 text-blue-400" />
                             <span>Status:</span>
                             <span className="font-medium text-white">
                               {campaign.campaigns.status}

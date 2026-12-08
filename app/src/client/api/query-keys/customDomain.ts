@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { CustomDomainRow } from "@instasdr/db";
+import { CustomDomainRow } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const customDomainApi = createQueryKeys("customDomains", {

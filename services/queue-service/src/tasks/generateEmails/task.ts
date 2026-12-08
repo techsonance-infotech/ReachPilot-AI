@@ -4,7 +4,7 @@ import {
 } from "@/components/launcher/database";
 import { generateEmailsForCampaign } from "@/tasks/generateEmails/controller";
 import { task } from "@/utils/tasks";
-import { isIntentCampaign } from "@instasdr/db";
+import { isIntentCampaign } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 const generateEmailsPayload = z.object({

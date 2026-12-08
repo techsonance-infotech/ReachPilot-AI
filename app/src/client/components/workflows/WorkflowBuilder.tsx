@@ -1205,7 +1205,7 @@ export function WorkflowBuilder({
         name: "Visitor List Added",
         description: "Triggers when a contact is added to a visitor list",
         icon: "👥",
-        color: "#10b981",
+        color: "#3b82f6",
         disabled: false,
       },
       {
@@ -1223,7 +1223,7 @@ export function WorkflowBuilder({
         name: "CRM Field Changed",
         description: "Triggers when a field in your CRM is updated",
         icon: "🔄",
-        color: "#10b981",
+        color: "#3b82f6",
         disabled: true,
       },
       {
@@ -1262,7 +1262,7 @@ export function WorkflowBuilder({
         name: "Webhook",
         description: "Sends data to an external system via webhook",
         icon: "🔗",
-        color: "#84cc16",
+        color: "#3b82f6",
         disabled: true,
       },
       {
@@ -1319,7 +1319,7 @@ export function WorkflowBuilder({
           {/* Step 1: Entry Triggers */}
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-xs font-bold text-white">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 text-xs font-bold text-white">
                 1
               </div>
               <div>
@@ -1666,7 +1666,7 @@ export function WorkflowBuilder({
             <Button 
               onClick={handleSave} 
               disabled={isLoading} 
-              className="h-9 px-4 min-w-[100px] bg-green-600 hover:bg-green-700 text-white">
+              className="h-9 px-4 min-w-[100px] bg-blue-600 hover:bg-blue-700 text-white">
               {isLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (

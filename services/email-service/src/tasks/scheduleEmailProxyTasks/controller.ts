@@ -1,6 +1,6 @@
 import { createWorkerUtils } from "@/services/graphile";
 import { GraphileTasks } from "@/services/graphile/tasks";
-import { EmailProxyRow } from "@instasdr/db";
+import { EmailProxyRow } from "@reachpilot-ai/db";
 
 export async function scheduleCreateEmailProxyJobs(proxies: EmailProxyRow[]) {
     const workerUtils = await createWorkerUtils();

@@ -11,7 +11,7 @@ import {
   campaignType,
   CampaignWithStats,
   EnhancedCampaignWithStats,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 type CampaignListItem = CampaignRowWithSellerPersonas | CampaignRowLightweight;
 import {
@@ -72,7 +72,7 @@ import { LinkedInCampaign } from "@/types/linkedin";
 import { useDeleteLinkedInCampaign } from "@/client/api/mutations/linkedin";
 import { featureCheckApi } from "@/client/api/query-keys/featureCheck";
 import { useCreditCheckModal } from "../../modals/credit-check/hooks/useCreditCheckModal";
-import { isIntentCampaign, isLinkedInCampaignType } from "@instasdr/db";
+import { isIntentCampaign, isLinkedInCampaignType } from "@reachpilot-ai/db";
 import { workspaceSettingsApi } from "@/client/api/query-keys/workspaceSettings";
 import { FeatureCheckResponse } from "@/server/components/feature-check/database";
 
@@ -350,7 +350,7 @@ export const StatCell: React.FC<StatCellProps> = ({
 // Reusable StatusBadge component
 const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
   const statusStyles: Record<CampaignStatus, string> = {
-    Running: "border-[#0ebf74] text-[#0ebf74] bg-[#0cbd7442]",
+    Running: "border-[#3b82f6] text-[#3b82f6] bg-[#0cbd7442]",
     Paused: "border-[#fac87826] text-[#fadcaae6]",
     Completed: "border-[#64aafa26] text-[#96c8ffe6]",
     Draft: "border-zinc-500/20 text-[#aaaab4cc]",

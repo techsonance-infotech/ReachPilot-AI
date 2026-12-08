@@ -44,7 +44,7 @@ export default function WizardHeader({
   const getStatusColor = (status: string) => {
     switch (status) {
       case "running":
-        return "bg-green-500/10 text-green-400 border-green-500/20 shadow-[0_0_15px_rgba(34,197,94,0.15)]";
+        return "bg-blue-500/10 text-blue-400 border-blue-500/20 shadow-[0_0_15px_rgba(59, 130, 246,0.15)]";
       case "draft":
         return "bg-yellow-500/10 text-yellow-400 border-yellow-500/20 shadow-[0_0_15px_rgba(234,179,8,0.15)]";
       default:

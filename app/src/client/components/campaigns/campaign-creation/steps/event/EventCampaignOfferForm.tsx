@@ -121,7 +121,7 @@ export function EventCampaignOfferForm({
                     : "text-zinc-400"
                 }`}
                 disabled={isViewOnly}>
-                <Mail className="mr-1.5 inline h-4 w-4 text-emerald-500" />
+                <Mail className="mr-1.5 inline h-4 w-4 text-blue-500" />
                 Unique per email
               </button>
             </div>
@@ -178,7 +178,7 @@ export function EventCampaignOfferForm({
                         <Mail
                           className={`mr-2 h-3.5 w-3.5 ${
                             values.currentOfferIndex === index
-                              ? "text-emerald-500"
+                              ? "text-blue-500"
                               : "text-zinc-500"
                           }`}
                         />
@@ -198,7 +198,7 @@ export function EventCampaignOfferForm({
                       <div className="border-b border-zinc-800/60 bg-gradient-to-r from-[#141419] to-[#0a0a0e] p-5">
                         <div className="flex items-center space-x-4">
                           <div className="rounded-lg bg-gradient-to-br from-zinc-800 to-zinc-700 p-2.5 shadow-inner shadow-black/20">
-                            <MessageSquare className="h-5 w-5 text-emerald-500" />
+                            <MessageSquare className="h-5 w-5 text-blue-500" />
                           </div>
                           <div>
                             <h2 className="text-lg font-medium tracking-tight text-white">
@@ -214,7 +214,7 @@ export function EventCampaignOfferForm({
                         <Textarea
                           label="Event Topic Details"
                           name={`offer.${currentOfferIndex}.details`}
-                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-emerald-400/60 focus:ring-emerald-400/30"
+                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-blue-400/60 focus:ring-blue-400/30"
                           placeholder="Describe your campaign and why leads should care about your product or service..."
                           disabled={isViewOnly}
                         />
@@ -222,12 +222,12 @@ export function EventCampaignOfferForm({
                         <Textarea
                           label="Speaker Information"
                           name={`offer.${currentOfferIndex}.speaker_information`}
-                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-emerald-400/60 focus:ring-emerald-400/30"
+                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-blue-400/60 focus:ring-blue-400/30"
                           placeholder="Provide information about the speakers, their expertise and background..."
                           subLabel={
                             <div className="mt-2 flex items-start">
                               <div className="mr-2 mt-0.5 flex-shrink-0">
-                                <ThumbsUp className="h-4 w-4 text-emerald-500" />
+                                <ThumbsUp className="h-4 w-4 text-blue-500" />
                               </div>
                               <p className="text-xs text-zinc-400">
                                 Include speaker's credentials, expertise, and
@@ -242,12 +242,12 @@ export function EventCampaignOfferForm({
                         <Textarea
                           label="Event Location and Timing"
                           name={`offer.${currentOfferIndex}.event_location_and_timing`}
-                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-emerald-400/60 focus:ring-emerald-400/30"
+                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-blue-400/60 focus:ring-blue-400/30"
                           placeholder="Provide details about when and where the event will take place..."
                           subLabel={
                             <div className="mt-2 flex items-start">
                               <div className="mr-2 mt-0.5 flex-shrink-0">
-                                <Award className="h-4 w-4 text-emerald-500" />
+                                <Award className="h-4 w-4 text-blue-500" />
                               </div>
                               <p className="text-xs text-zinc-400">
                                 Include date, time, duration, and
@@ -264,7 +264,7 @@ export function EventCampaignOfferForm({
                       <div className="border-b border-zinc-800/60 bg-gradient-to-r from-[#141419] to-[#0a0a0e] p-5">
                         <div className="flex items-center space-x-4">
                           <div className="rounded-lg bg-gradient-to-br from-zinc-800 to-zinc-700 p-2.5 shadow-inner shadow-black/20">
-                            <ExternalLink className="h-5 w-5 text-emerald-500" />
+                            <ExternalLink className="h-5 w-5 text-blue-500" />
                           </div>
                           <div>
                             <h2 className="text-lg font-medium tracking-tight text-white">
@@ -324,7 +324,7 @@ export function EventCampaignOfferForm({
                             ) : (
                               <div className="mt-5 border-t border-zinc-800/60 pt-4">
                                 <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                  <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                  <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                   <p className="text-xs text-zinc-400">
                                     You're using individual offers for each
                                     email. Please add CTA details for each email
@@ -338,7 +338,7 @@ export function EventCampaignOfferForm({
 
                             <div className="mt-2 flex items-start">
                               <div className="mr-2 mt-0.5 flex-shrink-0">
-                                <Info className="h-4 w-4 text-emerald-500" />
+                                <Info className="h-4 w-4 text-blue-500" />
                               </div>
                               <p className="text-xs text-zinc-400">
                                 {values.isSameOfferForAllEmails
@@ -373,7 +373,7 @@ export function EventCampaignOfferForm({
                                 ) : (
                                   <div className="mt-5 border-t border-zinc-800/60 pt-4">
                                     <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                      <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                      <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                       <p className="text-xs text-zinc-400">
                                         You're using individual offers for each
                                         email. Please add images to each email
@@ -405,7 +405,7 @@ export function EventCampaignOfferForm({
                                 ) : (
                                   <div className="mt-5 border-t border-zinc-800/60 pt-4">
                                     <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                      <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                      <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                       <p className="text-xs text-zinc-400">
                                         You're using individual offers for each
                                         email. Please add attachments to each

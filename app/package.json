@@ -1,5 +1,5 @@
 {
-    "name": "@instasdr/app",
+    "name": "@reachpilot-ai/app",
     "version": "1.0.0",
     "scripts": {
         "dev": "NODE_OPTIONS='--enable-source-maps' next dev",
@@ -25,9 +25,9 @@
         "@emotion/styled": "^11.11.5",
         "@heroicons/react": "^2.1.4",
         "@hubspot/api-client": "^11.1.0",
-        "@instasdr/app": "file:",
-        "@instasdr/db": "1.0.0",
-        "@instasdr/prompts": "1.0.0",
+        "@reachpilot-ai/app": "file:",
+        "@reachpilot-ai/db": "1.0.0",
+        "@reachpilot-ai/prompts": "1.0.0",
         "@langchain/core": "^0.3.3",
         "@langchain/google-genai": "^0.2.17",
         "@langchain/openai": "^0.3.0",

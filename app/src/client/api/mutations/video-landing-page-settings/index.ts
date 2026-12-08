@@ -7,7 +7,7 @@ import {
     UpdateVideoLandingPageSettingsBody,
 } from "@/common/models/api/video-landing-page-settings/types";
 import { videoLandingPageApi } from "@/client/api/query-keys/video-landing-page-settings";
-import { VideoLandingPageSettingsRow } from "@instasdr/db";
+import { VideoLandingPageSettingsRow } from "@reachpilot-ai/db";
 
 export function useCreateVideoLandingSetting() {
     return useMutation({

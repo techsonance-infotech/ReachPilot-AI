@@ -16,7 +16,7 @@ import {
   CampaignUpdate,
   LinkedinAccountRow,
   weekday,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { toFormikValidationSchema } from "zod-formik-adapter";

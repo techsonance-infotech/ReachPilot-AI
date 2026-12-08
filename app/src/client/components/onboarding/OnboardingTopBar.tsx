@@ -218,7 +218,7 @@ export function OnboardingTopBar() {
                     }
                     className={`flex items-center justify-between rounded-xl border p-4 transition-all duration-300 ${
                       step.completed
-                        ? "border-emerald-400/40 bg-gradient-to-r from-emerald-500/20 to-emerald-600/20 shadow-lg shadow-emerald-500/10"
+                        ? "border-blue-400/40 bg-gradient-to-r from-blue-500/20 to-blue-600/20 shadow-lg shadow-blue-500/10"
                         : isIgnored
                           ? "border-zinc-400/30 bg-gradient-to-r from-zinc-500/10 to-zinc-600/10 opacity-60 shadow-lg shadow-zinc-500/5"
                           : "cursor-pointer border-slate-400/40 bg-gradient-to-r from-slate-600/20 to-slate-700/20 shadow-lg shadow-slate-500/10 hover:border-slate-400/60 hover:from-slate-600/30 hover:to-slate-700/30"
@@ -227,7 +227,7 @@ export function OnboardingTopBar() {
                       <div
                         className={`flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold ${
                           step.completed
-                            ? "border-2 border-emerald-300 bg-emerald-500 text-white shadow-lg"
+                            ? "border-2 border-blue-300 bg-blue-500 text-white shadow-lg"
                             : isIgnored
                               ? "border-2 border-zinc-400 bg-zinc-500 text-zinc-200 shadow-lg"
                               : "border-2 border-blue-300 bg-blue-500 text-white shadow-lg"
@@ -252,7 +252,7 @@ export function OnboardingTopBar() {
                         <div
                           className={`text-sm ${
                             step.completed
-                              ? "text-emerald-200"
+                              ? "text-blue-200"
                               : isIgnored
                                 ? "text-zinc-400"
                                 : "text-slate-200"

@@ -11,7 +11,7 @@ import {
 import { Tuple } from "@/common/utils/types";
 import { useFormikWithContext } from "@/client/components/campaigns/campaign-creation/hooks/useFormikWithContext";
 import { CampaignCreationHeader } from "@/client/components/campaigns/campaign-creation/CampaignCreationHeader";
-import { CampaignOffer } from "@instasdr/db";
+import { CampaignOffer } from "@reachpilot-ai/db";
 
 // Define type for LinkedIn campaign offer
 interface LinkedInCampaignOfferType extends CampaignOffer {

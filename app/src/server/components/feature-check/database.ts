@@ -13,7 +13,7 @@ import { getSubscriptionUsage } from "../subscriptions/controller";
 import * as db from "../subscriptions/database";
 import { User } from "@supabase/supabase-js";
 import { getAllPricingPlansSortByLevel } from "../plans/database";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 
 interface Usage {
     export_csv_credits?: number;

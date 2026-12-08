@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import apiClient from "@/client/services/api";
-import { SubscriptionRowWithRelationships } from "@instasdr/db";
+import { SubscriptionRowWithRelationships } from "@reachpilot-ai/db";
 import {
     CreateStripeCheckoutBody,
     PurchaseCreditsBody,

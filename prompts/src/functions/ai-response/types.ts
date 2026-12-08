@@ -1,4 +1,4 @@
-import { CampaignOffer, ContactRow, SellerPersonaRow } from "@instasdr/db";
+import { CampaignOffer, ContactRow, SellerPersonaRow } from "@reachpilot-ai/db";
 
 export type Channel = "linkedin" | "email";
 

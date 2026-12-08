@@ -1,6 +1,6 @@
 import { stripe } from "@/server/services/stripe";
 import * as db from "./database";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import Stripe from "stripe";
 
 type DateRange =

@@ -8,7 +8,7 @@ import {
     emailStatus,
     emailActivityEventType,
     emailSentiment,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import logger from "@/utils/log";
 import { sqs } from "@/services/sqs";
 import dayjs from "dayjs";

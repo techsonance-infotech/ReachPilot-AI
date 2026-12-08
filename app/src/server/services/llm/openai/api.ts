@@ -6,7 +6,7 @@ import log from "@/server/utils/log";
 import { z } from "zod";
 import { wait } from "@/common/utils/promise";
 import { deductCredits } from "@/server/components/subscription-credits/credit-manager";
-import { CreditType } from "@instasdr/db/src/types/knex";
+import { CreditType } from "@reachpilot-ai/db/src/types/knex";
 import { ApiError, HTTP_CODES } from "@/common/models/api/ApiError";
 import {
     createChatModel,
@@ -14,7 +14,7 @@ import {
     getNextMidnightLosAngeles,
     normalizeMessagesForGemini,
     UnifiedChatModel,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 
 export default function chat(
     temperature = 0.7,

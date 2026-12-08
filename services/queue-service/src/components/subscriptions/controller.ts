@@ -25,7 +25,7 @@ import {
     emailStatus,
     isLinkedInCampaignType,
     videoJobStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const subscriptionCredits = z.object({

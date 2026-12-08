@@ -4,7 +4,7 @@ import logger from "@/server/utils/log";
 import { ApiError } from "@/common/models/api/ApiError";
 import { z } from "zod";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 
 const updateSchema = z.object({
     subscriptionId: z.string().min(1, "Subscription ID is required"),

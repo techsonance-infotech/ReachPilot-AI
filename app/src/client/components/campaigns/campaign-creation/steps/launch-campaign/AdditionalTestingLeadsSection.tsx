@@ -27,7 +27,7 @@ export const AdditionalTestingLeadsSection = ({
     <div className="space-y-4">
       <div className="flex items-start gap-3">
         <div className="mt-1">
-          <Users className="h-5 w-5 text-green-500" />
+          <Users className="h-5 w-5 text-blue-500" />
         </div>
         <div className="flex-1">
           <h3 className="text-foreground text-sm font-medium">

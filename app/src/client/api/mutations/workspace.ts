@@ -5,7 +5,7 @@ import {
     WorkspaceRow,
     WorkspaceUserRowWithRelationships,
     WorkspaceRole,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 
 export function useChangeCurrentWorkspace() {

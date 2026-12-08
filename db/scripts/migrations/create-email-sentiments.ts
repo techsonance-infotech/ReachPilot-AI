@@ -3,15 +3,15 @@
  */
 
 import { BounceResult } from "baunsu";
-import { updateEmail } from "@instasdr/queue-service/src/components/follower/database";
+import { updateEmail } from "@reachpilot-ai/queue-service/src/components/follower/database";
 import {
     emailSentiment,
     EmailSentiment,
     emailStatus,
 } from "../../src/models/db/enums";
-import { getEmailSentiment } from "@instasdr/queue-service/src/services/llm";
-import { supabase } from "@instasdr/queue-service/src/services/supabase";
-import { isEmailBounce } from "@instasdr/queue-service/src/utils/email";
+import { getEmailSentiment } from "@reachpilot-ai/queue-service/src/services/llm";
+import { supabase } from "@reachpilot-ai/queue-service/src/services/supabase";
+import { isEmailBounce } from "@reachpilot-ai/queue-service/src/utils/email";
 
 async function getEmailsWithNoSentiment() {
     const { data, error } = await supabase

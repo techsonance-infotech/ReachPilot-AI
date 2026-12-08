@@ -1,4 +1,4 @@
-# Buying-Signal Lead Scraper: Implementation Plan (InstaSDR)
+# Buying-Signal Lead Scraper: Implementation Plan (ReachPilot-AI)
 
 ## 1. Goal and Core Rules
 
@@ -15,11 +15,11 @@ Hard rules:
 
 ---
 
-## 2. InstaSDR Architecture Alignment (Answering Open Questions)
+## 2. ReachPilot-AI Architecture Alignment (Answering Open Questions)
 
-The original draft left two open questions about InstaSDR's stack. Based on the codebase audit, here is how the scraper integrates cleanly without introducing redundant infrastructure:
+The original draft left two open questions about ReachPilot-AI's stack. Based on the codebase audit, here is how the scraper integrates cleanly without introducing redundant infrastructure:
 
-### 2.1 How InstaSDR Stores Leads Today (DB, Client, Tables)
+### 2.1 How ReachPilot-AI Stores Leads Today (DB, Client, Tables)
 - **Database & Query Layer**: Supabase Postgres (`DATABASE_URL`), SQL migrations under `db/supabase/migrations/`, TypeScript Zod models in `db/src/models/db/`, `@supabase/supabase-js` for standard CRUD, and `knex` (`pg`) in `services/queue-service` for complex queries/updates. There is no Prisma, TypeORM, or Drizzle.
 - **How leads flow into campaigns and CRM**:
   1. **Source Staging Tables**: `imported_contacts` (linked to `lists`), `salesforce_campaigns` + `salesforce_campaign_members`, `hubspot_contact_lists` + `hubspot_contacts`, and `visitor_contacts`.
@@ -43,7 +43,7 @@ The original draft left two open questions about InstaSDR's stack. Based on the 
 
 ## 3. Repository Placement and Folder Structure
 
-Place the scraper cleanly inside the existing monorepo so it shares `@instasdr/db`, `@instasdr/prompts`, Postgres pools, and Graphile Worker crons without duplicating config:
+Place the scraper cleanly inside the existing monorepo so it shares `@reachpilot-ai/db`, `@reachpilot-ai/prompts`, Postgres pools, and Graphile Worker crons without duplicating config:
 
 ```text
 services/queue-service/src/
@@ -205,7 +205,7 @@ Stores enriched, verified, scored buying-signal leads.
   - `source`: `text NOT NULL CHECK (source IN ('product_hunt', 'techcrunch', 'hacker_news'))`
   - `source_url`: `text NOT NULL`
   - `signal_date`: `timestamptz NOT NULL`
-- **InstaSDR Workflow & Sync**:
+- **ReachPilot-AI Workflow & Sync**:
   - `status`: `text NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'ready', 'queued', 'sent', 'replied', 'skip'))`
   - `contact_id`: `uuid REFERENCES contacts(id) ON DELETE SET NULL`
   - `crm_lead_id`: `uuid REFERENCES crm_leads(id) ON DELETE SET NULL`
@@ -360,7 +360,7 @@ These sources do not emit buying signals fast enough to justify tight loops. Ove
 
 ---
 
-## 8. InstaSDR App, CRM, and Outreach Integration
+## 8. ReachPilot-AI App, CRM, and Outreach Integration
 
 ### 8.1 Next.js API Routes (`app/src/app/api/scraper/...`)
 Follow existing workspace auth/session guards used in `app/src/app/api/crm/...` and `app/src/app/api/campaigns/...`:
@@ -429,9 +429,9 @@ Work in gated phases, verifying tests and linting after each phase before moving
 
 - **Phase 1 (Days 1 to 2): Schema, Models, Shared HTTP/Cache Utils**
   - Create migration `add_lead_scraper_tables.sql` (`scraper_raw_items`, `scraper_leads`, `scraper_runs`).
-  - Add Zod schemas in `db/src/models/db/scraper.ts` and export from `@instasdr/db`.
+  - Add Zod schemas in `db/src/models/db/scraper.ts` and export from `@reachpilot-ai/db`.
   - Build `lib/http.ts` (`robots.txt` check, 1 req/s domain throttle, retries), `lib/cache.ts`, `lib/domain.ts`, `lib/constants.ts`.
-  - **Verification**: Migration runs cleanly, `@instasdr/db` builds, unit tests for domain extraction and rate limiter.
+  - **Verification**: Migration runs cleanly, `@reachpilot-ai/db` builds, unit tests for domain extraction and rate limiter.
 
 - **Phase 2 (Days 3 to 4): 3 Isolated Collectors + Fixtures**
   - Implement `productHunt.collector.ts`, `techCrunch.collector.ts`, `hackerNews.collector.ts` returning `RawItem[]`.
@@ -443,7 +443,7 @@ Work in gated phases, verifying tests and linting after each phase before moving
   - Add Graphile task `runLeadScraperPipeline` + cron schedules in `workers/index.ts` (gated by `SCRAPER_ENABLED`).
   - **Verification**: Unit + integration tests covering scoring rubric, `-30/-20/-15` penalties, Tier A/B/C boundaries, 90-day outreach dedupe against `contacts`/`campaign_contacts`, and mocked Gemini/verifier responses. Tune prompt and rubric against 50 to 100 real collected raw items.
 
-- **Phase 4 (Days 8 to 9): InstaSDR API, UI & Outreach Hookup**
+- **Phase 4 (Days 8 to 9): ReachPilot-AI API, UI & Outreach Hookup**
   - Implement `/api/scraper/leads`, `/api/scraper/leads/[id]/status`, `/api/scraper/leads/push-to-campaign`, `/api/scraper/runs`.
   - Build "Scraper Leads" UI view (`app/`) with filters, `reason`/`need_summary` editor, `linkedin_search_url` quick link, run health banner, and "Push to Campaign" modal.
   - Wire `need_summary` and `intent_reason` variables into email generation (`prompts/` + `generateEmails`) and add sent/replied status sync back to `scraper_leads`.

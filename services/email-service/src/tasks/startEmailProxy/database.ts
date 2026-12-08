@@ -1,6 +1,6 @@
 import pg from "@/services/db";
 import log from "@/utils/log";
-import { EmailProxyRow, EmailProxyUpdate, WithId } from "@instasdr/db";
+import { EmailProxyRow, EmailProxyUpdate, WithId } from "@reachpilot-ai/db";
 
 export async function getEmailProxyById(
     id: string,

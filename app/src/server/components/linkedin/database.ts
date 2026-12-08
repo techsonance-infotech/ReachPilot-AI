@@ -6,7 +6,7 @@ import {
     linkedinAccountInsert,
     linkedinAccountRow,
     campaignStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { z } from "zod";
 import * as campaignDb from "@/server/components/campaigns/database";
 import * as sellerPersonaDb from "@/server/components/seller-personas/database";

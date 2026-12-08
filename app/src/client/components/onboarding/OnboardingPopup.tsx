@@ -241,7 +241,7 @@ export function OnboardingPopup() {
                           >
                             <div className="flex-shrink-0">
                               {step.completed ? (
-                                <CheckCircle className="h-4 w-4 text-green-400" />
+                                <CheckCircle className="h-4 w-4 text-blue-400" />
                               ) : (
                                 <div className="flex h-4 w-4 items-center justify-center rounded-full border border-white/40 bg-white/10 text-xs font-bold text-white">
                                   {stepNumber}
@@ -313,7 +313,7 @@ export function OnboardingPopup() {
           <div className="relative w-[80vw] h-[80vh] rounded-lg bg-zinc-900 p-6 shadow-xl flex flex-col">
             {/* Header */}
             <div className="mb-4 flex items-center justify-between flex-shrink-0">
-              <h2 className="text-xl font-semibold text-white">InstaSDR Setup Guide</h2>
+              <h2 className="text-xl font-semibold text-white">ReachPilot-AI Setup Guide</h2>
               <button
                 onClick={() => setShowVideoModal(false)}
                 className="rounded-full p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white"
@@ -326,7 +326,7 @@ export function OnboardingPopup() {
             <div className="flex-1 relative overflow-hidden rounded-md bg-black">
               <iframe
                 src="https://fast.wistia.net/embed/iframe/cf089i45kp?autoPlay=true&controlsVisibleOnLoad=true&version=v1&volumeControl=true&fullscreenButton=true&settingsControl=true&playButton=false&smallPlayButton=false"
-                title="InstaSDR Setup Guide"
+                title="ReachPilot-AI Setup Guide"
                 allow="autoplay; fullscreen"
                 allowFullScreen
                 className="absolute top-0 left-0 w-full h-full"

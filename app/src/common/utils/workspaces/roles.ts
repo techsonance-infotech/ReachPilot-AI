@@ -1,5 +1,5 @@
 import { ApiError } from "@/common/models/api/ApiError";
-import { workspaceRole, WorkspaceRole } from "@instasdr/db";
+import { workspaceRole, WorkspaceRole } from "@reachpilot-ai/db";
 
 /**
  * Checks if the current user has higher role than the other user

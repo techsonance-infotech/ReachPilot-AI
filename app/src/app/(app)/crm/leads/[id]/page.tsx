@@ -326,7 +326,7 @@ const getLinkedInActivityIcon = (
   if (isMessageAction) {
     return <MessageSquarePlus className={`${className} text-blue-400`} />;
   } else if (action.includes("reply") || action.includes("response")) {
-    return <MessageCircle className={`${className} text-green-400`} />;
+    return <MessageCircle className={`${className} text-blue-400`} />;
   } else if (action.includes("follow")) {
     return <UserPlus className={`${className} text-purple-400`} />;
   } else if (action.includes("connect")) {
@@ -389,13 +389,13 @@ const getLinkedInActionInfo = (
     };
   } else if (action.includes("reply") || action.includes("response")) {
     return {
-      icon: <MessageCircle className={`${className} text-green-400`} />,
-      iconColor: "text-green-400",
-      borderColor: "border-green-500/20",
-      bgColor: "bg-green-500/10",
-      badgeBorderColor: "border-green-500/30",
-      badgeBgColor: "bg-green-500/20",
-      badgeTextColor: "text-green-400",
+      icon: <MessageCircle className={`${className} text-blue-400`} />,
+      iconColor: "text-blue-400",
+      borderColor: "border-blue-500/20",
+      bgColor: "bg-blue-500/10",
+      badgeBorderColor: "border-blue-500/30",
+      badgeBgColor: "bg-blue-500/20",
+      badgeTextColor: "text-blue-400",
       badgeText: "Reply",
       titleText: "Reply Received",
     };
@@ -463,13 +463,13 @@ const ActivityIcon = ({
     case "LinkClick":
       return <Activity className={`${className} text-purple-400`} />;
     case "Reply":
-      return <Activity className={`${className} text-green-400`} />;
+      return <Activity className={`${className} text-blue-400`} />;
     case "Unsubscribe":
       return <Activity className={`${className} text-red-400`} />;
     case "Bounced":
       return <Activity className={`${className} text-yellow-400`} />;
     case "Send":
-      return <Activity className={`${className} text-emerald-400`} />;
+      return <Activity className={`${className} text-blue-400`} />;
     case "Schedule":
       return <Calendar className={`${className} text-blue-400`} />;
     case "VideoClick":
@@ -493,7 +493,7 @@ const ActivityIcon = ({
     case "inMail-message-1":
     case "inMail-message-2":
     case "inMail-message-3":
-      return <MessageSquarePlus className={`${className} text-green-400`} />;
+      return <MessageSquarePlus className={`${className} text-blue-400`} />;
     case "linkedin_activity":
       return <MessageSquarePlus className={`${className} text-blue-400`} />;
     default:
@@ -508,13 +508,13 @@ const getActivityColor = (type: string) => {
     case "LinkClick":
       return "border-purple-400 bg-purple-400/10";
     case "Reply":
-      return "border-green-400 bg-green-400/10";
+      return "border-blue-400 bg-blue-400/10";
     case "Unsubscribe":
       return "border-red-400 bg-red-400/10";
     case "Bounced":
       return "border-yellow-400 bg-yellow-400/10";
     case "Send":
-      return "border-emerald-400 bg-emerald-400/10";
+      return "border-blue-400 bg-blue-400/10";
     case "Schedule":
       return "border-blue-400 bg-blue-400/10";
     case "VideoClick":
@@ -537,7 +537,7 @@ const getActivityColor = (type: string) => {
     case "inMail-message-1":
     case "inMail-message-2":
     case "inMail-message-3":
-      return "border-green-400 bg-green-400/10";
+      return "border-blue-400 bg-blue-400/10";
     default:
       return "border-gray-400 bg-gray-400/10";
   }
@@ -1106,7 +1106,7 @@ export default function LeadDetailsPage() {
           </p>
           <button
             onClick={() => router.push("/crm/leads")}
-            className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-white transition-colors hover:bg-emerald-700">
+            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700">
             <ArrowLeft className="h-4 w-4" />
             Back to Leads
           </button>
@@ -1182,7 +1182,7 @@ export default function LeadDetailsPage() {
             {/* Simplified Lead Header */}
             <div className="mb-8">
               <div className="flex items-center gap-4 mb-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 via-blue-400 to-purple-400 text-xl font-bold text-white">
+                <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 via-blue-400 to-purple-400 text-xl font-bold text-white">
                   {initials}
                 </div>
                 <div>
@@ -1191,7 +1191,7 @@ export default function LeadDetailsPage() {
                   </h1>
                   <a
                     href={`mailto:${leadEmail}`}
-                    className="text-zinc-300 hover:text-emerald-400 transition-colors">
+                    className="text-zinc-300 hover:text-blue-400 transition-colors">
                     {leadEmail}
                   </a>
                 </div>
@@ -1220,7 +1220,7 @@ export default function LeadDetailsPage() {
                       onClick={() =>
                         router.push(`/crm/accounts/${lead.account?.id}`)
                       }
-                      className="text-white font-medium hover:text-emerald-400 transition-colors">
+                      className="text-white font-medium hover:text-blue-400 transition-colors">
                       {lead.account.name}
                     </button>
                   </div>
@@ -1358,7 +1358,7 @@ export default function LeadDetailsPage() {
                 : // Email Engagement Stats
                   <div className="grid grid-cols-3 md:grid-cols-6 gap-6">
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-emerald-400">{activity.total_emails_sent}</div>
+                      <div className="text-2xl font-bold text-blue-400">{activity.total_emails_sent}</div>
                       <div className="text-sm text-zinc-400">Sent</div>
                     </div>
                     <div className="text-center">
@@ -1370,7 +1370,7 @@ export default function LeadDetailsPage() {
                       <div className="text-sm text-zinc-400">Clicks</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-green-400">{activity.total_replies}</div>
+                      <div className="text-2xl font-bold text-blue-400">{activity.total_replies}</div>
                       <div className="text-sm text-zinc-400">Replies</div>
                     </div>
                     <div className="text-center">
@@ -1391,12 +1391,12 @@ export default function LeadDetailsPage() {
             <div className="space-y-6 rounded-lg border border-zinc-700/50 bg-zinc-900/20 p-6">
               <div className="mb-6 flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <Activity className="h-5 w-5 text-emerald-400" />
+                  <Activity className="h-5 w-5 text-blue-400" />
                   <h2 className="text-xl font-semibold text-white">
                     Activity Timeline
                   </h2>
                 </div>
-                <div className="h-px flex-1 bg-gradient-to-r from-emerald-500/30 to-transparent"></div>
+                <div className="h-px flex-1 bg-gradient-to-r from-blue-500/30 to-transparent"></div>
                 <div className="flex items-center gap-4">
                   <button
                     onClick={() => setIsAddingNote(true)}
@@ -1413,7 +1413,7 @@ export default function LeadDetailsPage() {
                         setActivityFilter(e.target.value);
                         setCurrentPage(1); // Reset to first page when filter changes
                       }}
-                      className="cursor-pointer appearance-none rounded-lg border border-zinc-600 bg-zinc-800 py-2 pl-10 pr-4 text-sm text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      className="cursor-pointer appearance-none rounded-lg border border-zinc-600 bg-zinc-800 py-2 pl-10 pr-4 text-sm text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
                       {lead?.custom_fields?.campaignType === "LinkedIn" ? (
                         <>
                           <option value="all">All Activities</option>
@@ -1894,7 +1894,7 @@ export default function LeadDetailsPage() {
                                                     e.target.value,
                                                   )
                                                 }
-                                                className="w-full resize-none rounded-lg border border-zinc-600 bg-zinc-800 p-3 text-zinc-100 placeholder-zinc-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                                className="w-full resize-none rounded-lg border border-zinc-600 bg-zinc-800 p-3 text-zinc-100 placeholder-zinc-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                                                 rows={3}
                                                 placeholder="Edit your note..."
                                               />
@@ -1906,7 +1906,7 @@ export default function LeadDetailsPage() {
                                                   disabled={
                                                     updateNoteMutation.isPending
                                                   }
-                                                  className="flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-emerald-700 disabled:bg-emerald-800">
+                                                  className="flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-blue-700 disabled:bg-blue-800">
                                                   {updateNoteMutation.isPending ? (
                                                     <Loader className="h-3 w-3 animate-spin" />
                                                   ) : (
@@ -2005,7 +2005,7 @@ export default function LeadDetailsPage() {
                                                 )}
                                               </div>
                                               {crmActivity.completed && (
-                                                <div className="rounded-lg bg-green-500/20 px-3 py-1.5 text-xs font-medium text-green-400">
+                                                <div className="rounded-lg bg-blue-500/20 px-3 py-1.5 text-xs font-medium text-blue-400">
                                                   Completed
                                                 </div>
                                               )}
@@ -2028,7 +2028,7 @@ export default function LeadDetailsPage() {
                                                     crmActivity.id,
                                                   )
                                                 }
-                                                className="mb-3 flex items-center gap-2 text-sm text-emerald-400 transition-colors hover:text-emerald-300">
+                                                className="mb-3 flex items-center gap-2 text-sm text-blue-400 transition-colors hover:text-blue-300">
                                                 {expandedCrmActivities.has(
                                                   crmActivity.id,
                                                 ) ? (
@@ -2123,7 +2123,7 @@ export default function LeadDetailsPage() {
                                             }
                                             className={`h-10 w-10 rounded-lg font-medium transition-colors ${
                                               pageNum === linkedInCurrentPage
-                                                ? "bg-emerald-600 text-white"
+                                                ? "bg-blue-600 text-white"
                                                 : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
                                             }`}>
                                             {pageNum}
@@ -2321,7 +2321,7 @@ export default function LeadDetailsPage() {
                                               onClick={() =>
                                                 toggleEngagementExpansion(item.data.id)
                                               }
-                                              className="flex items-center gap-1 text-xs text-emerald-400 transition-colors hover:text-emerald-300">
+                                              className="flex items-center gap-1 text-xs text-blue-400 transition-colors hover:text-blue-300">
                                               {expandedEngagements.has(item.data.id) ? (
                                                 <>
                                                   <ChevronDown className="h-3 w-3" />
@@ -2535,7 +2535,7 @@ export default function LeadDetailsPage() {
                                         <div className="space-y-3">
                                           <div className="flex items-start gap-3">
                                             <div className="mt-1 flex-shrink-0">
-                                              <div className="h-2 w-2 rounded-full bg-gradient-to-r from-green-400/80 to-emerald-400/80"></div>
+                                              <div className="h-2 w-2 rounded-full bg-gradient-to-r from-blue-400/80 to-blue-400/80"></div>
                                             </div>
                                             <div className="flex-1">
                                               <h4 className="mb-2 font-medium text-white">
@@ -2555,7 +2555,7 @@ export default function LeadDetailsPage() {
                                         <div className="space-y-3">
                                           <div className="flex items-start gap-3">
                                             <div className="mt-1 flex-shrink-0">
-                                              <div className="h-2 w-2 rounded-full bg-gradient-to-r from-emerald-400/80 to-green-400/80"></div>
+                                              <div className="h-2 w-2 rounded-full bg-gradient-to-r from-blue-400/80 to-blue-400/80"></div>
                                             </div>
                                             <div className="flex-1">
                                               <h4 className="mb-2 font-medium text-white">
@@ -2599,7 +2599,7 @@ export default function LeadDetailsPage() {
                                           )}
                                         </div>
                                         {item.data.completed && (
-                                          <div className="rounded-lg bg-green-500/20 px-3 py-1.5 text-xs font-medium text-green-400">
+                                          <div className="rounded-lg bg-blue-500/20 px-3 py-1.5 text-xs font-medium text-blue-400">
                                             Completed
                                           </div>
                                         )}
@@ -2622,7 +2622,7 @@ export default function LeadDetailsPage() {
                                               item.data.id,
                                             )
                                           }
-                                          className="mb-3 flex items-center gap-2 text-sm text-emerald-400 transition-colors hover:text-emerald-300">
+                                          className="mb-3 flex items-center gap-2 text-sm text-blue-400 transition-colors hover:text-blue-300">
                                           {expandedCrmActivities.has(
                                             item.data.id,
                                           ) ? (
@@ -2706,7 +2706,7 @@ export default function LeadDetailsPage() {
                                           onChange={(e) =>
                                             setEditNoteContent(e.target.value)
                                           }
-                                          className="w-full resize-none rounded-lg border border-zinc-600 bg-zinc-800 p-3 text-zinc-100 placeholder-zinc-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                          className="w-full resize-none rounded-lg border border-zinc-600 bg-zinc-800 p-3 text-zinc-100 placeholder-zinc-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                                           rows={3}
                                           placeholder="Edit your note..."
                                         />
@@ -2718,7 +2718,7 @@ export default function LeadDetailsPage() {
                                             disabled={
                                               updateNoteMutation.isPending
                                             }
-                                            className="flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-emerald-700 disabled:bg-emerald-800">
+                                            className="flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-sm text-white transition-colors hover:bg-blue-700 disabled:bg-blue-800">
                                             {updateNoteMutation.isPending ? (
                                               <Loader className="h-3 w-3 animate-spin" />
                                             ) : (
@@ -2814,7 +2814,7 @@ export default function LeadDetailsPage() {
                                     onClick={() => setCurrentPage(pageNum)}
                                     className={`h-10 w-10 rounded-lg font-medium transition-colors ${
                                       pageNum === currentPage
-                                        ? "bg-emerald-600 text-white"
+                                        ? "bg-blue-600 text-white"
                                         : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
                                     }`}>
                                     {pageNum}
@@ -2877,7 +2877,7 @@ export default function LeadDetailsPage() {
                             first_name: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -2893,7 +2893,7 @@ export default function LeadDetailsPage() {
                             last_name: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -2908,7 +2908,7 @@ export default function LeadDetailsPage() {
                       onChange={(e) =>
                         setEditForm({ ...editForm, email: e.target.value })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -2926,7 +2926,7 @@ export default function LeadDetailsPage() {
                             job_title: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -2942,7 +2942,7 @@ export default function LeadDetailsPage() {
                             department: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -2960,7 +2960,7 @@ export default function LeadDetailsPage() {
                           phone_number: e.target.value,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -2977,7 +2977,7 @@ export default function LeadDetailsPage() {
                           linkedin_url: e.target.value,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
 
@@ -2994,7 +2994,7 @@ export default function LeadDetailsPage() {
                             lead_status: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Select status</option>
                         <option value="hot">Hot</option>
                         <option value="warm">Warm</option>
@@ -3018,7 +3018,7 @@ export default function LeadDetailsPage() {
                             lead_score: parseInt(e.target.value) || 0,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -3034,7 +3034,7 @@ export default function LeadDetailsPage() {
                             lead_source: e.target.value,
                           })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -3050,7 +3050,7 @@ export default function LeadDetailsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, city: e.target.value })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -3063,7 +3063,7 @@ export default function LeadDetailsPage() {
                         onChange={(e) =>
                           setEditForm({ ...editForm, country: e.target.value })
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -3077,7 +3077,7 @@ export default function LeadDetailsPage() {
                       onChange={(e) =>
                         setEditForm({ ...editForm, owner: e.target.value })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <option value="">Select owner</option>
                       {crmUsers?.map((user) => (
                         <option key={user.id} value={user.id}>
@@ -3091,7 +3091,7 @@ export default function LeadDetailsPage() {
                     <button
                       type="submit"
                       disabled={updateLeadMutation.isPending}
-                      className="flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-600/20 px-3 py-2 text-sm text-emerald-400 transition-all duration-200 hover:border-emerald-500/50 hover:bg-emerald-600/30 hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-50">
+                      className="flex items-center gap-1.5 rounded-md border border-blue-500/30 bg-blue-600/20 px-3 py-2 text-sm text-blue-400 transition-all duration-200 hover:border-blue-500/50 hover:bg-blue-600/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50">
                       {updateLeadMutation.isPending ? (
                         <Loader className="h-3.5 w-3.5 animate-spin" />
                       ) : (

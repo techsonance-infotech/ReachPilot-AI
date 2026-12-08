@@ -1,4 +1,4 @@
-import { EmailRow, emailStatus } from "@instasdr/db";
+import { EmailRow, emailStatus } from "@reachpilot-ai/db";
 
 /**
  * Gets the date of the email to be shown in the UI

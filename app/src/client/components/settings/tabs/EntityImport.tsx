@@ -28,8 +28,8 @@ export function EntityImport() {
     } else if (value === "domains") {
       return `${baseStyles} ${
         isActive
-          ? "border-emerald-400 bg-emerald-500/50 text-emerald-50 shadow-lg shadow-emerald-500/25 ring-2 ring-emerald-400/50"
-          : "border-emerald-800/30 bg-emerald-950/30 text-emerald-300 hover:border-emerald-700/50 hover:bg-emerald-900/40"
+          ? "border-blue-400 bg-blue-500/50 text-blue-50 shadow-lg shadow-blue-500/25 ring-2 ring-blue-400/50"
+          : "border-blue-800/30 bg-blue-950/30 text-blue-300 hover:border-blue-700/50 hover:bg-blue-900/40"
       }`;
     } else {
       // linkedin
@@ -51,8 +51,8 @@ export function EntityImport() {
     } else if (value === "domains") {
       return `mt-0.5 rounded-lg p-2 ${
         isActive
-          ? "bg-emerald-400/40 text-emerald-100"
-          : "bg-emerald-800/20 text-emerald-400"
+          ? "bg-blue-400/40 text-blue-100"
+          : "bg-blue-800/20 text-blue-400"
       }`;
     } else {
       // linkedin
@@ -186,7 +186,7 @@ export function EntityImport() {
 
       <div className="mt-8 rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
         <h3 className="mb-4 flex items-center text-lg font-medium">
-          <HelpCircle className="mr-2 h-5 w-5 text-emerald-500" />
+          <HelpCircle className="mr-2 h-5 w-5 text-blue-500" />
           {tabConfig[activeTab].label} Tips
         </h3>
 

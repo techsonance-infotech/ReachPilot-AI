@@ -179,7 +179,7 @@ const ActivityFilter = ({
             onClick={() => onChange(filter.value)}
             className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
               value === filter.value
-                ? "border border-emerald-500/30 bg-emerald-500/20 text-emerald-400"
+                ? "border border-blue-500/30 bg-blue-500/20 text-blue-400"
                 : "border border-zinc-600/50 bg-zinc-700/50 text-zinc-400 hover:bg-zinc-600/50 hover:text-zinc-300"
             }`}>
             <Icon className="h-3.5 w-3.5" />
@@ -380,7 +380,7 @@ export default function OpportunityDetailsPage() {
       case "negotiation":
         return "bg-red-500/20 text-red-400 border-red-500/30";
       case "closed won":
-        return "bg-green-500/20 text-green-400 border-green-500/30";
+        return "bg-blue-500/20 text-blue-400 border-blue-500/30";
       case "closed lost":
         return "bg-gray-500/20 text-gray-400 border-gray-500/30";
       default:
@@ -567,7 +567,7 @@ export default function OpportunityDetailsPage() {
           </p>
           <button
             onClick={() => router.push("/crm/opportunities")}
-            className="mx-auto flex items-center gap-2 text-emerald-400 transition-colors hover:text-emerald-300">
+            className="mx-auto flex items-center gap-2 text-blue-400 transition-colors hover:text-blue-300">
             <ArrowLeft className="h-4 w-4" />
             Back to Opportunities
           </button>
@@ -620,13 +620,13 @@ export default function OpportunityDetailsPage() {
             {/* Opportunity Profile Card */}
             <div className="overflow-hidden rounded-2xl border border-zinc-700/50 bg-gradient-to-br from-zinc-800/80 via-zinc-800/60 to-zinc-900/80 shadow-2xl backdrop-blur-sm">
               {/* Header with gradient background */}
-              <div className="border-b border-zinc-700/50 bg-gradient-to-r from-emerald-500/20 via-blue-500/20 to-purple-500/20 p-6">
+              <div className="border-b border-zinc-700/50 bg-gradient-to-r from-blue-500/20 via-blue-500/20 to-purple-500/20 p-6">
                 <div className="flex items-center gap-4">
                   <div className="relative">
-                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 via-blue-400 to-purple-400 text-2xl font-bold text-white shadow-lg">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-400 via-blue-400 to-purple-400 text-2xl font-bold text-white shadow-lg">
                       <Target className="h-10 w-10" />
                     </div>
-                    <div className="absolute -bottom-2 -right-2 flex h-7 w-7 items-center justify-center rounded-xl border-2 border-zinc-800 bg-emerald-500">
+                    <div className="absolute -bottom-2 -right-2 flex h-7 w-7 items-center justify-center rounded-xl border-2 border-zinc-800 bg-blue-500">
                       <DollarSign className="h-4 w-4 text-white" />
                     </div>
                   </div>
@@ -648,8 +648,8 @@ export default function OpportunityDetailsPage() {
               <div className="space-y-4 p-6">
                 <div className="grid gap-3">
                   <div className="flex items-center gap-3 rounded-lg border border-zinc-700/50 bg-zinc-800/40 p-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-500/20">
-                      <DollarSign className="h-5 w-5 text-green-400" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500/20">
+                      <DollarSign className="h-5 w-5 text-blue-400" />
                     </div>
                     <div>
                       <div className="text-sm text-zinc-400">Value</div>
@@ -728,11 +728,11 @@ export default function OpportunityDetailsPage() {
                           onClick={() =>
                             router.push(`/crm/leads/${oppLead.lead.id}`)
                           }>
-                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20">
-                            <User className="h-4 w-4 text-emerald-400" />
+                          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/20">
+                            <User className="h-4 w-4 text-blue-400" />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-sm font-medium text-white transition-colors hover:text-emerald-400">
+                            <div className="truncate text-sm font-medium text-white transition-colors hover:text-blue-400">
                               {oppLead.lead.full_name ||
                                 `${oppLead.lead.first_name || ""} ${oppLead.lead.last_name || ""}`.trim() ||
                                 oppLead.lead.email}
@@ -742,7 +742,7 @@ export default function OpportunityDetailsPage() {
                                 `${oppLead.lead.job_title} • `}
                               {oppLead.role && (
                                 <span
-                                  className={`${oppLead.is_primary_contact ? "text-emerald-400" : "text-zinc-400"}`}>
+                                  className={`${oppLead.is_primary_contact ? "text-blue-400" : "text-zinc-400"}`}>
                                   {oppLead.role.replace("_", " ")}
                                   {oppLead.is_primary_contact && " (Primary)"}
                                 </span>
@@ -795,8 +795,8 @@ export default function OpportunityDetailsPage() {
             <div className="mb-6 rounded-2xl border border-zinc-700/50 bg-gradient-to-br from-zinc-800/80 via-zinc-800/60 to-zinc-900/80 p-6 shadow-2xl backdrop-blur-sm">
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20">
-                    <Activity className="h-4 w-4 text-emerald-400" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/20">
+                    <Activity className="h-4 w-4 text-blue-400" />
                   </div>
                   <h3 className="text-lg font-semibold text-white">
                     Activity Timeline
@@ -841,7 +841,7 @@ export default function OpportunityDetailsPage() {
                               ? "bg-amber-500/20"
                               : isFromLead
                                 ? "bg-blue-500/20"
-                                : "bg-emerald-500/20"
+                                : "bg-blue-500/20"
                           }`}>
                           <ActivityIcon
                             className={`h-4 w-4 ${
@@ -849,7 +849,7 @@ export default function OpportunityDetailsPage() {
                                 ? "text-amber-400"
                                 : isFromLead
                                   ? "text-blue-400"
-                                  : "text-emerald-400"
+                                  : "text-blue-400"
                             }`}
                           />
                         </div>
@@ -1006,7 +1006,7 @@ export default function OpportunityDetailsPage() {
                       onChange={(e) =>
                         setEditForm({ ...editForm, name: e.target.value })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       required
                     />
                   </div>
@@ -1024,7 +1024,7 @@ export default function OpportunityDetailsPage() {
                           amount: parseFloat(e.target.value) || 0,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       min="0"
                       step="0.01"
                     />
@@ -1049,7 +1049,7 @@ export default function OpportunityDetailsPage() {
                             selectedStage?.probability || editForm.probability,
                         });
                       }}
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       required>
                       <option value="">Select stage</option>
                       {(stagesData || []).map((stage: Stage) => (
@@ -1073,7 +1073,7 @@ export default function OpportunityDetailsPage() {
                           probability: parseInt(e.target.value) || 0,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       min="0"
                       max="100"
                     />
@@ -1097,7 +1097,7 @@ export default function OpportunityDetailsPage() {
                           setSelectedLeads([]);
                         }
                       }}
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500">
                       <option value="">Select account</option>
                       {(accountsData?.accounts || []).map(
                         (account: Account) => (
@@ -1122,7 +1122,7 @@ export default function OpportunityDetailsPage() {
                           expected_close_date: e.target.value,
                         })
                       }
-                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
                   </div>
                 </div>
@@ -1137,7 +1137,7 @@ export default function OpportunityDetailsPage() {
                       setEditForm({ ...editForm, description: e.target.value })
                     }
                     rows={3}
-                    className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="Enter opportunity description..."
                   />
                 </div>
@@ -1170,12 +1170,12 @@ export default function OpportunityDetailsPage() {
                               onChange={(e) =>
                                 handleLeadSelection(lead.id, e.target.checked)
                               }
-                              className="h-4 w-4 rounded border-zinc-600 bg-zinc-700 text-emerald-600 focus:ring-emerald-500"
+                              className="h-4 w-4 rounded border-zinc-600 bg-zinc-700 text-blue-600 focus:ring-blue-500"
                             />
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-2 truncate text-sm font-medium text-white">
                                 <span
-                                  className="cursor-pointer transition-colors hover:text-emerald-400"
+                                  className="cursor-pointer transition-colors hover:text-blue-400"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     router.push(`/crm/leads/${lead.id}`);
@@ -1184,7 +1184,7 @@ export default function OpportunityDetailsPage() {
                                     `${lead.first_name || ""} ${lead.last_name || ""}`.trim() ||
                                     lead.email}
                                 </span>
-                                <span className="rounded border border-emerald-500/30 bg-emerald-500/20 px-1.5 py-0.5 text-xs text-emerald-400">
+                                <span className="rounded border border-blue-500/30 bg-blue-500/20 px-1.5 py-0.5 text-xs text-blue-400">
                                   Currently Associated
                                 </span>
                               </div>
@@ -1201,7 +1201,7 @@ export default function OpportunityDetailsPage() {
                                   onChange={(e) =>
                                     updateLeadRole(lead.id, e.target.value)
                                   }
-                                  className="rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                  className="rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
                                   <option value="decision_maker">
                                     Decision Maker
                                   </option>
@@ -1215,7 +1215,7 @@ export default function OpportunityDetailsPage() {
                                   onClick={() => togglePrimaryContact(lead.id)}
                                   className={`rounded px-2 py-1 text-xs transition-colors ${
                                     selectedLead?.is_primary_contact
-                                      ? "border border-emerald-500/30 bg-emerald-500/20 text-emerald-400"
+                                      ? "border border-blue-500/30 bg-blue-500/20 text-blue-400"
                                       : "border border-zinc-500/30 bg-zinc-600/50 text-zinc-400 hover:bg-zinc-600"
                                   }`}>
                                   Primary
@@ -1257,12 +1257,12 @@ export default function OpportunityDetailsPage() {
                                       e.target.checked,
                                     )
                                   }
-                                  className="h-4 w-4 rounded border-zinc-600 bg-zinc-700 text-emerald-600 focus:ring-emerald-500"
+                                  className="h-4 w-4 rounded border-zinc-600 bg-zinc-700 text-blue-600 focus:ring-blue-500"
                                 />
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-center gap-2 truncate text-sm font-medium text-white">
                                     <span
-                                      className="cursor-pointer transition-colors hover:text-emerald-400"
+                                      className="cursor-pointer transition-colors hover:text-blue-400"
                                       onClick={(e) => {
                                         e.stopPropagation();
                                         router.push(`/crm/leads/${lead.id}`);
@@ -1288,7 +1288,7 @@ export default function OpportunityDetailsPage() {
                                       onChange={(e) =>
                                         updateLeadRole(lead.id, e.target.value)
                                       }
-                                      className="rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                                      className="rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
                                       <option value="decision_maker">
                                         Decision Maker
                                       </option>
@@ -1308,7 +1308,7 @@ export default function OpportunityDetailsPage() {
                                       }
                                       className={`rounded px-2 py-1 text-xs transition-colors ${
                                         selectedLead?.is_primary_contact
-                                          ? "border border-emerald-500/30 bg-emerald-500/20 text-emerald-400"
+                                          ? "border border-blue-500/30 bg-blue-500/20 text-blue-400"
                                           : "border border-zinc-500/30 bg-zinc-600/50 text-zinc-400 hover:bg-zinc-600"
                                       }`}>
                                       Primary
@@ -1345,7 +1345,7 @@ export default function OpportunityDetailsPage() {
                       !editForm.name.trim() ||
                       !editForm.stage
                     }
-                    className="flex items-center gap-1.5 rounded-md border border-emerald-500/30 bg-emerald-600/20 px-4 py-2 text-sm text-emerald-400 transition-all duration-200 hover:border-emerald-500/50 hover:bg-emerald-600/30 hover:text-emerald-300 disabled:cursor-not-allowed disabled:opacity-50">
+                    className="flex items-center gap-1.5 rounded-md border border-blue-500/30 bg-blue-600/20 px-4 py-2 text-sm text-blue-400 transition-all duration-200 hover:border-blue-500/50 hover:bg-blue-600/30 hover:text-blue-300 disabled:cursor-not-allowed disabled:opacity-50">
                     {updateOpportunityMutation.isPending ||
                     updateOpportunityLeadsMutation.isPending ? (
                       <Loader className="h-4 w-4 animate-spin" />

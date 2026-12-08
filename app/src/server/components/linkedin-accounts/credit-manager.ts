@@ -1,7 +1,7 @@
 "use server";
 
 import { createSupabaseServiceClient } from "@/server/services/supabase";
-import { CreditType } from "@instasdr/db/src/types/knex";
+import { CreditType } from "@reachpilot-ai/db/src/types/knex";
 import log from "@/server/utils/log";
 import dayjs from "dayjs";
 

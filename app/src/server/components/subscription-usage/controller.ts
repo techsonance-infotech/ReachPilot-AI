@@ -1,4 +1,4 @@
-import { SubscriptionRow } from "@instasdr/db";
+import { SubscriptionRow } from "@reachpilot-ai/db";
 import * as db from "@/server/components/subscriptions/database";
 import dayjs from "@/common/utils/dayjs";
 import { renewSubscription } from "@/server/components/subscriptions/controller";

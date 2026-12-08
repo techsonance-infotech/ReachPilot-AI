@@ -11,7 +11,7 @@ import {
     emailActivityEventType,
     emailStatus,
     emailSentiment,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { SendBulkEmailResult } from "@/types/mail";
 
 export async function sendSystemEmails(log = logger) {

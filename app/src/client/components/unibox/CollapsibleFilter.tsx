@@ -212,7 +212,7 @@ function CollapsibleFilter({ sections }: CollapsibleFilterProps) {
                           section.hideAddListButton === false) && (
                           <a
                             href={section.addListHref}
-                            className={`mx-auto rounded-md border bg-[#006239] px-8 py-2 text-sm font-medium text-white hover:bg-[#005030]`}>
+                            className={`mx-auto rounded-md border bg-[#2563eb] px-8 py-2 text-sm font-medium text-white hover:bg-[#1d4ed8]`}>
                             {section.addListButton}
                           </a>
                         )}

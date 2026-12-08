@@ -1,7 +1,7 @@
 import logger from "@/utils/log";
-import { CampaignRow } from "@instasdr/db";
+import { CampaignRow } from "@reachpilot-ai/db";
 import { updateCampaignStatus } from "@/components/launcher/database";
-import { campaignStatus } from "@instasdr/db";
+import { campaignStatus } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import {
     getNonLinkedInRunningOrWaitingCampaigns,

@@ -28,7 +28,7 @@ import {
     HubspotAuthInsert,
     mailboxStatus,
     SalesforceAuthInsert,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { encrypt } from "@/server/utils/crypto";
 
 type ProfileResult = {

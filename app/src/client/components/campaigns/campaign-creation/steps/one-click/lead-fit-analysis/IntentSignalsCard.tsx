@@ -50,7 +50,7 @@ export const IntentSignalsCard = ({
             </h2>
             <Badge
               variant="outline"
-              className="border-0 bg-[#006239]/10 text-[#006239]">
+              className="border-0 bg-[#2563eb]/10 text-[#2563eb]">
               AI-Powered
             </Badge>
           </div>
@@ -74,7 +74,7 @@ export const IntentSignalsCard = ({
             ];
             handleSignalUpdate(newSignals);
           }}
-          className="border-[#3ecf8e4d] text-xs text-[#006239] hover:bg-zinc-800"
+          className="border-[#60a5fa4d] text-xs text-[#2563eb] hover:bg-zinc-800"
           disabled={isViewOnly}>
           <Plus className="mr-1 h-3 w-3" />
           Add Signal
@@ -86,7 +86,7 @@ export const IntentSignalsCard = ({
           <div
             key={signal.id}
             className="signal-item group flex items-center gap-3 rounded-lg border bg-zinc-900/50 p-3 transition-colors hover:border-zinc-700">
-            <div className="signal-dot h-2 w-2 rounded-full bg-[#006239]/80 shadow-lg shadow-[#006239]/20" />
+            <div className="signal-dot h-2 w-2 rounded-full bg-[#2563eb]/80 shadow-lg shadow-[#2563eb]/20" />
             {signal.isEditing ? (
               <Input
                 autoFocus

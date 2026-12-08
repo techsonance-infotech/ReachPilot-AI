@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { ScraperRawItemRow } from "@instasdr/db";
+import type { ScraperRawItemRow } from "@reachpilot-ai/db";
 import { CLASSIFIER_PROMPT_VERSION } from "../lib/constants";
 import { runStructuredClassification } from "../lib/llm";
 
@@ -27,8 +27,52 @@ export const classifiedItemSchema = z.object({
     confidence: z.number().min(0).max(1),
 });
 
+// Gemini v1beta response_schema rejects nullable union types (`type: ["string", "null"]`).
+// Use flat primitives for the LLM schema and normalize empty values back to null.
+const geminiClassifiedItemSchema = z.object({
+    external_id: z.string(),
+    is_buyer: z.boolean(),
+    reject_reason: z
+        .string()
+        .describe("Reason if not a buyer, or empty string if is_buyer is true"),
+    company_name: z
+        .string()
+        .describe("Startup or company name, or empty string if unknown"),
+    company_domain_hint: z
+        .string()
+        .describe("Company apex domain like acme.ai, or empty string if unknown"),
+    founder_names: z
+        .array(z.string())
+        .describe("Founder or CEO/CTO names found in text, or empty array"),
+    buying_signals: z
+        .array(z.string())
+        .describe("Applicable signal codes from instructions, or empty array"),
+    need_summary: z.string(),
+    reason: z.string(),
+    service_match: z.enum([
+        "AI integration",
+        "MVP",
+        "web app",
+        "mobile",
+        "automation",
+    ]),
+    funding_round: z
+        .string()
+        .describe("Funding round like Seed or Series A, or empty string if none"),
+    funding_amount: z
+        .string()
+        .describe("Formatted funding amount like $2.5M, or empty string if none"),
+    funding_amount_usd: z
+        .number()
+        .describe("Numeric USD funding amount like 2500000, or 0 if unknown"),
+    country: z
+        .string()
+        .describe("2-letter country code or name, or empty string if unknown"),
+    confidence: z.number().min(0).max(1),
+});
+
 const batchClassificationResponseSchema = z.object({
-    items: z.array(classifiedItemSchema),
+    items: z.array(geminiClassifiedItemSchema),
 });
 
 export type ClassifiedItem = z.infer<typeof classifiedItemSchema>;
@@ -45,6 +89,7 @@ Rules:
 - need_summary: 1 concrete sentence describing what they appear to need built or scaled.
 - reason: 1 personalized, factual outreach hook referencing their launch, funding, or post (no hype, no em dashes).
 - Keep confidence between 0 and 1. Use < 0.65 whenever intent or company identity is vague.
+- For unknown optional strings return "" and for unknown funding_amount_usd return 0.
 - Do NOT use em dashes or en dashes anywhere.`;
 
 export function buildClassifierUserPrompt(items: ScraperRawItemRow[]): string {
@@ -59,6 +104,11 @@ export function buildClassifierUserPrompt(items: ScraperRawItemRow[]): string {
     }));
 
     return `Classify the following ${items.length} items:\n${JSON.stringify(serialized, null, 2)}`;
+}
+
+function emptyToNull(value: string): string | null {
+    const trimmed = value.trim();
+    return trimmed.length > 0 ? trimmed : null;
 }
 
 export async function classifyRawItemsBatch(
@@ -85,9 +135,24 @@ export async function classifyRawItemsBatch(
     const results = new Map<string, ClassifiedItem>();
     for (const classified of response.items) {
         results.set(classified.external_id, {
-            ...classified,
+            external_id: classified.external_id,
+            is_buyer: classified.is_buyer,
+            reject_reason: emptyToNull(classified.reject_reason),
+            company_name: emptyToNull(classified.company_name),
+            company_domain_hint: emptyToNull(classified.company_domain_hint),
             founder_names: classified.founder_names ?? [],
             buying_signals: classified.buying_signals ?? [],
+            need_summary: classified.need_summary,
+            reason: classified.reason,
+            service_match: classified.service_match,
+            funding_round: emptyToNull(classified.funding_round),
+            funding_amount: emptyToNull(classified.funding_amount),
+            funding_amount_usd:
+                classified.funding_amount_usd > 0
+                    ? classified.funding_amount_usd
+                    : null,
+            country: emptyToNull(classified.country),
+            confidence: classified.confidence,
         });
     }
 

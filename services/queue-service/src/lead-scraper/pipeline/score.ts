@@ -3,7 +3,7 @@ import type {
     ScraperEmailStatus,
     ScraperRawItemRow,
     ScraperTier,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { SCORING_POINTS, TIER_CUTOFFS } from "../lib/constants";
 import type { ClassifiedItem } from "./classify";
 import type { ResolvedCompany } from "./resolveCompany";

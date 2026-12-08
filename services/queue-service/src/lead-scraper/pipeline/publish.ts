@@ -5,7 +5,7 @@ import {
     type ScraperLeadStatus,
     type ScraperRawItemRow,
     type ScraperTier,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import pg from "@/services/db";
 import type { ClassifiedItem } from "./classify";
 import type { DecisionMaker } from "./findDecisionMaker";

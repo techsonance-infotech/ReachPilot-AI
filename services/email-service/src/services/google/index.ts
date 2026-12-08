@@ -1,7 +1,7 @@
 import { auth, gmail } from "@googleapis/gmail";
 import { batchFetchImplementation } from "@jrmdayn/googleapis-batcher";
 import config from "@/config";
-import { MailboxRow, EmailProxyRow } from "@instasdr/db";
+import { MailboxRow, EmailProxyRow } from "@reachpilot-ai/db";
 import { decrypt } from "@/utils/encrypt";
 import log from "@/utils/log";
 import { AuthError } from "@/utils/routes/AuthError";

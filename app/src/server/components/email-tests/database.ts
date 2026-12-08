@@ -1,6 +1,6 @@
 import log from "@/client/utils/log";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 
 export const addTestEmail = async (
     testEmail: Database["public"]["Tables"]["email_tests"]["Insert"],

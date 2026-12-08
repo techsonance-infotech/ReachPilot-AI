@@ -11,7 +11,7 @@ import {
   XMarkIcon,
   CheckIcon,
 } from "@heroicons/react/24/outline";
-import { CustomDomainRow } from "@instasdr/db";
+import { CustomDomainRow } from "@reachpilot-ai/db";
 import { customDomainApi } from "@/client/api/query-keys/customDomain";
 import {
   useCreateCustomDomain,
@@ -216,7 +216,7 @@ export default function CustomDomainsSettings() {
     return (
       <>
         <h3 className="mb-3 text-lg font-medium text-white">
-          DNS Setup for <span className="text-[#3ECF8E]">{domain.domain}</span>
+          DNS Setup for <span className="text-[#60a5fa]">{domain.domain}</span>
         </h3>
 
         <p className="mb-4 text-sm text-gray-400">
@@ -230,7 +230,7 @@ export default function CustomDomainsSettings() {
               key={subdomain.prefix}
               className="rounded-xl border border-gray-700 bg-[#1a1a1a] p-5 text-white shadow-md">
               <h3 className="mb-2 flex items-center text-base font-medium">
-                <span className="mr-1 text-[#3ECF8E]">{subdomain.prefix}.</span>
+                <span className="mr-1 text-[#60a5fa]">{subdomain.prefix}.</span>
                 {domain.domain}
                 <span className="ml-2 text-xs text-gray-400">
                   ({subdomain.description})
@@ -291,8 +291,8 @@ export default function CustomDomainsSettings() {
               provide a branded experience.
             </p>
 
-            <div className="mb-6 rounded-lg border border-[#124c33] bg-[#0c2c1f] p-4 text-sm text-gray-200">
-              <h3 className="mb-2 font-medium text-[#3ECF8E]">
+            <div className="mb-6 rounded-lg border border-[#1e40af] bg-[#172554] p-4 text-sm text-gray-200">
+              <h3 className="mb-2 font-medium text-[#60a5fa]">
                 Why use custom domains?
               </h3>
               <ul className="list-disc space-y-1.5 pl-5 text-gray-300">
@@ -326,12 +326,12 @@ export default function CustomDomainsSettings() {
                     handleAddDomain();
                   }
                 }}
-                className="flex-1 rounded-lg border border-gray-700 bg-[#2a2a2a] px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#3ECF8E]"
+                className="flex-1 rounded-lg border border-gray-700 bg-[#2a2a2a] px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#60a5fa]"
               />
               <button
                 onClick={handleAddDomain}
                 disabled={isAddingDomain}
-                className="flex items-center gap-1 rounded-lg bg-[#006239] px-4 py-2 text-white transition hover:bg-[#00734a] disabled:cursor-not-allowed disabled:opacity-50">
+                className="flex items-center gap-1 rounded-lg bg-[#2563eb] px-4 py-2 text-white transition hover:bg-[#2563eb] disabled:cursor-not-allowed disabled:opacity-50">
                 <PlusIcon className="h-4 w-4" />
                 <span>{isAddingDomain ? "Adding..." : "Add Domain"}</span>
               </button>
@@ -363,7 +363,7 @@ export default function CustomDomainsSettings() {
                           <button
                             onClick={() => handleEditDomain(domain.id)}
                             disabled={isAddingDomain}
-                            className="text-green-500 hover:text-green-400">
+                            className="text-blue-500 hover:text-blue-400">
                             <CheckIcon className="h-5 w-5" />
                           </button>
                           <button
@@ -375,7 +375,7 @@ export default function CustomDomainsSettings() {
                       ) : (
                         <Fragment>
                           <div
-                            className={`flex cursor-pointer items-center ${selectedDomain?.id === domain.id ? "font-medium text-[#3ECF8E]" : "text-white"}`}
+                            className={`flex cursor-pointer items-center ${selectedDomain?.id === domain.id ? "font-medium text-[#60a5fa]" : "text-white"}`}
                             onClick={() => setSelectedDomain(domain)}>
                             <span className="mr-3 text-base font-medium">
                               {domain.domain}
@@ -383,7 +383,7 @@ export default function CustomDomainsSettings() {
                             <span
                               className={`rounded px-2 py-0.5 text-xs ${
                                 domain.status === "active"
-                                  ? "bg-green-900 text-green-300"
+                                  ? "bg-blue-900 text-blue-300"
                                   : domain.status === "verified"
                                     ? "bg-blue-900 text-blue-300"
                                     : domain.status === "pending"
@@ -449,7 +449,7 @@ export default function CustomDomainsSettings() {
                       key={subdomain.prefix}
                       className="rounded-xl border border-gray-700 bg-[#1a1a1a] p-5 text-white shadow-md">
                       <h3 className="mb-2 flex items-center text-base font-medium">
-                        <span className="mr-1 text-[#3ECF8E]">
+                        <span className="mr-1 text-[#60a5fa]">
                           {subdomain.prefix}.
                         </span>
                         yourdomain.com

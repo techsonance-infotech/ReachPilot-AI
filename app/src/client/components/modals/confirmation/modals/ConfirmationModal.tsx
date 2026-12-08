@@ -103,7 +103,7 @@ export function ConfirmationModal<T = never>({
               variant === "danger"
                 ? "border-red-500/50 bg-red-500/10 hover:bg-red-500 hover:text-white"
                 : variant === "success"
-                  ? "border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500 hover:text-white"
+                  ? "border-blue-500/50 bg-blue-500/10 hover:bg-blue-500 hover:text-white"
                   : "border-blue-500/50 bg-blue-500/10 hover:bg-blue-500 hover:text-white"
             } ${isPending ? "opacity-70" : ""}`}>
             {isPending ? (

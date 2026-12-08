@@ -4,7 +4,7 @@ import {
     campaignVideoRowWithRelationships,
     CampaignVideoUpdate,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import logger from "@/server/utils/log";
 

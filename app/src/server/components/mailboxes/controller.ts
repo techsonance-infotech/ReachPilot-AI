@@ -2,13 +2,13 @@ import {
     MailboxStatsBody,
     MailboxStatsResponse,
 } from "@/common/models/api/mailboxes/stats";
-import { emailStatus } from "@instasdr/db";
-import { WorkspaceRow } from "@instasdr/db";
+import { emailStatus } from "@reachpilot-ai/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import log from "@/server/utils/log";
 import { ApiError } from "@/common/models/api/ApiError";
 import { getEmailProxy } from "@/server/components/email-proxies/database";
 import pg from "@/server/services/db";
-import { EmailProxyRow } from "@instasdr/db";
+import { EmailProxyRow } from "@reachpilot-ai/db";
 import { updateMailbox } from "@/server/components/mailboxes/database";
 
 export async function getMailboxStats(

@@ -108,7 +108,7 @@ Best, Raja
 
 Thanks for pointing me in the right direction! I’ll reach out to partnerships@acme.com. If you have any specific contacts there that you recommend I connect with, please let me know.
 
-If you’d like to chat further about how InstaSDR can support Acme Corp, feel free to book some time here: https://calendly.com/raja-instasdr/demo.
+If you’d like to chat further about how ReachPilot-AI can support Acme Corp, feel free to book some time here: https://calendly.com/raja-instasdr/demo.
 
 Looking forward to it!
 
@@ -204,7 +204,7 @@ Best, Raja
 -   **Subject**: Next Steps for Partnership Discussion
 -   **Body**: Hi Robert,
 
-Thanks for the heads-up! Could you let me know who the best person in your Procurement team would be to connect with regarding this partnership? I’d love to discuss how InstaSDR can add value to your sales process.
+Thanks for the heads-up! Could you let me know who the best person in your Procurement team would be to connect with regarding this partnership? I’d love to discuss how ReachPilot-AI can add value to your sales process.
 
 Feel free to book some time here if that helps: https://calendly.com/raja-instasdr/demo.
 

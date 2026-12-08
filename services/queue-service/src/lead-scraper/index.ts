@@ -3,7 +3,7 @@ import {
     type ScraperRawItemRow,
     type ScraperRunTriggerType,
     type ScraperSource,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import pg from "@/services/db";
 import logger from "@/utils/log";
 import { collectHackerNews } from "./collectors/hackerNews.collector";
@@ -13,10 +13,15 @@ import type { CollectOptions, RawItem } from "./collectors/types";
 import { TIER_CUTOFFS } from "./lib/constants";
 import { classifyRawItemsBatch } from "./pipeline/classify";
 import { isDuplicateOrRecentlyContacted } from "./pipeline/dedupe";
-import { findDecisionMaker } from "./pipeline/findDecisionMaker";
+import {
+    buildLinkedInSearchUrl,
+    findDecisionMaker,
+    splitFullName,
+} from "./pipeline/findDecisionMaker";
 import { findEmailCandidates } from "./pipeline/findEmail";
 import { publishScraperLead } from "./pipeline/publish";
 import { resolveCompany } from "./pipeline/resolveCompany";
+import { reverseEnrichEmail } from "./pipeline/reverseEnrichEmail";
 import { scoreLead } from "./pipeline/score";
 import { verifyBestEmail } from "./pipeline/verifyEmail";
 
@@ -293,6 +298,24 @@ export async function runPipelineForWorkspace(params: {
                         company,
                     );
                     const verified = await verifyBestEmail(emailCandidates);
+
+                    // Backfill missing contact name via free Gravatar/GitHub reverse email lookup
+                    if (verified.email && !decisionMaker.firstName) {
+                        const enriched = await reverseEnrichEmail(
+                            verified.email,
+                        );
+                        if (enriched.matched && enriched.fullName) {
+                            const split = splitFullName(enriched.fullName);
+                            decisionMaker.firstName = split.firstName;
+                            decisionMaker.lastName = split.lastName;
+                            decisionMaker.fullName = enriched.fullName;
+                            decisionMaker.linkedinSearchUrl =
+                                buildLinkedInSearchUrl(
+                                    enriched.fullName,
+                                    companyName,
+                                );
+                        }
+                    }
 
                     const scored = scoreLead({
                         rawItem,

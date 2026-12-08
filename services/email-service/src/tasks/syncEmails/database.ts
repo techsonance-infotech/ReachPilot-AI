@@ -1,5 +1,5 @@
 import log from "@/utils/log";
-import { EmailRow, emailStatus, MailboxUpdate, WithId } from "@instasdr/db";
+import { EmailRow, emailStatus, MailboxUpdate, WithId } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import pg from "@/services/db";
 

@@ -42,7 +42,7 @@ export function CampaignTypeFilterSwitches({
     {
       id: "we-provide-leads" as const,
       label: "We provide leads",
-      description: "Use InstaSDR leads",
+      description: "Use ReachPilot-AI leads",
       icon: Database,
     },
     {

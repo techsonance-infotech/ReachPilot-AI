@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { SystemMessage, HumanMessage } from "@langchain/core/messages";
 import { ChatPromptTemplate } from "@langchain/core/prompts";
-import { normalizeMessagesForGemini } from "@instasdr/prompts";
+import { normalizeMessagesForGemini } from "@reachpilot-ai/prompts";
 
 describe("Message Normalization for Gemini", () => {
     it("moves a system message placed after a human message to index 0", () => {

@@ -4,7 +4,7 @@ import log from "@/server/utils/log";
 import { deanonymizeVisitor } from "@/server/services/identityMatrix";
 import dayjs from "@/common/utils/dayjs";
 import { deductCreditsForWorkspace } from "@/server/components/subscription-credits/credit-manager";
-import { CreditType } from "@instasdr/db/src/types/knex";
+import { CreditType } from "@reachpilot-ai/db/src/types/knex";
 
 // Define Json type to match Supabase expectations
 type Json =

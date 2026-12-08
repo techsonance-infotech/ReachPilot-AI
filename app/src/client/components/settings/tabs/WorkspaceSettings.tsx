@@ -32,8 +32,8 @@ import {
   useResendInvitation,
   useUpdateInvitation,
 } from "@/client/api/mutations/invitation";
-import { InvitationRow, WorkspaceRole, workspaceRole } from "@instasdr/db";
-import { WorkspaceUserRowWithRelationships } from "@instasdr/db";
+import { InvitationRow, WorkspaceRole, workspaceRole } from "@reachpilot-ai/db";
+import { WorkspaceUserRowWithRelationships } from "@reachpilot-ai/db";
 import { useUser } from "@/client/hooks/useUser";
 import { useJoinWorkspaceModal } from "@/client/components/modals/workspaces/join-workspace/useJoinWorkspaceModal";
 import { JoinWorkspaceFormSchema } from "@/client/components/modals/workspaces/join-workspace/JoinWorkspaceModal";
@@ -340,7 +340,7 @@ export function WorkspaceSettings() {
             disabled={isLoading}
             onClick={onClickCreateWorkspace}
             // onClick={() => setIsOpen(true)}
-            className="flex h-11 items-center justify-center rounded-[8px] bg-[#006239] px-4 py-2 text-white hover:bg-[#00733e]">
+            className="flex h-11 items-center justify-center rounded-[8px] bg-[#2563eb] px-4 py-2 text-white hover:bg-[#1d4ed8]">
             <Plus className="mr-2 h-5 w-5" />
             Create New Workspace
           </button>
@@ -667,7 +667,7 @@ export function WorkspaceSettings() {
                                         setCurrentlyPendingResend(null);
                                       }
                                     }}
-                                    className="inline-flex items-center text-[#43f0a8] transition-colors duration-150 hover:text-emerald-600"
+                                    className="inline-flex items-center text-[#60a5fa] transition-colors duration-150 hover:text-blue-600"
                                     disabled={
                                       currentlyPendingResend !== null &&
                                       currentlyPendingResend !== invitation.id

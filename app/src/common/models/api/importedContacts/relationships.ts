@@ -1,4 +1,4 @@
-import { importedContactRow } from "@instasdr/db";
+import { importedContactRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const importedContactWithPageCount = z.object({

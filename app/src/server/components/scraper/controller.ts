@@ -1,14 +1,21 @@
 import {
     campaignRow,
     knex as dbTypes,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import pg from "@/server/services/db";
 import { ApiError } from "@/common/models/api/ApiError";
 
 export interface ListScraperLeadsParams {
     tier?: "A" | "B" | "C";
     source?: "product_hunt" | "techcrunch" | "hacker_news";
-    status?: "new" | "ready" | "queued" | "sent" | "replied" | "skip";
+    status?:
+        | "active"
+        | "new"
+        | "ready"
+        | "queued"
+        | "sent"
+        | "replied"
+        | "skip";
     funded?: boolean;
     hasEmail?: boolean;
     minScore?: number;
@@ -29,7 +36,11 @@ export async function listScraperLeads(
         qb.where("workspace_id", workspaceId);
         if (params.tier) {qb.andWhere("tier", params.tier);}
         if (params.source) {qb.andWhere("source", params.source);}
-        if (params.status) {qb.andWhere("status", params.status);}
+        if (params.status === "active") {
+            qb.whereIn("status", ["new", "ready"]);
+        } else if (params.status) {
+            qb.andWhere("status", params.status);
+        }
         if (params.funded === true) {qb.andWhere("funded", true);}
         if (params.hasEmail === true) {qb.whereNotNull("email");}
         if (typeof params.minScore === "number") {
@@ -142,6 +153,16 @@ export async function updateScraperLead(
 }
 
 export async function getScraperRunsAndQueueStatus(workspaceId: string) {
+    // Expire orphaned runs left in "running" state after a worker crash/restart
+    await pg<dbTypes.ScraperRuns>(dbTypes.Table.ScraperRuns)
+        .where({ workspace_id: workspaceId, status: "running" })
+        .andWhere("started_at", "<", pg.raw("NOW() - INTERVAL '5 minutes'"))
+        .update({
+            status: "failed",
+            finished_at: new Date(),
+            errors: JSON.stringify(["Run interrupted or worker stopped"]),
+        });
+
     const [runs, pendingRawRow, queuedJobsResult, statsRow] = await Promise.all([
         pg<dbTypes.ScraperRuns>(dbTypes.Table.ScraperRuns)
             .where("workspace_id", workspaceId)
@@ -165,6 +186,15 @@ export async function getScraperRunsAndQueueStatus(workspaceId: string) {
             FROM graphile_worker._private_jobs j
             JOIN graphile_worker._private_tasks t ON j.task_id = t.id
             WHERE t.identifier IN ('runLeadScraperCollector', 'runLeadScraperPipeline')
+              AND (
+                (j.locked_at IS NOT NULL AND j.locked_at > NOW() - INTERVAL '5 minutes')
+                OR (
+                  j.attempts < j.max_attempts
+                  AND j.last_error IS NULL
+                  AND j.run_at <= NOW() + INTERVAL '1 minute'
+                  AND j.created_at > NOW() - INTERVAL '5 minutes'
+                )
+              )
             ORDER BY j.created_at DESC
             LIMIT 10
             `,
@@ -224,7 +254,7 @@ export async function triggerInstantScrape(
         };
         const jobKey = `instant-pipeline-${workspaceId}-${Date.now()}`;
         await pg.raw(
-            `SELECT graphile_worker.add_job('runLeadScraperPipeline', ?::json, job_key => ?::text, job_key_mode => 'replace')`,
+            `SELECT graphile_worker.add_job('runLeadScraperPipeline', ?::json, max_attempts => 1, job_key => ?::text, job_key_mode => 'replace')`,
             [JSON.stringify(payload), jobKey],
         );
         return {
@@ -246,7 +276,7 @@ export async function triggerInstantScrape(
     const jobKey = `instant-scrape-${workspaceId}-${payload.source}-${Date.now()}`;
 
     await pg.raw(
-        `SELECT graphile_worker.add_job('runLeadScraperCollector', ?::json, job_key => ?::text, job_key_mode => 'replace')`,
+        `SELECT graphile_worker.add_job('runLeadScraperCollector', ?::json, max_attempts => 1, job_key => ?::text, job_key_mode => 'replace')`,
         [JSON.stringify(payload), jobKey],
     );
 
@@ -301,6 +331,7 @@ export async function pushScraperLeadsToCampaign(
         .whereIn("id", input.leadIds);
 
     let pushed = 0;
+    let newlyAddedToCampaign = 0;
     let skippedNoEmail = 0;
 
     for (const lead of leads) {
@@ -390,7 +421,9 @@ export async function pushScraperLeadsToCampaign(
         }
 
         // 3. Add to campaign_contacts (idempotent)
-        await pg<dbTypes.CampaignContacts>(dbTypes.Table.CampaignContacts)
+        const insertedCampaignContacts = await pg<dbTypes.CampaignContacts>(
+            dbTypes.Table.CampaignContacts,
+        )
             .insert({
                 campaign_id: input.campaignId,
                 contact_id: contact.id,
@@ -400,7 +433,12 @@ export async function pushScraperLeadsToCampaign(
                 next_action_at: new Date(),
             })
             .onConflict(["campaign_id", "contact_id"])
-            .ignore();
+            .ignore()
+            .returning("contact_id");
+
+        if (insertedCampaignContacts.length > 0) {
+            newlyAddedToCampaign += 1;
+        }
 
         // 4. Mark scraper_lead queued
         await pg<dbTypes.ScraperLeads>(dbTypes.Table.ScraperLeads)
@@ -416,8 +454,46 @@ export async function pushScraperLeadsToCampaign(
         pushed += 1;
     }
 
+    // Update campaign lead_count and enqueue email generation if running
+    const campaignContactCountRow = await pg<dbTypes.CampaignContacts>(
+        dbTypes.Table.CampaignContacts,
+    )
+        .where({ campaign_id: input.campaignId })
+        .count<{ count: string }>("* as count")
+        .first();
+    const actualCampaignContactCount = Number(
+        campaignContactCountRow?.count || 0,
+    );
+    const updatedLeadCount = Math.max(
+        Number(campaign.lead_count || 0) + newlyAddedToCampaign,
+        actualCampaignContactCount,
+    );
+
+    if (updatedLeadCount !== Number(campaign.lead_count || 0)) {
+        await pg<dbTypes.Campaigns>(dbTypes.Table.Campaigns)
+            .where({ id: input.campaignId, workspace_id: workspaceId })
+            .update({
+                lead_count: updatedLeadCount,
+                updated_at: new Date(),
+            });
+    }
+
+    if (
+        pushed > 0 &&
+        (campaign.status === "Running" ||
+            campaign.status === "Waiting for mailboxes" ||
+            campaign.type === "Existing leads")
+    ) {
+        await pg.raw(
+            `SELECT graphile_worker.add_job('generateCampaignEmails', json_build_object('campaignId', ?::text), job_key => 'generateCampaignEmails-' || ?::text, job_key_mode => 'unsafe_dedupe')`,
+            [input.campaignId, input.campaignId],
+        );
+    }
+
     return {
         pushed,
+        newlyAddedToCampaign,
+        updatedLeadCount,
         skippedNoEmail,
     };
 }

@@ -2,7 +2,7 @@ import { useChangeCurrentWorkspace } from "@/client/api/mutations/workspace";
 import { workspaceApi } from "@/client/api/query-keys/workspace";
 import { formatDate } from "@/common/utils/dayjs";
 import { handleWorkspaceChanged } from "@/common/utils/localstorage";
-import { WorkspaceWithRole } from "@instasdr/db";
+import { WorkspaceWithRole } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Building, Users } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -71,7 +71,7 @@ const MyWorkspaces = ({ currentWorkspaceId }: Props) => {
                     <td className="whitespace-nowrap px-6 py-4">
                       <div className="flex items-center">
                         <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-[#00623980] bg-zinc-900">
-                          <Building className="h-5 w-5 text-emerald-600" />
+                          <Building className="h-5 w-5 text-blue-600" />
                         </div>
                         <div className="ml-4">
                           <div className="text-sm font-medium text-white">
@@ -101,7 +101,7 @@ const MyWorkspaces = ({ currentWorkspaceId }: Props) => {
                     </td>
                     <td className="whitespace-nowrap px-6 py-4 text-right text-sm font-medium">
                       {workspace.id === currentWorkspaceId ? (
-                        <span className="inline-flex items-center rounded-full bg-[#0062391a] px-3 py-0.5 text-[12px] leading-[16px] text-[#006239]">
+                        <span className="inline-flex items-center rounded-full bg-[#0062391a] px-3 py-0.5 text-[12px] leading-[16px] text-[#2563eb]">
                           {isChangingCurrentWorkspace ? (
                             <Loader position="relative" size={20} />
                           ) : (
@@ -111,7 +111,7 @@ const MyWorkspaces = ({ currentWorkspaceId }: Props) => {
                       ) : (
                         <div className="flex items-center justify-end">
                           <button
-                            className="inline-flex items-center text-[14px] text-[#43f0a8] transition-colors duration-150 hover:text-emerald-600"
+                            className="inline-flex items-center text-[14px] text-[#60a5fa] transition-colors duration-150 hover:text-blue-600"
                             disabled={isChangingCurrentWorkspace}
                             onClick={() => onSelectWorkspace(workspace)}>
                             <span className="mr-1">Switch</span>

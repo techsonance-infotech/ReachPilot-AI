@@ -1,7 +1,7 @@
 "use client";
 import { workspaceApi } from "@/client/api/query-keys/workspace";
 import { createSupabaseClient } from "@/client/services/supabase";
-import { workspaceRole } from "@instasdr/db";
+import { workspaceRole } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 
 export const useUser = () => {

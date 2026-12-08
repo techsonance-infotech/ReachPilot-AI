@@ -1,8 +1,16 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Badge } from "@/client/components/ui/badge";
 import { Button } from "@/client/components/ui/button";
-import { Input } from "@/client/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/client/components/ui/card";
+import { Checkbox } from "@/client/components/ui/checkbox";
 import {
   Dialog,
   DialogContent,
@@ -11,11 +19,31 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/client/components/ui/dialog";
+import { Input } from "@/client/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/client/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/client/components/ui/table";
+import { Textarea } from "@/client/components/ui/textarea";
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   Loader2,
+  Pencil,
   Play,
   Radar,
   RefreshCw,
@@ -108,17 +136,26 @@ const SOURCE_LABELS: Record<ScraperLead["source"], string> = {
   hacker_news: "Hacker News",
 };
 
-const TIER_STYLES: Record<ScraperLead["tier"], string> = {
-  A: "bg-emerald-100 text-emerald-800 border-emerald-300",
-  B: "bg-sky-100 text-sky-800 border-sky-300",
-  C: "bg-slate-100 text-slate-700 border-slate-300",
+const TIER_BADGE_CLASSES: Record<ScraperLead["tier"], string> = {
+  A: "bg-blue-950/80 text-blue-300 border-blue-800/80",
+  B: "bg-sky-950/80 text-sky-300 border-sky-800/80",
+  C: "bg-zinc-800 text-zinc-300 border-zinc-700",
 };
 
-const EMAIL_STATUS_STYLES: Record<ScraperLead["email_status"], string> = {
-  valid: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  risky: "bg-amber-50 text-amber-700 border-amber-200",
-  invalid: "bg-rose-50 text-rose-700 border-rose-200",
-  none: "bg-slate-50 text-slate-500 border-slate-200",
+const EMAIL_STATUS_BADGE_CLASSES: Record<ScraperLead["email_status"], string> = {
+  valid: "bg-blue-950/80 text-blue-300 border-blue-800/80",
+  risky: "bg-amber-950/80 text-amber-300 border-amber-800/80",
+  invalid: "bg-rose-950/80 text-rose-300 border-rose-800/80",
+  none: "bg-zinc-800 text-zinc-400 border-zinc-700",
+};
+
+const LEAD_STATUS_BADGE_CLASSES: Record<ScraperLead["status"], string> = {
+  new: "bg-zinc-800 text-zinc-200 border-zinc-700",
+  ready: "bg-blue-950/80 text-blue-300 border-blue-800/80",
+  queued: "bg-indigo-950/80 text-indigo-300 border-indigo-800/80",
+  sent: "bg-blue-950/80 text-blue-300 border-blue-800/80",
+  replied: "bg-purple-950/80 text-purple-300 border-purple-800/80",
+  skip: "bg-zinc-900 text-zinc-500 border-zinc-800",
 };
 
 export default function ScraperLeadsPage() {
@@ -132,14 +169,15 @@ export default function ScraperLeadsPage() {
     text: string;
   } | null>(null);
 
-  // Filters
-  const [tierFilter, setTierFilter] = useState<string>("");
-  const [sourceFilter, setSourceFilter] = useState<string>("");
-  const [statusFilter, setStatusFilter] = useState<string>("");
+  // Filters (default to "active" = New & Ready unpushed leads)
+  const [tierFilter, setTierFilter] = useState<string>("all");
+  const [sourceFilter, setSourceFilter] = useState<string>("all");
+  const [statusFilter, setStatusFilter] = useState<string>("active");
   const [fundedOnly, setFundedOnly] = useState(false);
   const [hasEmailOnly, setHasEmailOnly] = useState(false);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
 
   // Instant Scrape Controls
   const [scrapeSource, setScrapeSource] = useState<
@@ -165,49 +203,64 @@ export default function ScraperLeadsPage() {
     useState<ScraperLead["status"]>("ready");
   const [isSavingLead, setIsSavingLead] = useState(false);
 
-  const fetchLeads = useCallback(async () => {
-    setLoading(true);
-    try {
-      const qs = new URLSearchParams();
-      if (tierFilter) {qs.set("tier", tierFilter);}
-      if (sourceFilter) {qs.set("source", sourceFilter);}
-      if (statusFilter) {qs.set("status", statusFilter);}
-      if (fundedOnly) {qs.set("funded", "true");}
-      if (hasEmailOnly) {qs.set("hasEmail", "true");}
-      if (search.trim()) {qs.set("search", search.trim());}
-      qs.set("page", String(page));
-      qs.set("limit", "25");
-
-      const res = await fetch(`/api/scraper/leads?${qs.toString()}`);
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data?.message || "Failed to load scraper leads");
+  const fetchLeads = useCallback(
+    async (options?: { silent?: boolean }) => {
+      const silent = options?.silent ?? false;
+      if (!silent) {
+        setLoading(true);
       }
+      try {
+        const qs = new URLSearchParams();
+        if (tierFilter !== "all") {qs.set("tier", tierFilter);}
+        if (sourceFilter !== "all") {qs.set("source", sourceFilter);}
+        if (statusFilter !== "all") {qs.set("status", statusFilter);}
+        if (fundedOnly) {qs.set("funded", "true");}
+        if (hasEmailOnly) {qs.set("hasEmail", "true");}
+        if (search.trim()) {qs.set("search", search.trim());}
+        qs.set("page", String(page));
+        qs.set("limit", String(pageSize));
 
-      setLeads(data.leads || []);
-      setTotalCount(data.totalCount || 0);
-      setCampaigns(data.campaigns || []);
-      if (!targetCampaignId && data.campaigns?.[0]?.id) {
-        setTargetCampaignId(data.campaigns[0].id);
+        const res = await fetch(`/api/scraper/leads?${qs.toString()}`);
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.message || "Failed to load scraper leads");
+        }
+
+        setLeads(data.leads || []);
+        setTotalCount(data.totalCount || 0);
+        setCampaigns(data.campaigns || []);
+        if (data.campaigns?.[0]?.id) {
+          setTargetCampaignId((prev) => prev || data.campaigns[0].id);
+        }
+      } catch (err) {
+        if (!silent) {
+          setBannerMessage({
+            type: "error",
+            text: err instanceof Error ? err.message : "Failed to load leads",
+          });
+        }
+      } finally {
+        if (!silent) {
+          setLoading(false);
+        }
       }
-    } catch (err) {
-      setBannerMessage({
-        type: "error",
-        text: err instanceof Error ? err.message : "Failed to load leads",
-      });
-    } finally {
-      setLoading(false);
-    }
-  }, [
-    tierFilter,
-    sourceFilter,
-    statusFilter,
-    fundedOnly,
-    hasEmailOnly,
-    search,
-    page,
-    targetCampaignId,
-  ]);
+    },
+    [
+      tierFilter,
+      sourceFilter,
+      statusFilter,
+      fundedOnly,
+      hasEmailOnly,
+      search,
+      page,
+      pageSize,
+    ],
+  );
+
+  const fetchLeadsRef = useRef(fetchLeads);
+  fetchLeadsRef.current = fetchLeads;
+  const prevTotalLeadsRef = useRef<number | null>(null);
+  const prevHasActiveRunRef = useRef(false);
 
   const fetchRunsStatus = useCallback(async () => {
     try {
@@ -215,6 +268,22 @@ export default function ScraperLeadsPage() {
       if (!res.ok) {return;}
       const data: RunsStatusResponse = await res.json();
       setRunsData(data);
+
+      const newTotal = data.summary?.totalLeads ?? 0;
+      const nowActive =
+        Boolean(data.runs?.some((r) => r.status === "running")) ||
+        (data.queuedJobs?.length ?? 0) > 0;
+
+      if (
+        prevTotalLeadsRef.current !== null &&
+        (newTotal !== prevTotalLeadsRef.current ||
+          (prevHasActiveRunRef.current && !nowActive))
+      ) {
+        fetchLeadsRef.current({ silent: true });
+      }
+
+      prevTotalLeadsRef.current = newTotal;
+      prevHasActiveRunRef.current = nowActive;
     } catch {
       // Non-fatal background poll
     }
@@ -228,19 +297,27 @@ export default function ScraperLeadsPage() {
     fetchRunsStatus();
   }, [fetchRunsStatus]);
 
-  // Poll every 3s while a Graphile job is pending/locked or any run is currently executing
+  const hasActiveRun =
+    Boolean(runsData?.runs?.some((r) => r.status === "running")) ||
+    (runsData?.queuedJobs?.length ?? 0) > 0;
+  const pollCyclesRef = useRef(0);
+
   useEffect(() => {
-    const hasActiveRun =
-      runsData?.runs?.some((r) => r.status === "running") ||
-      (runsData?.queuedJobs?.length ?? 0) > 0;
-    if (!hasActiveRun) {return;}
+    if (!hasActiveRun) {
+      pollCyclesRef.current = 0;
+      return;
+    }
 
     const timer = setInterval(() => {
+      pollCyclesRef.current += 1;
+      if (pollCyclesRef.current > 40) {
+        clearInterval(timer);
+        return;
+      }
       fetchRunsStatus();
-      fetchLeads();
     }, 3000);
     return () => clearInterval(timer);
-  }, [runsData, fetchRunsStatus, fetchLeads]);
+  }, [hasActiveRun, fetchRunsStatus]);
 
   const handleInstantScrape = async (
     mode: "collect_and_process" | "pipeline_only",
@@ -276,9 +353,10 @@ export default function ScraperLeadsPage() {
         type: "success",
         text:
           mode === "pipeline_only"
-            ? `Queued classifier pipeline (${data.jobKey}). Watch live status below; ensure queue-service is running.`
-            : `Queued instant scrape for ${scrapeSource} (${data.jobKey}). Results will populate automatically below once queue-service processes it.`,
+            ? `Queued classifier pipeline (${data.jobKey}). Results will appear below automatically.`
+            : `Queued instant scrape for ${scrapeSource} (${data.jobKey}). Results will appear below automatically.`,
       });
+      pollCyclesRef.current = 0;
       await fetchRunsStatus();
     } catch (err) {
       setBannerMessage({
@@ -307,7 +385,7 @@ export default function ScraperLeadsPage() {
         const data = await res.json();
         throw new Error(data?.message || "Failed to update lead status");
       }
-      await fetchLeads();
+      await fetchLeads({ silent: true });
       await fetchRunsStatus();
     } catch (err) {
       setBannerMessage({
@@ -344,7 +422,7 @@ export default function ScraperLeadsPage() {
         throw new Error(data?.message || "Failed to save lead");
       }
       setInspectLead(null);
-      await fetchLeads();
+      await fetchLeads({ silent: true });
     } catch (err) {
       setBannerMessage({
         type: "error",
@@ -375,9 +453,9 @@ export default function ScraperLeadsPage() {
       setSelectedIds(new Set());
       setBannerMessage({
         type: "success",
-        text: `Pushed ${data.pushed} lead(s) to campaign${data.skippedNoEmail ? ` (${data.skippedNoEmail} skipped due to missing/invalid email)` : ""}.`,
+        text: `Pushed ${data.pushed} lead(s) to campaign (campaign total leads: ${data.updatedLeadCount ?? data.pushed})${data.skippedNoEmail ? `, ${data.skippedNoEmail} skipped due to missing/invalid email` : ""}.`,
       });
-      await fetchLeads();
+      await fetchLeads({ silent: true });
       await fetchRunsStatus();
     } catch (err) {
       setBannerMessage({
@@ -406,43 +484,45 @@ export default function ScraperLeadsPage() {
     }
   };
 
+  const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+
   return (
-    <div className="space-y-6 p-6">
+    <div className="min-h-screen space-y-6 p-6 md:p-8 text-zinc-100">
       {/* Header & Summary */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-zinc-800 pb-5">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900">
-            <Radar className="h-6 w-6 text-indigo-600" />
+          <h1 className="flex items-center gap-2.5 text-2xl font-bold tracking-tight text-white">
+            <Radar className="h-6 w-6 text-indigo-400" />
             Buying-Signal Scraper Leads
           </h1>
-          <p className="text-sm text-slate-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Ranked startups from TechCrunch, Hacker News, and Product Hunt
             showing active build, AI, or MVP buying intent.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-sm">
-          <div className="rounded-lg border bg-white px-3 py-2">
-            <span className="text-slate-500">Total:</span>{" "}
-            <span className="font-semibold">
+        <div className="flex flex-wrap items-center gap-2.5 text-sm">
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/70 px-3.5 py-2">
+            <span className="text-zinc-400">Total:</span>{" "}
+            <span className="font-semibold text-white">
               {runsData?.summary.totalLeads ?? 0}
             </span>
           </div>
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
-            <span className="text-emerald-700">Tier A:</span>{" "}
-            <span className="font-semibold text-emerald-900">
+          <div className="rounded-lg border border-blue-800/70 bg-blue-950/60 px-3.5 py-2">
+            <span className="text-blue-300">Tier A:</span>{" "}
+            <span className="font-semibold text-blue-200">
               {runsData?.summary.tierA ?? 0}
             </span>
           </div>
-          <div className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2">
-            <span className="text-sky-700">Ready:</span>{" "}
-            <span className="font-semibold text-sky-900">
+          <div className="rounded-lg border border-sky-800/70 bg-sky-950/60 px-3.5 py-2">
+            <span className="text-sky-300">Ready:</span>{" "}
+            <span className="font-semibold text-sky-200">
               {runsData?.summary.readyCount ?? 0}
             </span>
           </div>
-          <div className="rounded-lg border bg-white px-3 py-2">
-            <span className="text-slate-500">Last 24h:</span>{" "}
-            <span className="font-semibold">
+          <div className="rounded-lg border border-zinc-800 bg-zinc-900/70 px-3.5 py-2">
+            <span className="text-zinc-400">Last 24h:</span>{" "}
+            <span className="font-semibold text-white">
               {runsData?.summary.created24h ?? 0}
             </span>
           </div>
@@ -451,10 +531,10 @@ export default function ScraperLeadsPage() {
 
       {bannerMessage && (
         <div
-          className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-sm ${
+          className={`flex items-center gap-2.5 rounded-lg border px-4 py-3 text-sm ${
             bannerMessage.type === "error"
-              ? "border-rose-200 bg-rose-50 text-rose-800"
-              : "border-emerald-200 bg-emerald-50 text-emerald-800"
+              ? "border-rose-800/80 bg-rose-950/60 text-rose-200"
+              : "border-blue-800/80 bg-blue-950/60 text-blue-200"
           }`}
         >
           {bannerMessage.type === "error" ? (
@@ -466,127 +546,134 @@ export default function ScraperLeadsPage() {
         </div>
       )}
 
-      {/* Instant Scrape Testing Card */}
-      <div className="rounded-xl border border-indigo-200 bg-white p-4 shadow-sm">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-              <Sparkles className="h-4 w-4 text-indigo-600" />
-              Instant Scrape (On-Demand Test)
-            </h2>
-            <p className="text-xs text-slate-500">
-              Trigger collection and classification right now without waiting
-              for scheduled cron times (bypasses SCRAPER_ENABLED).
-            </p>
-          </div>
+      {/* Instant Scrape Card */}
+      <Card className="border-zinc-800 bg-zinc-900/60">
+        <CardHeader className="pb-3">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2 text-base text-white">
+                <Sparkles className="h-4 w-4 text-indigo-400" />
+                Instant Scrape (On-Demand Test)
+              </CardTitle>
+              <CardDescription className="text-xs text-zinc-400">
+                Trigger collection and classification right now without waiting
+                for scheduled cron times (bypasses SCRAPER_ENABLED).
+              </CardDescription>
+            </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <select
-              value={scrapeSource}
-              onChange={(e) =>
-                setScrapeSource(
-                  e.target.value as
-                    | "all"
-                    | "techcrunch"
-                    | "hacker_news"
-                    | "product_hunt",
-                )
-              }
-              className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm"
-            >
-              <option value="all">All Sources</option>
-              <option value="techcrunch">TechCrunch RSS</option>
-              <option value="hacker_news">Hacker News</option>
-              <option value="product_hunt">Product Hunt</option>
-            </select>
-
-            {scrapeSource === "hacker_news" && (
-              <select
-                value={hnStream}
-                onChange={(e) =>
-                  setHnStream(
-                    e.target.value as
-                      | "all"
-                      | "seeking_freelancer"
-                      | "who_is_hiring"
-                      | "show_hn",
+            <div className="flex flex-wrap items-center gap-3">
+              <Select
+                value={scrapeSource}
+                onValueChange={(v) =>
+                  setScrapeSource(
+                    v as "all" | "techcrunch" | "hacker_news" | "product_hunt",
                   )
                 }
-                className="h-9 rounded-md border border-slate-300 bg-white px-3 text-sm"
               >
-                <option value="all">All HN Streams</option>
-                <option value="seeking_freelancer">Seeking Freelancer</option>
-                <option value="who_is_hiring">Who Is Hiring</option>
-                <option value="show_hn">Show HN (14d)</option>
-              </select>
-            )}
+                <SelectTrigger className="w-40 bg-zinc-900 border-zinc-700 text-zinc-200">
+                  <SelectValue placeholder="All Sources" />
+                </SelectTrigger>
+                <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+                  <SelectItem value="all">All Sources</SelectItem>
+                  <SelectItem value="techcrunch">TechCrunch RSS</SelectItem>
+                  <SelectItem value="hacker_news">Hacker News</SelectItem>
+                  <SelectItem value="product_hunt">Product Hunt</SelectItem>
+                </SelectContent>
+              </Select>
 
-            <label className="flex items-center gap-2 text-xs text-slate-700">
-              <input
-                type="checkbox"
-                checked={runPipelineNow}
-                onChange={(e) => setRunPipelineNow(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300"
-              />
-              Classify & score immediately
-            </label>
-
-            <Button
-              onClick={() => handleInstantScrape("collect_and_process")}
-              disabled={isTriggering}
-              className="gap-2 bg-indigo-600 text-white hover:bg-indigo-700"
-            >
-              {isTriggering ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Play className="h-4 w-4" />
+              {scrapeSource === "hacker_news" && (
+                <Select
+                  value={hnStream}
+                  onValueChange={(v) =>
+                    setHnStream(
+                      v as
+                        | "all"
+                        | "seeking_freelancer"
+                        | "who_is_hiring"
+                        | "show_hn",
+                    )
+                  }
+                >
+                  <SelectTrigger className="w-44 bg-zinc-900 border-zinc-700 text-zinc-200">
+                    <SelectValue placeholder="All HN Streams" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+                    <SelectItem value="all">All HN Streams</SelectItem>
+                    <SelectItem value="seeking_freelancer">
+                      Seeking Freelancer
+                    </SelectItem>
+                    <SelectItem value="who_is_hiring">Who Is Hiring</SelectItem>
+                    <SelectItem value="show_hn">Show HN (14d)</SelectItem>
+                  </SelectContent>
+                </Select>
               )}
-              Instant Scrape Now
-            </Button>
 
-            {(runsData?.pendingRawCount ?? 0) > 0 && (
+              <label className="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                <Checkbox
+                  checked={runPipelineNow}
+                  onCheckedChange={(checked) =>
+                    setRunPipelineNow(Boolean(checked))
+                  }
+                />
+                Classify & score immediately
+              </label>
+
+              <Button
+                onClick={() => handleInstantScrape("collect_and_process")}
+                disabled={isTriggering}
+                className="gap-2 bg-indigo-600 text-white hover:bg-indigo-500"
+              >
+                {isTriggering ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Play className="h-4 w-4" />
+                )}
+                Instant Scrape Now
+              </Button>
+
+              {(runsData?.pendingRawCount ?? 0) > 0 && (
+                <Button
+                  variant="outline"
+                  onClick={() => handleInstantScrape("pipeline_only")}
+                  disabled={isTriggering}
+                  className="gap-2 border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800 hover:text-white"
+                >
+                  Process Pending Raw ({runsData?.pendingRawCount})
+                </Button>
+              )}
+
               <Button
                 variant="outline"
-                onClick={() => handleInstantScrape("pipeline_only")}
-                disabled={isTriggering}
-                className="gap-2"
+                size="sm"
+                onClick={() => {
+                  fetchRunsStatus();
+                  fetchLeads({ silent: true });
+                }}
+                className="gap-1.5 border-zinc-700 bg-zinc-900 text-zinc-300 hover:bg-zinc-800 hover:text-white"
               >
-                Process Pending Raw ({runsData?.pendingRawCount})
+                <RefreshCw className="h-3.5 w-3.5" />
+                Refresh
               </Button>
-            )}
-
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                fetchRunsStatus();
-                fetchLeads();
-              }}
-              className="gap-1 text-slate-600"
-            >
-              <RefreshCw className="h-4 w-4" />
-              Refresh
-            </Button>
+            </div>
           </div>
-        </div>
+        </CardHeader>
 
-        {/* Live Queue + Recent Runs Strip */}
         {(runsData?.queuedJobs?.length || runsData?.runs?.length) ? (
-          <div className="mt-4 border-t border-slate-100 pt-3">
+          <CardContent className="border-t border-zinc-800/80 pt-3">
             {runsData.queuedJobs.length > 0 && (
-              <div className="mb-2 flex flex-wrap items-center gap-2 text-xs text-indigo-700">
+              <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs text-indigo-300">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 <span className="font-medium">
                   Active Graphile Worker queue ({runsData.queuedJobs.length}):
                 </span>
                 {runsData.queuedJobs.slice(0, 3).map((job) => (
-                  <span
+                  <Badge
                     key={job.id}
-                    className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5"
+                    className="border-indigo-800/80 bg-indigo-950/70 text-indigo-200 font-normal"
                   >
                     {job.task_name} {job.locked_at ? "(running)" : "(pending)"}
                     {job.last_error ? ` - err: ${job.last_error}` : ""}
-                  </span>
+                  </Badge>
                 ))}
               </div>
             )}
@@ -595,26 +682,29 @@ export default function ScraperLeadsPage() {
               {runsData.runs.slice(0, 6).map((run) => (
                 <div
                   key={run.id}
-                  className="flex items-center gap-2 rounded-md border bg-slate-50 px-2.5 py-1 text-xs"
+                  className="flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-950/70 px-2.5 py-1 text-xs"
                 >
-                  <span className="font-medium text-slate-800">
+                  <span className="font-medium text-zinc-200">
                     {run.job_type}
                   </span>
-                  <span className="rounded bg-slate-200 px-1 text-[10px] uppercase text-slate-700">
+                  <Badge
+                    variant="secondary"
+                    className="h-4 px-1.5 text-[10px] uppercase bg-zinc-800 text-zinc-300"
+                  >
                     {run.trigger_type}
-                  </span>
+                  </Badge>
                   <span
                     className={`font-medium ${
                       run.status === "completed"
-                        ? "text-emerald-700"
+                        ? "text-blue-400"
                         : run.status === "failed"
-                          ? "text-rose-700"
-                          : "text-amber-700"
+                          ? "text-rose-400"
+                          : "text-amber-400"
                     }`}
                   >
                     {run.status}
                   </span>
-                  <span className="text-slate-500">
+                  <span className="text-zinc-400">
                     {run.job_type === "pipeline"
                       ? `${run.items_classified} cls / ${run.leads_created} leads`
                       : `${run.items_fetched} fetched / ${run.items_new} new`}
@@ -622,7 +712,7 @@ export default function ScraperLeadsPage() {
                   {Array.isArray(run.errors) && run.errors.length > 0 && (
                     <span
                       title={run.errors.join("\n")}
-                      className="max-w-[200px] truncate text-rose-600"
+                      className="max-w-[220px] truncate text-rose-400"
                     >
                       ({run.errors[0]})
                     </span>
@@ -630,15 +720,15 @@ export default function ScraperLeadsPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </CardContent>
         ) : null}
-      </div>
+      </Card>
 
-      {/* Filters & Bulk Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
+      {/* Filters & Bulk Push Bar */}
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative w-64">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
             <Input
               placeholder="Search company, domain, email..."
               value={search}
@@ -646,77 +736,86 @@ export default function ScraperLeadsPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="h-9 w-60 pl-8 text-sm"
+              className="pl-9 bg-zinc-900 border-zinc-800 text-xs text-white placeholder:text-zinc-500 focus-visible:ring-zinc-700"
             />
           </div>
 
-          <select
+          <Select
             value={tierFilter}
-            onChange={(e) => {
-              setTierFilter(e.target.value);
+            onValueChange={(v) => {
+              setTierFilter(v);
               setPage(1);
             }}
-            className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-sm"
           >
-            <option value="">All Tiers</option>
-            <option value="A">Tier A (70+)</option>
-            <option value="B">Tier B (45-69)</option>
-            <option value="C">Tier C (&lt;45)</option>
-          </select>
+            <SelectTrigger className="w-32 bg-zinc-900 border-zinc-800 text-xs text-zinc-200">
+              <SelectValue placeholder="All Tiers" />
+            </SelectTrigger>
+            <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+              <SelectItem value="all">All Tiers</SelectItem>
+              <SelectItem value="A">Tier A (70+)</SelectItem>
+              <SelectItem value="B">Tier B (45-69)</SelectItem>
+              <SelectItem value="C">Tier C (&lt;45)</SelectItem>
+            </SelectContent>
+          </Select>
 
-          <select
+          <Select
             value={sourceFilter}
-            onChange={(e) => {
-              setSourceFilter(e.target.value);
+            onValueChange={(v) => {
+              setSourceFilter(v);
               setPage(1);
             }}
-            className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-sm"
           >
-            <option value="">All Sources</option>
-            <option value="hacker_news">Hacker News</option>
-            <option value="techcrunch">TechCrunch</option>
-            <option value="product_hunt">Product Hunt</option>
-          </select>
+            <SelectTrigger className="w-36 bg-zinc-900 border-zinc-800 text-xs text-zinc-200">
+              <SelectValue placeholder="All Sources" />
+            </SelectTrigger>
+            <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+              <SelectItem value="all">All Sources</SelectItem>
+              <SelectItem value="hacker_news">Hacker News</SelectItem>
+              <SelectItem value="techcrunch">TechCrunch</SelectItem>
+              <SelectItem value="product_hunt">Product Hunt</SelectItem>
+            </SelectContent>
+          </Select>
 
-          <select
+          <Select
             value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
+            onValueChange={(v) => {
+              setStatusFilter(v);
               setPage(1);
             }}
-            className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-sm"
           >
-            <option value="">All Statuses</option>
-            <option value="ready">Ready</option>
-            <option value="new">New</option>
-            <option value="queued">Queued</option>
-            <option value="sent">Sent</option>
-            <option value="replied">Replied</option>
-            <option value="skip">Skipped</option>
-          </select>
+            <SelectTrigger className="w-44 bg-zinc-900 border-zinc-800 text-xs text-zinc-200">
+              <SelectValue placeholder="Unpushed (New/Ready)" />
+            </SelectTrigger>
+            <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+              <SelectItem value="active">Unpushed (New/Ready)</SelectItem>
+              <SelectItem value="all">All Statuses</SelectItem>
+              <SelectItem value="ready">Ready</SelectItem>
+              <SelectItem value="new">New</SelectItem>
+              <SelectItem value="queued">Queued (Pushed)</SelectItem>
+              <SelectItem value="sent">Sent</SelectItem>
+              <SelectItem value="replied">Replied</SelectItem>
+              <SelectItem value="skip">Skipped</SelectItem>
+            </SelectContent>
+          </Select>
 
-          <label className="flex items-center gap-1.5 text-xs text-slate-700">
-            <input
-              type="checkbox"
+          <label className="flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-300 cursor-pointer">
+            <Checkbox
               checked={fundedOnly}
-              onChange={(e) => {
-                setFundedOnly(e.target.checked);
+              onCheckedChange={(checked) => {
+                setFundedOnly(Boolean(checked));
                 setPage(1);
               }}
-              className="h-4 w-4 rounded border-slate-300"
             />
             Funded
           </label>
 
-          <label className="flex items-center gap-1.5 text-xs text-slate-700">
-            <input
-              type="checkbox"
+          <label className="flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-300 cursor-pointer">
+            <Checkbox
               checked={hasEmailOnly}
-              onChange={(e) => {
-                setHasEmailOnly(e.target.checked);
+              onCheckedChange={(checked) => {
+                setHasEmailOnly(Boolean(checked));
                 setPage(1);
               }}
-              className="h-4 w-4 rounded border-slate-300"
             />
             Has Email
           </label>
@@ -725,240 +824,292 @@ export default function ScraperLeadsPage() {
         <Button
           disabled={selectedIds.size === 0 || campaigns.length === 0}
           onClick={() => setShowPushModal(true)}
-          className="gap-2"
+          className="gap-2 bg-blue-600 text-white hover:bg-blue-500 disabled:bg-zinc-800 disabled:text-zinc-500"
         >
           <Send className="h-4 w-4" />
           Push to Campaign ({selectedIds.size})
         </Button>
       </div>
 
-      {/* Leads Table */}
-      <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500">
-              <tr>
-                <th className="p-3">
-                  <input
-                    type="checkbox"
-                    checked={
-                      leads.length > 0 && selectedIds.size === leads.length
-                    }
-                    onChange={toggleSelectAll}
-                    className="h-4 w-4 rounded border-slate-300"
-                  />
-                </th>
-                <th className="p-3">Score</th>
-                <th className="p-3">Company</th>
-                <th className="p-3">Decision Maker & Email</th>
-                <th className="p-3">Need Summary & Hook</th>
-                <th className="p-3">Source</th>
-                <th className="p-3">Status</th>
-                <th className="p-3 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {loading ? (
-                <tr>
-                  <td colSpan={8} className="p-8 text-center text-slate-500">
-                    Loading leads...
-                  </td>
-                </tr>
-              ) : leads.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="p-10 text-center text-slate-500">
-                    No scraped leads match your filters yet. Click{" "}
-                    <span className="font-medium text-indigo-600">
-                      Instant Scrape Now
-                    </span>{" "}
-                    above to test collecting and classifying live leads.
-                  </td>
-                </tr>
-              ) : (
-                leads.map((lead) => (
-                  <tr key={lead.id} className="hover:bg-slate-50/70">
-                    <td className="p-3 align-top">
-                      <input
-                        type="checkbox"
-                        checked={selectedIds.has(lead.id)}
-                        onChange={() => toggleSelect(lead.id)}
-                        className="mt-1 h-4 w-4 rounded border-slate-300"
-                      />
-                    </td>
-                    <td className="p-3 align-top">
-                      <div className="flex items-center gap-1.5">
-                        <span
-                          className={`inline-flex rounded border px-1.5 py-0.5 text-xs font-bold ${TIER_STYLES[lead.tier]}`}
-                        >
-                          {lead.tier}
-                        </span>
-                        <span className="font-semibold text-slate-900">
-                          {lead.score}
-                        </span>
-                      </div>
-                      <div className="mt-1 text-[11px] text-slate-500">
-                        {lead.service_match}
-                      </div>
-                    </td>
-                    <td className="p-3 align-top">
-                      <div className="font-semibold text-slate-900">
-                        {lead.company_name}
-                      </div>
-                      {lead.domain && (
-                        <a
-                          href={`https://${lead.domain}`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-xs text-indigo-600 hover:underline"
-                        >
-                          {lead.domain}
-                        </a>
-                      )}
-                      {lead.funded && (
-                        <div className="mt-1 inline-block rounded bg-amber-50 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">
+      {/* Common Table matching Queue Monitor style */}
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 overflow-hidden shadow-sm">
+        <Table>
+          <TableHeader className="bg-zinc-950/80 border-b border-zinc-800">
+            <TableRow className="hover:bg-transparent border-zinc-800">
+              <TableHead className="w-10">
+                <Checkbox
+                  checked={
+                    leads.length > 0 && selectedIds.size === leads.length
+                  }
+                  onCheckedChange={toggleSelectAll}
+                />
+              </TableHead>
+              <TableHead className="text-zinc-400 font-medium text-xs">
+                Score
+              </TableHead>
+              <TableHead className="text-zinc-400 font-medium text-xs">
+                Company
+              </TableHead>
+              <TableHead className="text-zinc-400 font-medium text-xs">
+                Decision Maker & Email
+              </TableHead>
+              <TableHead className="text-zinc-400 font-medium text-xs">
+                Need Summary & Hook
+              </TableHead>
+              <TableHead className="text-zinc-400 font-medium text-xs">
+                Source
+              </TableHead>
+              <TableHead className="text-zinc-400 font-medium text-xs">
+                Status
+              </TableHead>
+              <TableHead className="text-zinc-400 font-medium text-xs text-right">
+                Actions
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {loading ? (
+              <TableRow className="hover:bg-transparent">
+                <TableCell
+                  colSpan={8}
+                  className="py-12 text-center text-zinc-400 text-sm"
+                >
+                  Loading scraped leads...
+                </TableCell>
+              </TableRow>
+            ) : leads.length === 0 ? (
+              <TableRow className="hover:bg-transparent">
+                <TableCell
+                  colSpan={8}
+                  className="py-12 text-center text-zinc-400 text-sm"
+                >
+                  No scraped leads match your filters yet. Click{" "}
+                  <span className="font-medium text-indigo-400">
+                    Instant Scrape Now
+                  </span>{" "}
+                  above to test collecting and classifying live leads.
+                </TableCell>
+              </TableRow>
+            ) : (
+              leads.map((lead) => (
+                <TableRow
+                  key={lead.id}
+                  className="border-b border-zinc-800/60 hover:bg-zinc-800/40 transition-colors"
+                >
+                  <TableCell className="align-top">
+                    <Checkbox
+                      checked={selectedIds.has(lead.id)}
+                      onCheckedChange={() => toggleSelect(lead.id)}
+                      className="mt-1"
+                    />
+                  </TableCell>
+
+                  <TableCell className="align-top">
+                    <div className="flex items-center gap-2">
+                      <Badge
+                        className={`font-semibold ${TIER_BADGE_CLASSES[lead.tier]}`}
+                      >
+                        {lead.tier}
+                      </Badge>
+                      <span className="font-semibold text-white">
+                        {lead.score}
+                      </span>
+                    </div>
+                    <div className="mt-1 text-[11px] text-zinc-400">
+                      {lead.service_match}
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="align-top">
+                    <div className="font-semibold text-zinc-100">
+                      {lead.company_name}
+                    </div>
+                    {lead.domain && (
+                      <a
+                        href={`https://${lead.domain}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs text-indigo-400 hover:text-indigo-300 hover:underline"
+                      >
+                        {lead.domain}
+                      </a>
+                    )}
+                    {lead.funded && (
+                      <div className="mt-1.5">
+                        <Badge className="border-amber-800/70 bg-amber-950/60 text-amber-300 text-[10px] font-normal">
                           {[lead.funding_round, lead.funding_amount]
                             .filter(Boolean)
                             .join(" ") || "Funded"}
-                        </div>
-                      )}
-                    </td>
-                    <td className="p-3 align-top">
-                      <div className="font-medium text-slate-900">
-                        {[lead.first_name, lead.last_name]
-                          .filter(Boolean)
-                          .join(" ") || "Unknown contact"}
+                        </Badge>
                       </div>
-                      {lead.role && (
-                        <div className="text-xs text-slate-500">
-                          {lead.role}
-                        </div>
-                      )}
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                        {lead.email ? (
-                          <span className="text-xs font-mono text-slate-800">
-                            {lead.email}
-                          </span>
-                        ) : (
-                          <span className="text-xs text-slate-400">
-                            No email
-                          </span>
-                        )}
-                        <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] font-medium uppercase ${EMAIL_STATUS_STYLES[lead.email_status]}`}
-                        >
-                          {lead.email_status}
+                    )}
+                  </TableCell>
+
+                  <TableCell className="align-top">
+                    <div className="font-medium text-zinc-100">
+                      {[lead.first_name, lead.last_name]
+                        .filter(Boolean)
+                        .join(" ") || "Unknown contact"}
+                    </div>
+                    {lead.role && (
+                      <div className="text-xs text-zinc-400">{lead.role}</div>
+                    )}
+                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      {lead.email ? (
+                        <span className="text-xs font-mono text-zinc-200">
+                          {lead.email}
                         </span>
-                      </div>
-                      <div className="mt-1 flex items-center gap-2 text-xs">
-                        {lead.linkedin_url && (
-                          <a
-                            href={lead.linkedin_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-0.5 text-sky-700 hover:underline"
-                          >
-                            LinkedIn <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
-                        {lead.linkedin_search_url && (
-                          <a
-                            href={lead.linkedin_search_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-0.5 text-slate-600 hover:underline"
-                          >
-                            Find on LinkedIn{" "}
-                            <ExternalLink className="h-3 w-3" />
-                          </a>
-                        )}
-                      </div>
-                    </td>
-                    <td className="max-w-xs p-3 align-top">
-                      <p className="text-xs font-medium text-slate-800">
-                        {lead.need_summary}
-                      </p>
-                      <p className="mt-1 text-xs text-slate-500 line-clamp-2">
-                        Hook: {lead.reason}
-                      </p>
-                    </td>
-                    <td className="p-3 align-top">
-                      <a
-                        href={lead.source_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline"
+                      ) : (
+                        <span className="text-xs text-zinc-500">No email</span>
+                      )}
+                      <Badge
+                        className={`px-1.5 py-0 text-[10px] uppercase ${EMAIL_STATUS_BADGE_CLASSES[lead.email_status]}`}
                       >
-                        {SOURCE_LABELS[lead.source]}
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                      <div className="mt-1 text-[11px] text-slate-400">
-                        {new Date(lead.signal_date).toLocaleDateString()}
-                      </div>
-                    </td>
-                    <td className="p-3 align-top">
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium capitalize text-slate-800">
-                        {lead.status}
-                      </span>
-                    </td>
-                    <td className="p-3 text-right align-top">
-                      <div className="flex justify-end gap-1">
+                        {lead.email_status}
+                      </Badge>
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-2.5 text-xs">
+                      {lead.linkedin_url && (
+                        <a
+                          href={lead.linkedin_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-0.5 text-sky-400 hover:underline"
+                        >
+                          LinkedIn <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                      {lead.linkedin_search_url && (
+                        <a
+                          href={lead.linkedin_search_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-0.5 text-zinc-400 hover:text-zinc-200 hover:underline"
+                        >
+                          Find on LinkedIn <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="max-w-xs align-top">
+                    <p className="text-xs font-medium text-zinc-200">
+                      {lead.need_summary}
+                    </p>
+                    <p className="mt-1 text-xs text-zinc-400 line-clamp-2">
+                      Hook: {lead.reason}
+                    </p>
+                  </TableCell>
+
+                  <TableCell className="align-top">
+                    <a
+                      href={lead.source_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-indigo-400 hover:text-indigo-300 hover:underline"
+                    >
+                      {SOURCE_LABELS[lead.source]}
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <div className="mt-1 text-[11px] text-zinc-500">
+                      {new Date(lead.signal_date).toLocaleDateString()}
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="align-top">
+                    <Badge
+                      className={`capitalize font-normal ${LEAD_STATUS_BADGE_CLASSES[lead.status]}`}
+                    >
+                      {lead.status}
+                    </Badge>
+                  </TableCell>
+
+                  <TableCell className="text-right align-top">
+                    <div className="flex justify-end gap-1.5">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => openInspect(lead)}
+                        className="h-7 px-2 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                      >
+                        <Pencil className="mr-1 h-3 w-3" />
+                        Edit
+                      </Button>
+                      {lead.status !== "ready" && lead.status !== "queued" && (
                         <Button
                           size="sm"
-                          variant="outline"
-                          onClick={() => openInspect(lead)}
+                          variant="ghost"
+                          onClick={() => handleQuickStatus(lead.id, "ready")}
+                          className="h-7 px-2 text-blue-400 hover:bg-blue-950/50 hover:text-blue-300"
                         >
-                          Edit
+                          Ready
                         </Button>
-                        {lead.status !== "ready" && lead.status !== "queued" && (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => handleQuickStatus(lead.id, "ready")}
-                          >
-                            Ready
-                          </Button>
-                        )}
-                        {lead.status !== "skip" && lead.status !== "queued" && (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => handleQuickStatus(lead.id, "skip")}
-                          >
-                            Skip
-                          </Button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+                      )}
+                      {lead.status !== "skip" && lead.status !== "queued" && (
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => handleQuickStatus(lead.id, "skip")}
+                          className="h-7 px-2 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+                        >
+                          Skip
+                        </Button>
+                      )}
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
 
-        {/* Pagination */}
-        {totalCount > 25 && (
-          <div className="flex items-center justify-between border-t px-4 py-3 text-xs text-slate-600">
+        {totalCount > 0 && (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-zinc-800 px-4 py-3 bg-zinc-950/40 text-xs text-zinc-400">
             <span>
-              Page {page} of {Math.ceil(totalCount / 25)} ({totalCount} total)
+              Showing {leads.length} of {totalCount} lead(s) (Page {page} of{" "}
+              {totalPages})
             </span>
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={page <= 1}
-                onClick={() => setPage((p) => p - 1)}
-              >
-                Previous
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={page >= Math.ceil(totalCount / 25)}
-                onClick={() => setPage((p) => p + 1)}
-              >
-                Next
-              </Button>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <span>Rows:</span>
+                <Select
+                  value={String(pageSize)}
+                  onValueChange={(v) => {
+                    setPageSize(Number(v));
+                    setPage(1);
+                  }}
+                >
+                  <SelectTrigger className="h-7 w-20 bg-zinc-900 border-zinc-700 text-xs text-zinc-200">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+                    <SelectItem value="10">10</SelectItem>
+                    <SelectItem value="25">25</SelectItem>
+                    <SelectItem value="50">50</SelectItem>
+                    <SelectItem value="100">100</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => p - 1)}
+                  className="h-7 px-2 border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={page >= totalPages}
+                  onClick={() => setPage((p) => p + 1)}
+                  className="h-7 px-2 border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
           </div>
         )}
@@ -966,35 +1117,49 @@ export default function ScraperLeadsPage() {
 
       {/* Push to Campaign Modal */}
       <Dialog open={showPushModal} onOpenChange={setShowPushModal}>
-        <DialogContent>
+        <DialogContent className="border-zinc-800 bg-zinc-900 text-zinc-100">
           <DialogHeader>
-            <DialogTitle>Push {selectedIds.size} Lead(s) to Campaign</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-white">
+              Push {selectedIds.size} Lead(s) to Campaign
+            </DialogTitle>
+            <DialogDescription className="text-zinc-400">
               Leads with valid or risky emails will be synced into Contacts,
               CRM Leads, and queued inside the selected campaign.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2">
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-sm font-medium text-zinc-300">
               Target Campaign
             </label>
-            <select
+            <Select
               value={targetCampaignId}
-              onChange={(e) => setTargetCampaignId(e.target.value)}
-              className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm"
+              onValueChange={setTargetCampaignId}
             >
-              {campaigns.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name} ({c.status})
-                </option>
-              ))}
-            </select>
+              <SelectTrigger className="bg-zinc-950 border-zinc-700 text-zinc-100">
+                <SelectValue placeholder="Select a campaign" />
+              </SelectTrigger>
+              <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+                {campaigns.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>
+                    {c.name} ({c.status})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setShowPushModal(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setShowPushModal(false)}
+              className="border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
+            >
               Cancel
             </Button>
-            <Button onClick={handlePushToCampaign} disabled={isPushing}>
+            <Button
+              onClick={handlePushToCampaign}
+              disabled={isPushing}
+              className="bg-blue-600 text-white hover:bg-blue-500"
+            >
               {isPushing ? "Pushing..." : "Confirm Push"}
             </Button>
           </DialogFooter>
@@ -1008,10 +1173,12 @@ export default function ScraperLeadsPage() {
           if (!open) {setInspectLead(null);}
         }}
       >
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg border-zinc-800 bg-zinc-900 text-zinc-100">
           <DialogHeader>
-            <DialogTitle>{inspectLead?.company_name}</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-white">
+              {inspectLead?.company_name}
+            </DialogTitle>
+            <DialogDescription className="text-zinc-400">
               Review buying signals, update missing email after LinkedIn lookup,
               or refine the outreach hook.
             </DialogDescription>
@@ -1020,74 +1187,88 @@ export default function ScraperLeadsPage() {
             <div className="space-y-3 text-sm">
               <div className="flex flex-wrap gap-1.5">
                 {inspectLead.buying_signals?.map((sig) => (
-                  <span
+                  <Badge
                     key={sig.code}
-                    className="rounded border bg-slate-50 px-2 py-0.5 text-xs"
+                    variant="outline"
+                    className="border-zinc-700 bg-zinc-950 text-zinc-300 font-normal"
                   >
                     {sig.label} ({sig.points > 0 ? `+${sig.points}` : sig.points}
                     )
-                  </span>
+                  </Badge>
                 ))}
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1 block text-xs font-medium text-zinc-300">
                   Decision Maker Email
                 </label>
                 <Input
                   value={editEmail}
                   onChange={(e) => setEditEmail(e.target.value)}
                   placeholder="founder@company.com"
+                  className="bg-zinc-950 border-zinc-700 text-white"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1 block text-xs font-medium text-zinc-300">
                   Need Summary
                 </label>
-                <textarea
+                <Textarea
                   value={editNeed}
                   onChange={(e) => setEditNeed(e.target.value)}
                   rows={2}
-                  className="w-full rounded-md border border-slate-300 p-2 text-sm"
+                  className="bg-zinc-950 border-zinc-700 text-white"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1 block text-xs font-medium text-zinc-300">
                   Outreach Hook (reason)
                 </label>
-                <textarea
+                <Textarea
                   value={editReason}
                   onChange={(e) => setEditReason(e.target.value)}
                   rows={2}
-                  className="w-full rounded-md border border-slate-300 p-2 text-sm"
+                  className="bg-zinc-950 border-zinc-700 text-white"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">
+                <label className="mb-1 block text-xs font-medium text-zinc-300">
                   Status
                 </label>
-                <select
+                <Select
                   value={editStatus}
-                  onChange={(e) =>
-                    setEditStatus(e.target.value as ScraperLead["status"])
+                  onValueChange={(v) =>
+                    setEditStatus(v as ScraperLead["status"])
                   }
-                  className="h-9 w-full rounded-md border border-slate-300 bg-white px-2.5 text-sm"
                 >
-                  <option value="new">New</option>
-                  <option value="ready">Ready</option>
-                  <option value="skip">Skip</option>
-                </select>
+                  <SelectTrigger className="bg-zinc-950 border-zinc-700 text-zinc-100">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-zinc-900 border-zinc-700 text-zinc-100">
+                    <SelectItem value="new">New</SelectItem>
+                    <SelectItem value="ready">Ready</SelectItem>
+                    <SelectItem value="skip">Skip</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setInspectLead(null)}>
+            <Button
+              variant="outline"
+              onClick={() => setInspectLead(null)}
+              className="border-zinc-700 bg-zinc-900 text-zinc-200 hover:bg-zinc-800"
+            >
               Cancel
             </Button>
-            <Button onClick={handleSaveInspect} disabled={isSavingLead}>
+            <Button
+              onClick={handleSaveInspect}
+              disabled={isSavingLead}
+              className="bg-indigo-600 text-white hover:bg-indigo-500"
+            >
               {isSavingLead ? "Saving..." : "Save Changes"}
             </Button>
           </DialogFooter>

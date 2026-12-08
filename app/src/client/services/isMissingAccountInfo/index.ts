@@ -1,5 +1,5 @@
 import { SellerPersonaRowWithMailboxes } from "@/common/models/api/sellerPersonas/relationships";
-import { CompanyDetailRow, MailboxRow } from "@instasdr/db";
+import { CompanyDetailRow, MailboxRow } from "@reachpilot-ai/db";
 
 export const isMissingAccountInfo = (
     companyDetail: CompanyDetailRow | undefined,

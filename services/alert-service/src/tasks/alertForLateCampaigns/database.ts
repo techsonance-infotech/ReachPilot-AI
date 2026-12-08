@@ -6,7 +6,7 @@ import {
     campaignType,
     CampaignRow,
     WorkspaceSettingRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 
 export async function getCampaignMailboxes(campaignId: string) {

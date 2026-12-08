@@ -748,10 +748,10 @@ export default function OpportunitiesPage() {
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
-        className={`cursor-pointer rounded-xl border bg-zinc-800/80 p-4 transition-all duration-200 hover:border-emerald-500/40 hover:bg-zinc-800 hover:shadow-lg ${
+        className={`cursor-pointer rounded-xl border bg-zinc-800/80 p-4 transition-all duration-200 hover:border-blue-500/40 hover:bg-zinc-800 hover:shadow-lg ${
           isDragging
             ? "z-50 scale-105 cursor-grabbing shadow-2xl"
-            : "hover:shadow-emerald-500/10"
+            : "hover:shadow-blue-500/10"
         }`}>
         <div className="mb-3 flex items-start justify-between">
           <h4 className="line-clamp-2 text-sm font-semibold leading-tight text-white">
@@ -770,8 +770,8 @@ export default function OpportunitiesPage() {
 
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <DollarSign className="h-3.5 w-3.5 text-emerald-400" />
-              <span className="font-bold text-emerald-400">
+              <DollarSign className="h-3.5 w-3.5 text-blue-400" />
+              <span className="font-bold text-blue-400">
                 {formatCurrency(opportunity.amount, opportunity.currency)}
               </span>
             </div>
@@ -810,18 +810,18 @@ export default function OpportunitiesPage() {
         <div
           className={`rounded-xl border bg-zinc-900/90 shadow-lg transition-all duration-200 ${
             isOver
-              ? "border-emerald-500/50 bg-emerald-900/20 shadow-emerald-500/20"
+              ? "border-blue-500/50 bg-blue-900/20 shadow-blue-500/20"
               : "border-zinc-700/50 hover:border-zinc-600/50"
           }`}>
           {/* Stage Header */}
           <div className="rounded-t-xl border-b border-zinc-700/50 bg-zinc-800/30 p-5">
             <div className="mb-2 flex items-center gap-3">
-              <div className="h-3 w-3 rounded-full bg-emerald-500 shadow-sm"></div>
+              <div className="h-3 w-3 rounded-full bg-blue-500 shadow-sm"></div>
               <h3 className="text-base font-semibold text-white">
                 {stage.name}
               </h3>
             </div>
-            <div className="text-lg font-bold text-emerald-400">
+            <div className="text-lg font-bold text-blue-400">
               {formatCurrency(
                 opportunities.reduce((sum, opp) => sum + (opp.amount || 0), 0),
               )}
@@ -848,8 +848,8 @@ export default function OpportunitiesPage() {
 
             {/* Empty state drop zone indicator */}
             {opportunities.length === 0 && isOver && (
-              <div className="rounded-lg border-2 border-dashed border-emerald-500/50 bg-emerald-500/5 p-8 text-center">
-                <span className="text-sm font-medium text-emerald-400">
+              <div className="rounded-lg border-2 border-dashed border-blue-500/50 bg-blue-500/5 p-8 text-center">
+                <span className="text-sm font-medium text-blue-400">
                   Drop opportunity here
                 </span>
               </div>
@@ -876,7 +876,7 @@ export default function OpportunitiesPage() {
                   placeholder="Search opportunities..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800/50 py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-400 transition-all duration-200 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800/50 py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-400 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
             }
@@ -885,14 +885,14 @@ export default function OpportunitiesPage() {
                 {/* Stats Cards */}
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2 rounded-lg border border-zinc-700/50 bg-zinc-800/50 px-3 py-2">
-                    <Target className="h-4 w-4 text-emerald-400" />
+                    <Target className="h-4 w-4 text-blue-400" />
                     <span className="text-sm text-zinc-300">Total:</span>
                     <span className="text-sm font-semibold text-white">
                       {data?.total || 0}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg border border-zinc-700/50 bg-zinc-800/50 px-3 py-2">
-                    <DollarSign className="h-4 w-4 text-green-400" />
+                    <DollarSign className="h-4 w-4 text-blue-400" />
                     <span className="text-sm text-zinc-300">Value:</span>
                     <span className="text-sm font-semibold text-white">
                       {formatCurrency(getTotalValue())}
@@ -928,7 +928,7 @@ export default function OpportunitiesPage() {
                   </button>
                   <button
                     onClick={() => setIsOpportunityModalOpen(true)}
-                    className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                    className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     <Plus className="h-4 w-4" />
                     New Opportunity
                   </button>
@@ -975,7 +975,7 @@ export default function OpportunitiesPage() {
             </p>
             <button
               onClick={() => setIsOpportunityModalOpen(true)}
-              className="mx-auto flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+              className="mx-auto flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
               <Plus className="h-4 w-4" />
               Create Opportunity
             </button>
@@ -1038,7 +1038,7 @@ export default function OpportunitiesPage() {
                     value={editOpportunityName}
                     onChange={(e) => setEditOpportunityName(e.target.value)}
                     placeholder="Enter opportunity name..."
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1056,7 +1056,7 @@ export default function OpportunitiesPage() {
                       )
                     }
                     placeholder="Enter amount..."
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1070,7 +1070,7 @@ export default function OpportunitiesPage() {
                     onChange={(e) =>
                       setEditOpportunityAccountId(e.target.value)
                     }
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none">
                     <option value="">Select an account...</option>
                     {(accountsData?.accounts || []).map((account) => (
                       <option key={account.id} value={account.id}>
@@ -1088,7 +1088,7 @@ export default function OpportunitiesPage() {
                   <select
                     value={editOpportunityStage}
                     onChange={(e) => setEditOpportunityStage(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none">
                     <option value="">Select a stage...</option>
                     {stages.map((stage) => (
                       <option key={stage.id} value={stage.name}>
@@ -1109,7 +1109,7 @@ export default function OpportunitiesPage() {
                     onChange={(e) =>
                       setEditOpportunityExpectedCloseDate(e.target.value)
                     }
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1125,7 +1125,7 @@ export default function OpportunitiesPage() {
                     }
                     placeholder="Enter description..."
                     rows={3}
-                    className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1171,7 +1171,7 @@ export default function OpportunitiesPage() {
                                       );
                                     }
                                   }}
-                                  className="rounded border-zinc-600 bg-zinc-800 text-emerald-600 focus:ring-emerald-500"
+                                  className="rounded border-zinc-600 bg-zinc-800 text-blue-600 focus:ring-blue-500"
                                 />
                                 <div>
                                   <div className="text-sm font-medium text-white">
@@ -1198,7 +1198,7 @@ export default function OpportunitiesPage() {
                                         ),
                                       );
                                     }}
-                                    className="rounded border border-zinc-600 bg-zinc-800 px-2 py-1 text-xs text-white focus:border-emerald-500 focus:outline-none">
+                                    className="rounded border border-zinc-600 bg-zinc-800 px-2 py-1 text-xs text-white focus:border-blue-500 focus:outline-none">
                                     <option value="contact">Contact</option>
                                     <option value="decision_maker">
                                       Decision Maker
@@ -1227,7 +1227,7 @@ export default function OpportunitiesPage() {
                                     }}
                                     className={`rounded px-2 py-1 text-xs ${
                                       selectedLead?.is_primary
-                                        ? "bg-emerald-600 text-white"
+                                        ? "bg-blue-600 text-white"
                                         : "bg-zinc-700 text-zinc-300 hover:bg-zinc-600"
                                     }`}>
                                     Primary
@@ -1265,7 +1265,7 @@ export default function OpportunitiesPage() {
                     editOpportunityMutation.isPending ||
                     updateOpportunityLeadsMutation.isPending
                   }
-                  className="flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+                  className="flex-1 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
                   {editOpportunityMutation.isPending ||
                   updateOpportunityLeadsMutation.isPending ? (
                     <div className="flex items-center justify-center gap-2">
@@ -1322,7 +1322,7 @@ export default function OpportunitiesPage() {
                           }
                         }}
                         placeholder="Enter stage name"
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
@@ -1337,7 +1337,7 @@ export default function OpportunitiesPage() {
                         onChange={(e) =>
                           setNewStageProbability(parseInt(e.target.value) || 0)
                         }
-                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        className="w-full rounded-lg border border-zinc-600 bg-zinc-700 px-3 py-2 text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                   </div>
@@ -1346,7 +1346,7 @@ export default function OpportunitiesPage() {
                     disabled={
                       !newStageName.trim() || createStageMutation.isPending
                     }
-                    className="mt-4 flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:bg-emerald-800">
+                    className="mt-4 flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-blue-800">
                     {createStageMutation.isPending ? (
                       <Spinner size="sm" />
                     ) : (
@@ -1381,7 +1381,7 @@ export default function OpportunitiesPage() {
                                   name: e.target.value,
                                 })
                               }
-                              className="flex-1 rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-sm text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                              className="flex-1 rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
                             />
                             <input
                               type="number"
@@ -1394,12 +1394,12 @@ export default function OpportunitiesPage() {
                                   probability: parseInt(e.target.value) || 0,
                                 })
                               }
-                              className="w-20 rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-sm text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                              className="w-20 rounded border border-zinc-600 bg-zinc-700 px-2 py-1 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
                             />
                             <button
                               onClick={() => handleUpdateStage(editingStage)}
                               disabled={updateStageMutation.isPending}
-                              className="text-emerald-400 hover:text-emerald-300 disabled:opacity-50">
+                              className="text-blue-400 hover:text-blue-300 disabled:opacity-50">
                               <Save className="h-4 w-4" />
                             </button>
                             <button
@@ -1490,7 +1490,7 @@ export default function OpportunitiesPage() {
                             onChange={(e) =>
                               setTargetStageForOpportunities(e.target.value)
                             }
-                            className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                            className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none">
                             <option value="">Select a stage...</option>
                             {availableStages.map((stage) => (
                               <option key={stage.id} value={stage.name}>
@@ -1521,8 +1521,8 @@ export default function OpportunitiesPage() {
                         </div>
                       </>
                     ) : (
-                      <div className="rounded-lg border border-green-500/20 bg-green-500/10 p-3">
-                        <p className="text-sm text-green-400">
+                      <div className="rounded-lg border border-blue-500/20 bg-blue-500/10 p-3">
+                        <p className="text-sm text-blue-400">
                           This stage is empty and can be safely deleted.
                         </p>
                       </div>
@@ -1588,7 +1588,7 @@ export default function OpportunitiesPage() {
                     value={newOpportunityName}
                     onChange={(e) => setNewOpportunityName(e.target.value)}
                     placeholder="Enter opportunity name..."
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1600,7 +1600,7 @@ export default function OpportunitiesPage() {
                   <select
                     value={newOpportunityAccountId}
                     onChange={(e) => setNewOpportunityAccountId(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none">
                     <option value="">Select an account...</option>
                     {(accountsData?.accounts || []).map((account) => (
                       <option key={account.id} value={account.id}>
@@ -1618,7 +1618,7 @@ export default function OpportunitiesPage() {
                   <select
                     value={newOpportunityStage}
                     onChange={(e) => setNewOpportunityStage(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none">
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none">
                     <option value="">Select a stage...</option>
                     {stages.map((stage) => (
                       <option key={stage.id} value={stage.name}>
@@ -1642,7 +1642,7 @@ export default function OpportunitiesPage() {
                       )
                     }
                     placeholder="Enter amount..."
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1657,7 +1657,7 @@ export default function OpportunitiesPage() {
                     onChange={(e) =>
                       setNewOpportunityExpectedCloseDate(e.target.value)
                     }
-                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none"
+                    className="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
                   />
                 </div>
 
@@ -1673,7 +1673,7 @@ export default function OpportunitiesPage() {
                     }
                     placeholder="Enter description..."
                     rows={3}
-                    className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-emerald-500 focus:outline-none"
+                    className="w-full resize-none rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-white placeholder:text-zinc-500 focus:border-blue-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1692,7 +1692,7 @@ export default function OpportunitiesPage() {
                     !newOpportunityAccountId ||
                     createOpportunityMutation.isPending
                   }
-                  className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">
+                  className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">
                   {createOpportunityMutation.isPending ? (
                     <>
                       <Spinner size="sm" />

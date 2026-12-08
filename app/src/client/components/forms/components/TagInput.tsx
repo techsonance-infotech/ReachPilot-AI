@@ -97,7 +97,7 @@ export function TagInput({
         </label>
       )}
       <div
-        className={`flex min-h-[40px] w-full flex-wrap items-center gap-1.5 rounded-lg border border-zinc-700/60 bg-[#0a0a0e]/80 p-1.5 focus-within:border-emerald-400/60 focus-within:ring-2 focus-within:ring-emerald-400/30 ${
+        className={`flex min-h-[40px] w-full flex-wrap items-center gap-1.5 rounded-lg border border-zinc-700/60 bg-[#0a0a0e]/80 p-1.5 focus-within:border-blue-400/60 focus-within:ring-2 focus-within:ring-blue-400/30 ${
           disabled ? "opacity-70" : ""
         } ${className}`}
         onClick={() => inputRef.current?.focus()} // Focus input when container is clicked

@@ -1,4 +1,4 @@
-import { genericStatus, Person } from "@instasdr/db";
+import { genericStatus, Person } from "@reachpilot-ai/db";
 import { DataTable } from "@/client/components/common/DataTable";
 import { createColumnHelper, ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";

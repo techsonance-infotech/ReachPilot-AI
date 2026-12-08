@@ -92,6 +92,13 @@ services:
             queue:
                 condition: service_healthy
 
+    reacher:
+        image: reacherhq/backend:latest
+        ports:
+            - "8080:8080"
+        networks:
+            - localstack_network
+
     sync-service:
         build:
             context: ./

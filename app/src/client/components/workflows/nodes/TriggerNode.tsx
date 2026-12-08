@@ -93,7 +93,7 @@ export function TriggerNode({ data, selected }: TriggerNodeProps) {
       className={`relative ${selected ? "ring-2 ring-blue-500 ring-offset-2" : ""}`}>
       <div
         className={`bg-card w-80 rounded-lg border-2 shadow-sm transition-all hover:shadow-md ${
-          nodeData.isConfigured ? "border-green-400" : "border-border"
+          nodeData.isConfigured ? "border-blue-400" : "border-border"
         } ${selected ? "shadow-lg" : ""}`}>
         <div className="p-3">
           <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export function TriggerNode({ data, selected }: TriggerNodeProps) {
             </div>
             <div className="flex items-center gap-1">
               {nodeData.isConfigured ? (
-                <CheckCircle className="h-4 w-4 text-green-500" />
+                <CheckCircle className="h-4 w-4 text-blue-500" />
               ) : (
                 <TooltipProvider>
                   <Tooltip>

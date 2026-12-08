@@ -1,5 +1,5 @@
 import { PaginationSearchParam } from "@/common/models/common";
-import { ImportedDomainsWithPageCount } from "@instasdr/db";
+import { ImportedDomainsWithPageCount } from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import { getPagination } from "@/server/utils/pagination";
 import log from "@/server/utils/log";

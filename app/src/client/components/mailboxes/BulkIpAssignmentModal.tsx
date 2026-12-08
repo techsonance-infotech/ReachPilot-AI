@@ -22,7 +22,7 @@ import { Globe, Users, CheckCircle, Loader2 } from "lucide-react";
 import { emailProxiesApi } from "@/client/api/query-keys/emailProxies";
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
 import { useBulkAssignIpToMailboxes } from "@/client/api/mutations/mailbox";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import toast from "react-hot-toast";
 
 interface BulkIpAssignmentModalProps {
@@ -287,7 +287,7 @@ export function BulkIpAssignmentModal({
                       className="flex items-center justify-between bg-gray-800/50 rounded-lg p-3"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                        <div className="w-3 h-3 rounded-full bg-blue-400"></div>
                         <span className="font-medium text-white">
                           {assignment.ipAddress}
                         </span>

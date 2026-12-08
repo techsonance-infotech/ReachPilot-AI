@@ -9,7 +9,7 @@ const listSearchParamsSchema = z.object({
         .nullable()
         .optional(),
     status: z
-        .enum(["new", "ready", "queued", "sent", "replied", "skip"])
+        .enum(["active", "new", "ready", "queued", "sent", "replied", "skip"])
         .nullable()
         .optional(),
     funded: z.enum(["true", "false"]).nullable().optional(),

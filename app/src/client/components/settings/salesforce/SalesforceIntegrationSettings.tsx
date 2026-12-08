@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import SalesforceConfigureForm from "./SalesforceConfigureForm";
 import StepsWizard from "../../common/stepWizard/StepWizard";
 import Loader from "../../Loader";
-import { genericStatus } from "@instasdr/db";
+import { genericStatus } from "@reachpilot-ai/db";
 
 interface SyncStats {
   total: number;

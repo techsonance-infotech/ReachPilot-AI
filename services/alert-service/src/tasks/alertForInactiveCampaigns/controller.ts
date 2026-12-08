@@ -7,7 +7,7 @@ import {
 } from "./database";
 import { sendEmailsToAdmins } from "@/services/mailgun";
 import dayjs from "@/utils/dayjs";
-import { Weekday } from "@instasdr/db";
+import { Weekday } from "@reachpilot-ai/db";
 
 export async function alertForInactiveCampaigns() {
     // Check for campaigns stuck in planning

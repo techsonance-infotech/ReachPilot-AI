@@ -11,7 +11,7 @@ import {
   IntentRestDay,
   IntentServiceType,
   IntentStageType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useCreateIntentCampaign } from "@/client/api/mutations/campaign";
 import { sellerPersonaApi } from "@/client/api/query-keys/sellerPersona";
 import { TitleHeader } from "@/client/components/common/TitleHeader";

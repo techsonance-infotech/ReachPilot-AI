@@ -1,5 +1,5 @@
-import { workspaceRole } from "@instasdr/db";
-import { invitationUpdate } from "@instasdr/db";
+import { workspaceRole } from "@reachpilot-ai/db";
+import { invitationUpdate } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const inviteUserToWorkspace = z.object({

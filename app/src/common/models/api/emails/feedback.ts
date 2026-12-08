@@ -1,4 +1,4 @@
-import { emailWithQualityScore } from "@instasdr/db";
+import { emailWithQualityScore } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const emailFeedbackBody = z.object({

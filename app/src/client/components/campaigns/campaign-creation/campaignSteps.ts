@@ -1,4 +1,4 @@
-import { CampaignType } from "@instasdr/db";
+import { CampaignType } from "@reachpilot-ai/db";
 
 const campaignSteps = {
     CAMPAIGN_NAME: {

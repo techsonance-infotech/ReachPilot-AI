@@ -8,11 +8,11 @@ import {
     ListUpdate,
     Database,
     listType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import log from "@/server/utils/log";
 import { ListRowWithCount } from "@/common/models/api/lists/relationships";
-import { json } from "@instasdr/db/src/models/common";
+import { json } from "@reachpilot-ai/db/src/models/common";
 
 type Json = Database["public"]["Tables"]["lists"]["Row"]["mapped_columns"];
 

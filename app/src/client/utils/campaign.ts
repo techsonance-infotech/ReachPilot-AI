@@ -6,7 +6,7 @@ import {
     campaignStatus,
     mailboxStatus,
     Weekday,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 // This function returns an estimate of the duration of the campaign in days
 function getCampaignDuration(

@@ -1,4 +1,4 @@
-import { workspaceSettingUpdate } from "@instasdr/db";
+import { workspaceSettingUpdate } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const updateWorkspaceSettingsBody = workspaceSettingUpdate

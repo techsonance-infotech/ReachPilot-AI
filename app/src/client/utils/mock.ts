@@ -40,7 +40,7 @@ export const mockLinkedInResponse = {
                 WHDuration: 0,
             },
             _id: "67de86a1ef69f234dd735199",
-            campaignName: "Campaign for InstaSDR - LinkedIn outreach",
+            campaignName: "Campaign for ReachPilot-AI - LinkedIn outreach",
             userId: "67de8033ef69f234dd73514c",
             clientId: "08f9dabc-ca5b-4a27-8807-92997a1467c1",
             liEmail: "tagline_infotech@gmail.com",

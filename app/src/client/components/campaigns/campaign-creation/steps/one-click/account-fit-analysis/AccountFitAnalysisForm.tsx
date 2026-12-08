@@ -2,7 +2,7 @@
 
 import { Form, FormikProps, FormikProvider } from "formik";
 import { z } from "zod";
-import { companySizes } from "@instasdr/db";
+import { companySizes } from "@reachpilot-ai/db";
 import { MultiSelect } from "@/client/components/forms/components/MultiSelect";
 import { IntentSignalsCard } from "./IntentSignalsCard";
 import { Button } from "@/client/components/ui/button";

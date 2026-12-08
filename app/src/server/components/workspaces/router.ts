@@ -1,4 +1,4 @@
-import { workspaceInsert } from "@instasdr/db";
+import { workspaceInsert } from "@reachpilot-ai/db";
 import { route } from "@/server/utils/routes";
 import * as controller from "./controller";
 import * as db from "./database";

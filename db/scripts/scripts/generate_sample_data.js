@@ -30,17 +30,17 @@ const _hashPassword = async (password) => {
 // Sample company details for different users
 const sampleCompanyDetails = {
     "free_tier@test.com": {
-        company_name: "InstaSDR",
+        company_name: "ReachPilot-AI",
         company_website: "https://instasdr.ai",
         company_overview:
             "AI-powered sales development platform that automates outbound sales while maintaining a personal touch.",
         use_in_campaigns: true,
         company_description:
-            "InstaSDR is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, InstaSDR enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
+            "ReachPilot-AI is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, ReachPilot-AI enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
         offerings:
             "AI sales development platform, automated email campaigns, buyer persona generation, sales intelligence tools, CRM integration.",
         competitive_advantage:
-            "InstaSDR's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
+            "ReachPilot-AI's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
         competitors: ["Apollo.io", "Outreach.io", "SalesLoft", "Reply.io"],
         buyers: [
             "VP of Sales",
@@ -2329,7 +2329,7 @@ async function generateSampleData(generateCampaigns = false) {
                                     null, // embed_url
                                     "Learn More", // call_to_action_text
                                     "https://example.com", // call_to_action_url
-                                    "InstaSDR", // logo_text
+                                    "ReachPilot-AI", // logo_text
                                     "This is a hero subtitle", // hero_subtitle
                                     "https://example.com/videos/hero-video.mp4", // hero_video_url
                                 ],

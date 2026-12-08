@@ -4,7 +4,7 @@ import {
   CampaignCreationContextType,
   useCampaignCreationContext,
 } from "@/client/components/campaigns/campaign-creation/CampaignCreationContext";
-import { campaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
 import { VideoStep } from "@/client/components/campaigns/campaign-creation/steps/one-click/video/VideoStep";
 // import { AccountFitAnalysisStep } from "@/client/components/campaigns/campaign-creation/steps/one-click/account-fit-analysis/AccountFitAnalysisStep";
 import { URLStep } from "@/client/components/campaigns/campaign-creation/steps/shared/url/URLStep";
@@ -23,10 +23,10 @@ import { ResponseHandlingStep } from "./steps/response-handling/ResponseHandling
 import { LinkedInSequenceStep } from "./steps/linkedin/LinkedInSequenceStep";
 import { EmailQAStep } from "./steps/one-click/email-qa/EmailQAStep";
 import { EventLeadsCampaignCreationStep } from "./steps/event/EventLeadsCampaignCreationStep";
-import { CampaignType } from "@instasdr/db/src/types/knex";
+import { CampaignType } from "@reachpilot-ai/db/src/types/knex";
 import { LinkedInCampaignCreationStep } from "./steps/linkedin/LinkedInCampaignCreationStep";
 import { LinkedInIntentCreationStep } from "./steps/linkedin/LinkedInIntentCreationStep";
-import { isIntentCampaign, isLinkedInCampaignType } from "@instasdr/db";
+import { isIntentCampaign, isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 type CampaignCreationProps = {
   campaignId: string;

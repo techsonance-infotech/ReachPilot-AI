@@ -121,7 +121,7 @@ export function LinkedInCampaignOfferForm({
                     : "text-zinc-400"
                 }`}
                 disabled={isViewOnly}>
-                <Mail className="mr-1.5 inline h-4 w-4 text-emerald-500" />
+                <Mail className="mr-1.5 inline h-4 w-4 text-blue-500" />
                 Unique per message
               </button>
             </div>
@@ -178,7 +178,7 @@ export function LinkedInCampaignOfferForm({
                         <Mail
                           className={`mr-2 h-3.5 w-3.5 ${
                             values.currentOfferIndex === index
-                              ? "text-emerald-500"
+                              ? "text-blue-500"
                               : "text-zinc-500"
                           }`}
                         />
@@ -198,7 +198,7 @@ export function LinkedInCampaignOfferForm({
                       <div className="border-b border-zinc-800/60 bg-gradient-to-r from-[#141419] to-[#0a0a0e] p-5">
                         <div className="flex items-center space-x-4">
                           <div className="rounded-lg bg-gradient-to-br from-zinc-800 to-zinc-700 p-2.5 shadow-inner shadow-black/20">
-                            <MessageSquare className="h-5 w-5 text-emerald-500" />
+                            <MessageSquare className="h-5 w-5 text-blue-500" />
                           </div>
                           <div>
                             <h2 className="text-lg font-medium tracking-tight text-white">
@@ -214,7 +214,7 @@ export function LinkedInCampaignOfferForm({
                         <Textarea
                           label="Campaign Details"
                           name={`offer.${currentOfferIndex}.details`}
-                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-emerald-400/60 focus:ring-emerald-400/30"
+                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-blue-400/60 focus:ring-blue-400/30"
                           placeholder="Describe your campaign and why leads should care about your product or service..."
                           disabled={isViewOnly}
                         />
@@ -222,12 +222,12 @@ export function LinkedInCampaignOfferForm({
                         <Textarea
                           label="Key Benefits"
                           name={`offer.${currentOfferIndex}.benefits`}
-                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-emerald-400/60 focus:ring-emerald-400/30"
+                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-blue-400/60 focus:ring-blue-400/30"
                           placeholder="List the key benefits your solution provides..."
                           subLabel={
                             <div className="mt-2 flex items-start">
                               <div className="mr-2 mt-0.5 flex-shrink-0">
-                                <ThumbsUp className="h-4 w-4 text-emerald-500" />
+                                <ThumbsUp className="h-4 w-4 text-blue-500" />
                               </div>
                               <p className="text-xs text-zinc-400">
                                 Focus on how your solution solves customer
@@ -241,12 +241,12 @@ export function LinkedInCampaignOfferForm({
                         <Textarea
                           label="Social Proof"
                           name={`offer.${currentOfferIndex}.social_proof`}
-                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-emerald-400/60 focus:ring-emerald-400/30"
+                          className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-blue-400/60 focus:ring-blue-400/30"
                           placeholder="Add social proof such as customer testimonials or case studies..."
                           subLabel={
                             <div className="mt-2 flex items-start">
                               <div className="mr-2 mt-0.5 flex-shrink-0">
-                                <Award className="h-4 w-4 text-emerald-500" />
+                                <Award className="h-4 w-4 text-blue-500" />
                               </div>
                               <p className="text-xs text-zinc-400">
                                 Include customer testimonials, case studies, or
@@ -263,7 +263,7 @@ export function LinkedInCampaignOfferForm({
                       <div className="border-b border-zinc-800/60 bg-gradient-to-r from-[#141419] to-[#0a0a0e] p-5">
                         <div className="flex items-center space-x-4">
                           <div className="rounded-lg bg-gradient-to-br from-zinc-800 to-zinc-700 p-2.5 shadow-inner shadow-black/20">
-                            <ExternalLink className="h-5 w-5 text-emerald-500" />
+                            <ExternalLink className="h-5 w-5 text-blue-500" />
                           </div>
                           <div>
                             <h2 className="text-lg font-medium tracking-tight text-white">
@@ -321,7 +321,7 @@ export function LinkedInCampaignOfferForm({
                             ) : (
                               <div className="mt-5 border-t border-zinc-800/60 pt-4">
                                 <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                  <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                  <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                   <p className="text-xs text-zinc-400">
                                     You're using individual offers for each
                                     message. Please add CTA details for each
@@ -335,7 +335,7 @@ export function LinkedInCampaignOfferForm({
 
                             <div className="mt-2 flex items-start">
                               <div className="mr-2 mt-0.5 flex-shrink-0">
-                                <Info className="h-4 w-4 text-emerald-500" />
+                                <Info className="h-4 w-4 text-blue-500" />
                               </div>
                               <p className="text-xs text-zinc-400">
                                 {values.isSameOfferForAllMessages

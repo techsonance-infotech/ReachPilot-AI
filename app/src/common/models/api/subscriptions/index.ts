@@ -1,4 +1,4 @@
-import { subscriptionRowWithRelationships } from "@instasdr/db";
+import { subscriptionRowWithRelationships } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 const PlanSchema = z.object({

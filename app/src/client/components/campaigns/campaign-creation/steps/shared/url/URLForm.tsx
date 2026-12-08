@@ -293,7 +293,7 @@ const getLinkedInConfiguration = (campaignType?: string) => {
       placeholder:
         "https://www.linkedin.com/search/results/people/?keywords=...",
       icon: <Linkedin className="h-4 w-4" />,
-      headerIcon: <Linkedin className="h-4 w-4 text-green-500" />,
+      headerIcon: <Linkedin className="h-4 w-4 text-blue-500" />,
       fieldName: "linkedin_search_url",
       instructionsTitle: "How to get your LinkedIn search URL:",
       instructions: [
@@ -311,7 +311,7 @@ const getLinkedInConfiguration = (campaignType?: string) => {
       icon: <Crown className="h-4 w-4 text-yellow-500" />,
       headerIcon: (
         <div className="flex items-center gap-1">
-          <Linkedin className="h-4 w-4 text-green-600" />
+          <Linkedin className="h-4 w-4 text-blue-600" />
         </div>
       ),
       fieldName: "linkedin_sales_navigator_url",
@@ -329,7 +329,7 @@ const getLinkedInConfiguration = (campaignType?: string) => {
       title: "LinkedIn Post URL",
       placeholder: "https://www.linkedin.com/posts/username_post-id...",
       icon: <MessageSquare className="h-4 w-4" />,
-      headerIcon: <MessageSquare className="h-4 w-4 text-green-500" />,
+      headerIcon: <MessageSquare className="h-4 w-4 text-blue-500" />,
       fieldName: "linkedin_post_url",
       instructionsTitle: "How to get your LinkedIn post URL:",
       instructions: [
@@ -378,9 +378,9 @@ export const CustomRadioButton = ({
 }) => {
   return (
     <div
-      className="relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-2 border-[#00a65a]"
+      className="relative flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-2 border-[#3b82f6]"
       onClick={disabled ? undefined : onChange}>
-      {checked && <div className="h-4 w-4 rounded-full bg-[#00a65a]"></div>}
+      {checked && <div className="h-4 w-4 rounded-full bg-[#3b82f6]"></div>}
       <input
         type="radio"
         id={id}
@@ -641,7 +641,7 @@ export function URLForm({
                 isLinkedInCampaign || isCSVUploadCampaign ? (
                   <>
                     <div className="flex items-center gap-4">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-emerald-500/30 bg-gradient-to-br from-emerald-500/20 to-emerald-600/30 text-lg font-bold text-emerald-400 shadow-lg shadow-emerald-500/10">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-blue-500/30 bg-gradient-to-br from-blue-500/20 to-blue-600/30 text-lg font-bold text-blue-400 shadow-lg shadow-blue-500/10">
                         1
                       </div>
                       <div className="flex-1">
@@ -1020,7 +1020,7 @@ export function URLForm({
                       {/* Step 2 Header with improved design */}
                       <div className="">
                         <div className="mb-6 flex items-center gap-4 border-b border-zinc-700 py-3">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-emerald-500/30 bg-gradient-to-br from-emerald-500/20 to-emerald-600/30 text-lg font-bold text-emerald-400 shadow-lg shadow-emerald-500/10">
+                          <div className="flex h-8 w-8 items-center justify-center rounded-full border border-blue-500/30 bg-gradient-to-br from-blue-500/20 to-blue-600/30 text-lg font-bold text-blue-400 shadow-lg shadow-blue-500/10">
                             2
                           </div>
                           <div className="flex-1">
@@ -1038,8 +1038,8 @@ export function URLForm({
                             {/* Upload/connect button */}
                             <div className="mb-4 flex items-center justify-between">
                               <div className="flex items-center gap-3">
-                                <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-2">
-                                  <Users className="h-4 w-4 text-emerald-400" />
+                                <div className="rounded-lg border border-blue-500/20 bg-blue-500/10 p-2">
+                                  <Users className="h-4 w-4 text-blue-400" />
                                 </div>
                                 <span className="text-base font-medium text-zinc-200">
                                   Select the list with LinkedIn profile URLs
@@ -1054,7 +1054,7 @@ export function URLForm({
                                         csvType="linkedIn"
                                         variant="link"
                                         type="button"
-                                        className="inline-flex h-auto items-center p-0 text-sm text-emerald-400 underline transition-colors hover:text-emerald-300"
+                                        className="inline-flex h-auto items-center p-0 text-sm text-blue-400 underline transition-colors hover:text-blue-300"
                                         size="sm"
                                         onListCreation={async (
                                           listId: string,
@@ -1077,7 +1077,7 @@ export function URLForm({
                                     return (
                                       <a
                                         href="/settings/salesforce"
-                                        className="inline-flex items-center text-sm text-emerald-400 underline transition-colors hover:text-emerald-300">
+                                        className="inline-flex items-center text-sm text-blue-400 underline transition-colors hover:text-blue-300">
                                         <PlusCircle className="mr-1 h-3 w-3" />
                                         Click here to connect Salesforce
                                       </a>
@@ -1086,7 +1086,7 @@ export function URLForm({
                                     return (
                                       <a
                                         href="/settings/hubspot"
-                                        className="inline-flex items-center text-sm text-emerald-400 underline transition-colors hover:text-emerald-300">
+                                        className="inline-flex items-center text-sm text-blue-400 underline transition-colors hover:text-blue-300">
                                         <PlusCircle className="mr-1 h-3 w-3" />
                                         Click here to connect Hubspot
                                       </a>
@@ -1120,7 +1120,7 @@ export function URLForm({
                                     }}
                                     value={field.value}>
                                     <SelectTrigger
-                                      className={`border border-zinc-600 bg-zinc-800/80 text-white transition-all duration-200 hover:border-emerald-400/50 hover:bg-zinc-800 ${selectedSource === "Hubspot" ? "bg-gradient-to-br from-orange-900/80 to-orange-800/40 ring-orange-400/30" : selectedSource === "Salesforce" ? "bg-gradient-to-br from-blue-900/80 to-blue-800/40 ring-blue-400/30" : "bg-gradient-to-br from-zinc-800/80 to-zinc-900/90 ring-white/20"}`}>
+                                      className={`border border-zinc-600 bg-zinc-800/80 text-white transition-all duration-200 hover:border-blue-400/50 hover:bg-zinc-800 ${selectedSource === "Hubspot" ? "bg-gradient-to-br from-orange-900/80 to-orange-800/40 ring-orange-400/30" : selectedSource === "Salesforce" ? "bg-gradient-to-br from-blue-900/80 to-blue-800/40 ring-blue-400/30" : "bg-gradient-to-br from-zinc-800/80 to-zinc-900/90 ring-white/20"}`}>
                                       <SelectValue placeholder="Select a lead list" />
                                     </SelectTrigger>
                                     <SelectContent>
@@ -1152,7 +1152,7 @@ export function URLForm({
                                       <UploadCSVButton
                                         csvType="linkedIn"
                                         type="button"
-                                        className="mt-2 rounded-lg bg-emerald-600 px-6 py-2 text-white transition-colors hover:bg-emerald-700"
+                                        className="mt-2 rounded-lg bg-blue-600 px-6 py-2 text-white transition-colors hover:bg-blue-700"
                                         size="sm"
                                         onListCreation={async (
                                           listId: string,
@@ -1174,7 +1174,7 @@ export function URLForm({
                                     {selectedSource === "Salesforce" && (
                                       <a
                                         href="/settings/salesforce"
-                                        className="inline-flex items-center text-sm text-emerald-400 underline transition-colors hover:text-emerald-300">
+                                        className="inline-flex items-center text-sm text-blue-400 underline transition-colors hover:text-blue-300">
                                         <PlusCircle className="mr-1 h-3 w-3" />
                                         Connect Salesforce
                                       </a>
@@ -1182,7 +1182,7 @@ export function URLForm({
                                     {selectedSource === "Hubspot" && (
                                       <a
                                         href="/settings/hubspot"
-                                        className="inline-flex items-center text-sm text-emerald-400 underline transition-colors hover:text-emerald-300">
+                                        className="inline-flex items-center text-sm text-blue-400 underline transition-colors hover:text-blue-300">
                                         <PlusCircle className="mr-1 h-3 w-3" />
                                         Connect Hubspot
                                       </a>
@@ -1198,7 +1198,7 @@ export function URLForm({
                         {!isCSVUploadCampaign && (
                           <div className="rounded-xl border border-zinc-700/50 bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 p-6 backdrop-blur-sm">
                             <div className="mb-6 flex items-center gap-3">
-                              <div className="rounded-lg border border-green-500/20 bg-green-500/10 p-3">
+                              <div className="rounded-lg border border-blue-500/20 bg-blue-500/10 p-3">
                                 {linkedInConfiguration.headerIcon}
                               </div>
                               <div>
@@ -1363,7 +1363,7 @@ export function URLForm({
 
             <div className="mt-10 flex w-full justify-center">
               <Button
-                className="w-[80%] border border-[#00724c] bg-[#006239] text-white shadow-[0_8px_20px_rgba(0,0,0,0.4)] hover:bg-[#005c33] hover:shadow-[0_10px_25px_rgba(0,0,0,0.5)]"
+                className="w-[80%] border border-[#3b82f6] bg-[#2563eb] text-white shadow-[0_8px_20px_rgba(0,0,0,0.4)] hover:bg-[#1d4ed8] hover:shadow-[0_10px_25px_rgba(0,0,0,0.5)]"
                 size="lg"
                 type="submit"
                 disabled={

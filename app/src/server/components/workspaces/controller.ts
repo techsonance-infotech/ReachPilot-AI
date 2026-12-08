@@ -22,7 +22,7 @@ import {
     WorkspaceRow,
     WorkspaceUserInsert,
     WorkspaceUserRowWithRelationships,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import log from "@/server/utils/log";
 import { User } from "@supabase/supabase-js";
 import { ApiError } from "@/common/models/api/ApiError";
@@ -122,7 +122,7 @@ To accept and join this workspace, please do the following:
             
             <p>To accept and join this workspace, please do the following:</p>
             <ol>
-                <li>Create your InstaSDR account at: <a href="${registerUrl}">${registerUrl}</a></li>
+                <li>Create your ReachPilot-AI account at: <a href="${registerUrl}">${registerUrl}</a></li>
                 <li>Once you've created your account, sign into the app at: <a href="${signinUrl}">${signinUrl}</a></li>
                 <li>Once you're signed into the app, click on the "Workspace menu" in the top-left corner (1)</li>
                 <li>Click the "Join Other's Workspace" button (2)</li>
@@ -349,7 +349,7 @@ export async function addUserToWorkspaceByInvite(
         throw new ApiError({
             status: 400,
             message:
-                "Invalid invitation code. Have you used the correct email to register to InstaSDR? Please ask the workspace owner to invite you again and use the new code.",
+                "Invalid invitation code. Have you used the correct email to register to ReachPilot-AI? Please ask the workspace owner to invite you again and use the new code.",
         });
     }
 

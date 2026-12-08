@@ -12,7 +12,7 @@ import {
     CampaignOrganizationRow,
     SuppressionSettingsRow,
     StopSequenceForLeadsRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 export async function getExcludedLeads(
     campaign: CampaignRow,

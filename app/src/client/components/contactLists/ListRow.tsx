@@ -1,4 +1,4 @@
-import { ListRow as ListRowSchema } from "@instasdr/db";
+import { ListRow as ListRowSchema } from "@reachpilot-ai/db";
 import { EnvelopeIcon } from "@heroicons/react/24/solid";
 import { useParams, useRouter } from "next/navigation";
 import React from "react";

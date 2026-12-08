@@ -1,7 +1,7 @@
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
 import { queryClient } from "@/client/components/LayoutClient";
 import apiClient from "@/client/services/api";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import type { LeadwarmEmail } from "@/server/services/leadwarm/types";
 import { useMutation } from "@tanstack/react-query";
 

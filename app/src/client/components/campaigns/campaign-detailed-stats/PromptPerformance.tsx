@@ -23,7 +23,7 @@ import { useQuery } from "@tanstack/react-query";
 import { campaignApi } from "@/client/api/query-keys/campaign";
 import { useRouter } from "next/navigation";
 import { isVideoCampaign } from "@/client/utils/campaign";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 interface PromptAnalytics {
   promptId: string;
@@ -180,7 +180,7 @@ const createColumns = (
         onClick={() =>
           onMetricClick(row.original.promptId, "positive", campaignId)
         }
-        className="inline-flex cursor-pointer items-center justify-center rounded-full border border-green-500/30 bg-green-500/20 px-3 py-1 text-sm font-medium text-green-400 transition-colors hover:bg-green-500/30">
+        className="inline-flex cursor-pointer items-center justify-center rounded-full border border-blue-500/30 bg-blue-500/20 px-3 py-1 text-sm font-medium text-blue-400 transition-colors hover:bg-blue-500/30">
         {row.getValue("positiveReplies")}
       </button>
     ),
@@ -287,7 +287,7 @@ const StatCard = ({
   onClick?: () => void;
 }) => {
   const colorClasses = {
-    green: "text-green-400",
+    green: "text-blue-400",
     red: "text-red-400",
     amber: "text-amber-400",
   };
@@ -551,11 +551,11 @@ export const PromptPerformance = ({
 
         {/* Summary Cards Row */}
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-lg border border-zinc-700 bg-gradient-to-r from-green-500/10 to-green-600/10 p-4">
+          <div className="rounded-lg border border-zinc-700 bg-gradient-to-r from-blue-500/10 to-blue-600/10 p-4">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm text-zinc-400">Best Performing</p>
-                <p className="text-lg font-semibold text-green-400">
+                <p className="text-lg font-semibold text-blue-400">
                   {(() => {
                     if (prompts.length === 0) {
                       return "N/A";
@@ -588,8 +588,8 @@ export const PromptPerformance = ({
                   })()}
                 </p>
               </div>
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500/20">
-                <span className="text-sm text-green-400">🏆</span>
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-500/20">
+                <span className="text-sm text-blue-400">🏆</span>
               </div>
             </div>
           </div>

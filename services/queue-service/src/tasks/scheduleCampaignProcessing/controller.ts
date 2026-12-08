@@ -40,7 +40,7 @@ import {
     campaignType,
     contactNextAction,
     isLinkedInCampaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "dayjs";
 import config from "@/config";
 import pg from "@/services/db";

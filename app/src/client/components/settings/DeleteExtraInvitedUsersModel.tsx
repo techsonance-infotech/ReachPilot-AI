@@ -7,7 +7,7 @@ import {
   DialogTrigger,
 } from "@/client/components/ui/dialog";
 import { X } from "lucide-react";
-import { WorkspaceRow, WorkspaceUserRowWithRelationships } from "@instasdr/db";
+import { WorkspaceRow, WorkspaceUserRowWithRelationships } from "@reachpilot-ai/db";
 // import OutlineButton from "../common/OutlineButton";
 import { userHasHigherRoleThan } from "@/common/utils/workspaces/roles";
 import toast from "react-hot-toast";
@@ -164,7 +164,7 @@ const DeleteExtraInvitedUsersModel = ({
                                 </button>
 
                                 <button
-                                  className="flex items-center rounded-md bg-[#006239] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#00733e]"
+                                  className="flex items-center rounded-md bg-[#2563eb] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
                                   disabled={isPending}
                                   onClick={() =>
                                     handleRemoveMemberAccess(workspaceUser)

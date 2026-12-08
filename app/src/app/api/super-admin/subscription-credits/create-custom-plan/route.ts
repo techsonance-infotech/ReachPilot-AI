@@ -6,7 +6,7 @@ import { z } from "zod";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import * as db from "@/server/components/subscriptions/database";
 import { getSubscriptionCredits } from "@/server/components/subscription-usage/controller";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 
 const createCustomPlanSchema = z.object({
     subscriptionId: z.string().min(1, "Subscription ID is required"),

@@ -178,10 +178,10 @@ export function AccountInfoMissingModal({
                         transition={{ duration: 2, repeat: Infinity }}
                         style={{
                           background:
-                            "radial-gradient(circle, #00a15e 0%, transparent 70%)",
+                            "radial-gradient(circle, #3b82f6 0%, transparent 70%)",
                         }}
                       />
-                      <CheckCircle className="relative z-10 h-5 w-5 text-[#00d678] drop-shadow-[0_0_8px_rgba(0,214,120,0.8)]" />
+                      <CheckCircle className="relative z-10 h-5 w-5 text-[#3b82f6] drop-shadow-[0_0_8px_rgba(59, 130, 246,0.8)]" />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -221,7 +221,7 @@ export function AccountInfoMissingModal({
 
                   {step.isCompleted && (
                     <div className="mt-2 flex items-center text-xs text-zinc-400">
-                      <CheckCircle className="mr-1.5 h-3 w-3 text-[#00d678]" />{" "}
+                      <CheckCircle className="mr-1.5 h-3 w-3 text-[#3b82f6]" />{" "}
                       Completed
                     </div>
                   )}
@@ -234,7 +234,7 @@ export function AccountInfoMissingModal({
           <div className="relative px-6 pb-6 pt-2">
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
               <motion.div
-                className="h-full bg-[#00d678]"
+                className="h-full bg-[#3b82f6]"
                 initial={{ width: 0 }}
                 animate={{ width: `${progressPercentage}%` }}
                 transition={{ duration: 1, delay: 0.5 }}

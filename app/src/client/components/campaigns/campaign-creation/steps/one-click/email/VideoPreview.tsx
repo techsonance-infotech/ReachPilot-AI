@@ -1,5 +1,5 @@
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
-import { videoJobStatus } from "@instasdr/db";
+import { videoJobStatus } from "@reachpilot-ai/db";
 import { Video } from "@/client/types/video";
 import Link from "next/link";
 

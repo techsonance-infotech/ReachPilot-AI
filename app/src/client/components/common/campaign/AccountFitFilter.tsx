@@ -7,7 +7,7 @@ import { Badge as _Badge } from "../../ui/badge";
 import { useFormikContext } from "formik";
 import { BuyerPersonasFormSchema } from "@/client/components/campaigns/campaign-creation/steps/shared/buyer-personas/BuyerPersonasForm";
 import { useCampaignCreationContext } from "@/client/components/campaigns/campaign-creation/CampaignCreationContext";
-import { companySizes } from "@instasdr/db";
+import { companySizes } from "@reachpilot-ai/db";
 import { useEffect } from "react";
 
 export function AccountFitFilter() {
@@ -50,7 +50,7 @@ export function AccountFitFilter() {
 
   return (
     <div className="border-b border-zinc-800 bg-zinc-900/50 p-4">
-      <h4 className="mb-2 text-xs font-medium text-emerald-400">
+      <h4 className="mb-2 text-xs font-medium text-blue-400">
         Account Search is enabled and so we will search for leads in the account
         search criteria.
       </h4>

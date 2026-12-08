@@ -1,5 +1,5 @@
 import { ApiError } from "@/common/models/api/ApiError";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import * as db from "./database";
 import { CreateCustomDomainBody } from "@/common/models/api/custom-domains/crud";
 

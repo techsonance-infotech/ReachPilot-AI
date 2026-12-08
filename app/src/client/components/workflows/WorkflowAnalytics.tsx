@@ -218,7 +218,7 @@ export function WorkflowAnalytics({
                     className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       {activity.type === "enrollment" && (
-                        <Users className="h-4 w-4 text-green-500" />
+                        <Users className="h-4 w-4 text-blue-500" />
                       )}
                       {activity.type === "completion" && (
                         <Target className="h-4 w-4 text-blue-500" />
@@ -254,14 +254,14 @@ export function WorkflowAnalytics({
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Enrollment Rate</span>
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4 text-green-500" />
+                    <TrendingUp className="h-4 w-4 text-blue-500" />
                     <span className="text-sm font-medium">+15%</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-sm">Completion Rate</span>
                   <div className="flex items-center gap-2">
-                    <TrendingUp className="h-4 w-4 text-green-500" />
+                    <TrendingUp className="h-4 w-4 text-blue-500" />
                     <span className="text-sm font-medium">+8%</span>
                   </div>
                 </div>
@@ -272,8 +272,8 @@ export function WorkflowAnalytics({
                     <span className="text-sm font-medium">+5%</span>
                   </div>
                 </div>
-                <div className="mt-4 rounded-lg bg-green-50 p-3">
-                  <p className="text-sm text-green-700">
+                <div className="mt-4 rounded-lg bg-blue-50 p-3">
+                  <p className="text-sm text-blue-700">
                     <strong>Good performance!</strong> This workflow is
                     performing above average with a {analytics.conversionRate}%
                     conversion rate.

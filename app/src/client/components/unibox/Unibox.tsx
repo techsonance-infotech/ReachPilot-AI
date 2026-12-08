@@ -19,7 +19,7 @@ import { ChevronDownIcon, FunnelIcon } from "@heroicons/react/24/outline";
 import { campaignApi } from "@/client/api/query-keys/campaign";
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
 import apiClient from "@/client/services/api";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 import { IconType } from "react-icons";
 import emailListStyles from "./emailList.module.css";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -85,9 +85,9 @@ type LinkedInSentimentSelectOption = {
 
 export const emailSentimentSelectOptions: EmailSentimentSelectOption[] = [
   { value: "Sent", label: "Sent", dotColor: "#5B8BD0" },
-  { value: "Replied", label: "Replied", dotColor: "#6DBF6D" },
+  { value: "Replied", label: "Replied", dotColor: "#60a5fa" },
   { value: "Opened", label: "Opened", dotColor: "#7F5AD5" },
-  { value: "Clicked", label: "Clicked", dotColor: "#37A169" },
+  { value: "Clicked", label: "Clicked", dotColor: "#3b82f6" },
   {
     value: "Out of office",
     label: "Out of office",
@@ -95,7 +95,7 @@ export const emailSentimentSelectOptions: EmailSentimentSelectOption[] = [
   },
   { value: "Unsubscribed", label: "Unsubscribed", dotColor: "#F56565" },
   { value: "Scheduled", label: "Scheduled", dotColor: "#A78BFA" },
-  { value: "Positive", label: "Positive", dotColor: "#6DBF6D" },
+  { value: "Positive", label: "Positive", dotColor: "#60a5fa" },
   { value: "Question", label: "Question", dotColor: "#7F5AD5" },
   { value: "Neutral", label: "Neutral", dotColor: "#8B8290" },
   { value: "Negative", label: "Negative", dotColor: "#F687B3" },
@@ -121,20 +121,20 @@ export const linkedInSentimentSelectOptions: LinkedInSentimentSelectOption[] = [
   { value: "Sent", label: "Sent", dotColor: "#5B8BD0" },
   { value: "Waiting", label: "Waiting", dotColor: "#F6AD55" },
   // { value: "Connect-sent", label: "Connect-sent", dotColor: "#7F5AD5" },
-  { value: "1st-follow-up", label: "1st Follow-up", dotColor: "#37A169" },
+  { value: "1st-follow-up", label: "1st Follow-up", dotColor: "#3b82f6" },
   { value: "2nd-follow-up", label: "2nd Follow-up", dotColor: "#A78BFA" },
   { value: "3rd-follow-up", label: "3rd Follow-up", dotColor: "#F56565" },
-  { value: "4th-follow-up", label: "4th Follow-up", dotColor: "#25f5df" },
+  { value: "4th-follow-up", label: "4th Follow-up", dotColor: "#60a5fa" },
   // { value: "Open-profile", label: "Open-profile", dotColor: "#5B8BD0" },
   // { value: "InMail-sent", label: "InMail-sent", dotColor: "#5B8BD0" },
-  // { value: "Connected", label: "Connected", dotColor: "#6DBF6D" },
-  { value: "Replied", label: "Replied", dotColor: "#6DBF6D" },
+  // { value: "Connected", label: "Connected", dotColor: "#60a5fa" },
+  { value: "Replied", label: "Replied", dotColor: "#60a5fa" },
   // {
   //   value: "Connect-w/o Message",
   //   label: "Connect-w/o Message",
-  //   dotColor: "#c4fb5e",
+  //   dotColor: "#93c5fd",
   // },
-  { value: "Positive", label: "Positive", dotColor: "#6DBF6D" },
+  { value: "Positive", label: "Positive", dotColor: "#60a5fa" },
   { value: "Negative", label: "Negative", dotColor: "#F687B3" },
   { value: "Neutral", label: "Neutral", dotColor: "#8B8290" },
   { value: "Not-replied", label: "Not-replied", dotColor: "#F56565" },

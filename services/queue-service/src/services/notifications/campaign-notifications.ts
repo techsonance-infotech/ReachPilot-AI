@@ -1,6 +1,6 @@
 import logger from "@/utils/log";
 import { sendEmail } from "../mailgun";
-import { CampaignRow, CreditType, WorkspaceRow } from "@instasdr/db";
+import { CampaignRow, CreditType, WorkspaceRow } from "@reachpilot-ai/db";
 import { getCreditTypeName } from "@/components/subscriptions/database";
 
 /**

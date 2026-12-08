@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { CompanyDetailRow } from "@instasdr/db";
+import { CompanyDetailRow } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const companyDetailApi = createQueryKeys("companyDetails", {

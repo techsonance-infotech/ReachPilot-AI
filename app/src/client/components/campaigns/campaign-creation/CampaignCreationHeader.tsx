@@ -5,7 +5,7 @@ import {
 } from "@/client/components/common/TitleHeader";
 import { Badge } from "@/client/components/ui/badge";
 import { cn } from "@/client/utils/cn";
-import { campaignStatus, CampaignStatus } from "@instasdr/db";
+import { campaignStatus, CampaignStatus } from "@reachpilot-ai/db";
 import { Activity, CircleDot, Lock } from "lucide-react";
 
 export type CampaignCreationHeaderProps = TitleHeaderProps;
@@ -49,7 +49,7 @@ export function CampaignCreationHeader({
 function getStatusColor(status: CampaignStatus) {
   switch (status) {
     case campaignStatus.Values.Running:
-      return "bg-green-500/10 text-green-400 border-green-500/20 shadow-[0_0_15px_rgba(34,197,94,0.15)]";
+      return "bg-blue-500/10 text-blue-400 border-blue-500/20 shadow-[0_0_15px_rgba(59, 130, 246,0.15)]";
     case campaignStatus.Values.Draft:
       return "bg-yellow-500/10 text-yellow-400 border-yellow-500/20 shadow-[0_0_15px_rgba(234,179,8,0.15)]";
     default:

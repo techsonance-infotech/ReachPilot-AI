@@ -7,7 +7,7 @@ import {
     createSupabaseServiceClient,
 } from "@/server/services/supabase";
 import { ApiError } from "@/common/models/api/ApiError";
-import { WorkspaceRole, WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRole, WorkspaceRow } from "@reachpilot-ai/db";
 import { verifyApiKey } from "@/server/middleware/auth";
 import { isSuperAdmin } from "@/server/utils/super-admin";
 

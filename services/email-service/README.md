@@ -1,4 +1,4 @@
-### InstaSDR Email client
+### ReachPilot-AI Email client
 
 -   syncs emails from mailboxes
 

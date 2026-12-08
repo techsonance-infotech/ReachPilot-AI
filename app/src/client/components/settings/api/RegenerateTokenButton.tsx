@@ -1,7 +1,7 @@
 import { useRegenerateApiToken } from "@/client/api/mutations/api-token";
 import { apiTokenApi } from "@/client/api/query-keys/apiToken";
 import { useUser } from "@/client/hooks/useUser";
-import { ApiTokenRow } from "@instasdr/db";
+import { ApiTokenRow } from "@reachpilot-ai/db";
 import { useQueryClient } from "@tanstack/react-query";
 import { Loader2, RefreshCw } from "lucide-react";
 import toast from "react-hot-toast";

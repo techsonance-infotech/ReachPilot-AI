@@ -64,7 +64,7 @@ export function SellerPersonaInfoCard({ sellerPersona }: Props) {
             label="Responsibilities"
             items={sellerPersona.responsibilities ?? []}
             icon={Check}
-            iconColor="text-green-500"
+            iconColor="text-blue-500"
           />
         )}
 

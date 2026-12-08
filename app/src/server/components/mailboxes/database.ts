@@ -3,7 +3,7 @@ import {
     MailboxUpdate,
     campaignStatus,
     CampaignStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import logger from "@/server/utils/log";
 import dayjs from "@/common/utils/dayjs";

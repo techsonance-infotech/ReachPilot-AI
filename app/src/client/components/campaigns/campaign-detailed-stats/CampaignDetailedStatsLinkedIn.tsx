@@ -101,7 +101,7 @@ export const LinkedInWorkflowNode: React.FC<LinkedInWorkflowNodeProps> = ({
   const getVariantClasses = () => {
     switch (variant) {
       case "success":
-        return "border-green-500/20 bg-green-900/10";
+        return "border-blue-500/20 bg-blue-900/10";
       case "error":
         return "border-red-500/20 bg-red-900/10";
       default:
@@ -604,7 +604,7 @@ export const CampaignDetailedStatsLinkedIn = ({
         </div>
         <div className="w-64">
           <LinkedInWorkflowNode
-            icon={<Smile className="h-5 w-5 text-green-400" />}
+            icon={<Smile className="h-5 w-5 text-blue-400" />}
             title="Warm Responses"
             value={(() => {
               const hasAnyMessages = workflowTypes?.some(

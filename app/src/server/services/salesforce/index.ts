@@ -9,7 +9,7 @@ import {
 import { PostgrestSingleResponse } from "@supabase/supabase-js";
 import jsforce, { Connection } from "jsforce";
 import config from "@/server/config";
-import { SalesforceAuthInsert } from "@instasdr/db";
+import { SalesforceAuthInsert } from "@reachpilot-ai/db";
 
 const getErrorMessage = (e: unknown): string => {
     const message =

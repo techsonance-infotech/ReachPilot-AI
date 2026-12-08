@@ -43,7 +43,7 @@ export const NewlyCreatedToken = ({
                 className="ml-2 rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white"
                 title="Copy to clipboard">
                 {isCopied ? (
-                  <Check className="h-4 w-4 text-green-500" />
+                  <Check className="h-4 w-4 text-blue-500" />
                 ) : (
                   <Copy className="h-4 w-4" />
                 )}

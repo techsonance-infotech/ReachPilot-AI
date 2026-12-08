@@ -11,7 +11,7 @@ import {
 import { Button } from "@/client/components/ui/button";
 import { Copy, Mail, User, Building2, Calendar } from "lucide-react";
 import toast from "react-hot-toast";
-import { EmailPromptCardRow } from "@instasdr/db";
+import { EmailPromptCardRow } from "@reachpilot-ai/db";
 
 interface PromptModalProps {
   isOpen: boolean;
@@ -362,7 +362,7 @@ export const PromptModal: React.FC<PromptModalProps> = ({
                 {promptData.example_sender && (
                   <div className="space-y-2">
                     <div className="flex items-center space-x-2">
-                      <User className="h-4 w-4 text-green-400" />
+                      <User className="h-4 w-4 text-blue-400" />
                       <span className="text-sm font-medium text-zinc-300">
                         Example Sender
                       </span>

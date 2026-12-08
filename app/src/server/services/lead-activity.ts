@@ -1,6 +1,6 @@
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import log from "@/server/utils/log";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 
 // Database result types based on actual schema
 type EmailActivityEventRow =

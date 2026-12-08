@@ -8,7 +8,7 @@ import {
     stripe,
 } from "@/server/services/stripe";
 import { route } from "@/server/utils/routes";
-import { workspaceRole } from "@instasdr/db";
+import { workspaceRole } from "@reachpilot-ai/db";
 import { getAllSubscriptionCreditProducts } from "@/server/components/subscription-credit-products/database";
 import { getActiveSubscriptionForWorkspace } from "@/server/components/subscriptions/database";
 import { ApiError } from "@/common/models/api/ApiError";

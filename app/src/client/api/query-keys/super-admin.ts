@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { WorkspaceRow, WorkspaceWithRole } from "@instasdr/db";
+import { WorkspaceRow, WorkspaceWithRole } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const superAdminApi = createQueryKeys("super-admin", {

@@ -55,7 +55,7 @@ export default function CampaignOverviewVideoPage() {
                 </strong>
                 , where we find the perfect prospects for you from our 750+
                 million lead database. And second,{" "}
-                <strong className="text-green-400">Your Own Lead Lists</strong>,
+                <strong className="text-blue-400">Your Own Lead Lists</strong>,
                 where you provide the contacts and we handle the outreach.
               </p>
 
@@ -128,7 +128,7 @@ export default function CampaignOverviewVideoPage() {
                 </div>
               </div>
 
-              <h3 className="mb-4 mt-8 text-xl font-semibold text-green-400">
+              <h3 className="mb-4 mt-8 text-xl font-semibold text-blue-400">
                 Your Own Lead List Campaigns
               </h3>
 
