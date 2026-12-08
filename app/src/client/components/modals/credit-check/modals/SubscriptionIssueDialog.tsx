@@ -24,7 +24,7 @@ export const SubscriptionIssueDialog = (
 
   const handleClose = () => {
     if (modelData?.closeDisabled) {
-      router.push("/");
+      router.push("/dashboard");
     }
     close();
   };

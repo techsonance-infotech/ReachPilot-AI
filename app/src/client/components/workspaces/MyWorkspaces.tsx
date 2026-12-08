@@ -37,7 +37,7 @@ const MyWorkspaces = ({ currentWorkspaceId }: Props) => {
     if (encodedKey) {
       window.localStorage.setItem(encodedKey, encodedYesValue);
     }
-    router.push("/");
+    router.push("/dashboard");
   };
 
   return (

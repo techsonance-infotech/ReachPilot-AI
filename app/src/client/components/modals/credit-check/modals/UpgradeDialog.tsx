@@ -24,7 +24,7 @@ export const UpgradeDialog = (
 
   const handleClose = () => {
     if (modelData?.closeDisabled) {
-      router.push("/");
+      router.push("/dashboard");
     }
     close();
   };

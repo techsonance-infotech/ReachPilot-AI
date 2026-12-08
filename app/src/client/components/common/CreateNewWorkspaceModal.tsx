@@ -77,7 +77,7 @@ const CreateNewWorkspaceModal = ({
         if (encodedKey) {
           window.localStorage.setItem(encodedKey, encodedYesValue);
         }
-        router.push("/");
+        router.push("/dashboard");
       }
     } catch (error) {
       setError((error as AxiosError).message);

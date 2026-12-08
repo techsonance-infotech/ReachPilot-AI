@@ -32,7 +32,7 @@ function Layout({ children }: LayoutProps) {
             </Text>
             <ChakraButton
               variant="outline"
-              onClick={() => router.push("/")}
+              onClick={() => router.push("/dashboard")}
               size="sm">
               <ArrowLeft className={cn("mr-2 h-4 w-4")} />
               Return to Dashboard

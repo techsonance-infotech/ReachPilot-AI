@@ -56,7 +56,7 @@ export default function SuperAdminWorkspacePicker() {
       toast.success(`Switched to workspace: ${workspaceName}`);
       setIsOpen(false);
       setSearchTerm("");
-      router.push("/");
+      router.push("/dashboard");
     } catch (_error) {
       toast.error("Failed to switch workspace");
     }

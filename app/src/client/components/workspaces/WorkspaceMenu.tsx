@@ -99,7 +99,7 @@ export function WorkspaceMenu() {
       window.localStorage.setItem(encodedKey, encodedYesValue);
     }
     setIsOpen(false);
-    router.push("/");
+    router.push("/dashboard");
   };
 
   async function onSubmitCreateWorkspace(
@@ -116,7 +116,7 @@ export function WorkspaceMenu() {
       if (encodedKey) {
         window.localStorage.setItem(encodedKey, encodedYesValue);
       }
-      router.push("/");
+      router.push("/dashboard");
     } catch (error) {
       formik.setFieldError("error", (error as AxiosError).message);
     }

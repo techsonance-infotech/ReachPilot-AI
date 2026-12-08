@@ -52,7 +52,7 @@ export function LoginRedirect() {
 
     if (isOnboardingComplete) {
       // User has completed onboarding, redirect to dashboard
-      router.push("/");
+      router.push("/dashboard");
     } else {
       // User needs to complete onboarding, redirect to company settings
       router.push("/settings/company");
