@@ -4,6 +4,7 @@ import { getSEOTags, renderSchemaTags } from "@/client/utils/seo";
 import { HeroProductPreview } from "@/client/components/marketing/HeroProductPreview";
 import { HowItWorksInteractive } from "@/client/components/marketing/HowItWorksInteractive";
 import { BentoInteractiveGrid } from "@/client/components/marketing/BentoInteractiveGrid";
+import { TrustSafeguards } from "@/client/components/marketing/TrustSafeguards";
 import { PricingSection } from "@/client/components/marketing/PricingSection";
 import { FaqAccordion } from "@/client/components/marketing/FaqAccordion";
 import { FinalCta } from "@/client/components/marketing/FinalCta";
@@ -51,6 +52,10 @@ export default function HomePage() {
                   Book a demo
                 </Link>
               </div>
+              <p className="text-xs" style={{ color: "var(--color-muted)" }}>
+                $0 Free Trial available. Supports Google OAuth, Outlook,
+                LinkedIn, HubSpot, and Salesforce.
+              </p>
             </div>
 
             <div className="lg:col-span-7">
@@ -81,6 +86,22 @@ export default function HomePage() {
         <div className="wf-container space-y-10">
           <h2>Built for email, LinkedIn, and CRM sync</h2>
           <BentoInteractiveGrid />
+        </div>
+      </section>
+
+      {/* Section 4: Verified Safeguards & Trust */}
+      <section style={{ paddingBlock: "var(--section-gap-s)" }}>
+        <div className="wf-container space-y-10">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 className="lg:col-span-6">
+              Safeguards built into every send
+            </h2>
+            <p className="wf-lead lg:col-span-6">
+              Protect your sender reputation, LinkedIn accounts, and workspace
+              data by default.
+            </p>
+          </div>
+          <TrustSafeguards />
         </div>
       </section>
 
