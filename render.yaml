@@ -9,7 +9,7 @@ services:
     runtime: docker
     dockerfilePath: ./app/Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
     healthCheckPath: /api/healthcheck
     envVars:
       - fromGroup: reachpilot-shared
@@ -84,7 +84,7 @@ services:
     runtime: docker
     dockerfilePath: ./services/email-service/Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
     numInstances: 1
     healthCheckPath: /healthcheck
     envVars:
