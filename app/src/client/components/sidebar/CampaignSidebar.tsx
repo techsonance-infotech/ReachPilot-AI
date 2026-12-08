@@ -104,7 +104,7 @@ export const CampaignSidebar = React.memo<CampaignSidebarProps>(({ steps }) => {
       <div className="relative flex h-[calc(100%-50px)] flex-col items-center justify-between overflow-y-auto">
         <div className="w-full">
           <div className="flex flex-col items-center p-4">
-            <Link href="/">
+            <Link href="/dashboard">
               <Image
                 src="/logo.png"
                 alt={config.appName || "ReachPilot-AI"}

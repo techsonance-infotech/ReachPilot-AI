@@ -1,9 +1,12 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /dashboard/
+Disallow: /settings/
 
 # Host
-Host: http://localhost:3000
+Host: https://app.reachpilot.ai
 
 # Sitemaps
-Sitemap: http://localhost:3000/sitemap.xml
+Sitemap: https://app.reachpilot.ai/sitemap.xml

@@ -460,7 +460,7 @@ const authOptions: NextAuthOptions = {
                 } else if (account?.provider == "hubspot") {
                     return "/settings/hubspot";
                 } else {
-                    return "/";
+                    return "/dashboard";
                 }
             }
             switch (account?.provider) {

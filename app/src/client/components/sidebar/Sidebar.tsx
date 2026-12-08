@@ -41,7 +41,7 @@ export const sidebarItems: SidebarItemType[] = [
   {
     icon: <Home className="h-5 w-5" />,
     title: "Dashboard",
-    href: "/",
+    href: "/dashboard",
   },
   {
     icon: <LayoutDashboard className="h-5 w-5" />,
@@ -512,7 +512,7 @@ export const Sidebar = () => {
       <div className="relative flex h-full flex-col items-center justify-between">
         <div className="w-full">
           <div className="pb-2 pl-6 pt-4">
-            <Link href="/">
+            <Link href="/dashboard">
               <Image
                 src="/logo.png"
                 alt={config.appName || "ReachPilot-AI"}
