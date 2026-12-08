@@ -571,6 +571,10 @@ export enum Table {
   SalesforceCampaignMembers = "salesforce_campaign_members",
   SalesforceCampaigns = "salesforce_campaigns",
   SalesforceSyncLogs = "salesforce_sync_logs",
+  ScraperLeads = "scraper_leads",
+  ScraperPageCache = "scraper_page_cache",
+  ScraperRawItems = "scraper_raw_items",
+  ScraperRuns = "scraper_runs",
   SellerPersonas = "seller_personas",
   StageTransitions = "stage_transitions",
   StopSequenceForLeads = "stop_sequence_for_leads",
@@ -660,6 +664,10 @@ export type Tables = {
   "salesforce_campaign_members": SalesforceCampaignMembers,
   "salesforce_campaigns": SalesforceCampaigns,
   "salesforce_sync_logs": SalesforceSyncLogs,
+  "scraper_leads": ScraperLeads,
+  "scraper_page_cache": ScraperPageCache,
+  "scraper_raw_items": ScraperRawItems,
+  "scraper_runs": ScraperRuns,
   "seller_personas": SellerPersonas,
   "stage_transitions": StageTransitions,
   "stop_sequence_for_leads": StopSequenceForLeads,
@@ -1774,6 +1782,88 @@ export type SalesforceSyncLogs = {
   updated_at: Date;
   last_refreshed_at: Date;
   workspace_id: string;
+};
+
+export type ScraperLeads = {
+  id: string;
+  workspace_id: string;
+  raw_item_id: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  role: string | null;
+  company_name: string;
+  domain: string | null;
+  country: string | null;
+  linkedin_url: string | null;
+  linkedin_search_url: string | null;
+  email: string | null;
+  email_status: string;
+  funded: boolean;
+  funding_round: string | null;
+  funding_amount: string | null;
+  funding_amount_usd: number | null;
+  funding_date: Date | null;
+  need_summary: string;
+  buying_signals: unknown;
+  reason: string;
+  service_match: string;
+  confidence: number;
+  prompt_version: string;
+  score: number;
+  tier: string;
+  source: string;
+  source_url: string;
+  signal_date: Date;
+  status: string;
+  contact_id: string | null;
+  crm_lead_id: string | null;
+  campaign_id: string | null;
+  contacted_at: Date | null;
+  dedupe_key: string | null;
+  created_at: Date;
+  updated_at: Date;
+};
+
+export type ScraperPageCache = {
+  url_hash: string;
+  url: string;
+  domain: string;
+  status_code: number;
+  content_text: string;
+  expires_at: Date;
+  created_at: Date;
+};
+
+export type ScraperRawItems = {
+  id: string;
+  workspace_id: string;
+  source: string;
+  source_url: string;
+  external_id: string;
+  title: string;
+  text: string;
+  meta: unknown;
+  posted_at: Date;
+  processed: boolean;
+  processing_error: string | null;
+  prompt_version: string | null;
+  created_at: Date;
+};
+
+export type ScraperRuns = {
+  id: string;
+  workspace_id: string;
+  job_type: string;
+  trigger_type: string;
+  started_at: Date;
+  finished_at: Date | null;
+  status: string;
+  items_fetched: number;
+  items_new: number;
+  items_classified: number;
+  leads_created: number;
+  leads_skipped_dedupe: number;
+  errors: unknown;
 };
 
 export type SellerPersonas = {

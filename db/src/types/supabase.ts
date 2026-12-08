@@ -4151,6 +4151,252 @@ export type Database = {
           },
         ]
       }
+      scraper_leads: {
+        Row: {
+          buying_signals: Json
+          campaign_id: string | null
+          company_name: string
+          confidence: number
+          contact_id: string | null
+          contacted_at: string | null
+          country: string | null
+          created_at: string
+          crm_lead_id: string | null
+          dedupe_key: string | null
+          domain: string | null
+          email: string | null
+          email_status: string
+          first_name: string | null
+          funded: boolean
+          funding_amount: string | null
+          funding_amount_usd: number | null
+          funding_date: string | null
+          funding_round: string | null
+          id: string
+          last_name: string | null
+          linkedin_search_url: string | null
+          linkedin_url: string | null
+          need_summary: string
+          prompt_version: string
+          raw_item_id: string | null
+          reason: string
+          role: string | null
+          score: number
+          service_match: string
+          signal_date: string
+          source: string
+          source_url: string
+          status: string
+          tier: string
+          updated_at: string
+          workspace_id: string
+        }
+        Insert: {
+          buying_signals?: Json
+          campaign_id?: string | null
+          company_name: string
+          confidence?: number
+          contact_id?: string | null
+          contacted_at?: string | null
+          country?: string | null
+          created_at?: string
+          crm_lead_id?: string | null
+          dedupe_key?: string | null
+          domain?: string | null
+          email?: string | null
+          email_status?: string
+          first_name?: string | null
+          funded?: boolean
+          funding_amount?: string | null
+          funding_amount_usd?: number | null
+          funding_date?: string | null
+          funding_round?: string | null
+          id?: string
+          last_name?: string | null
+          linkedin_search_url?: string | null
+          linkedin_url?: string | null
+          need_summary: string
+          prompt_version: string
+          raw_item_id?: string | null
+          reason: string
+          role?: string | null
+          score?: number
+          service_match: string
+          signal_date: string
+          source: string
+          source_url: string
+          status?: string
+          tier: string
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          buying_signals?: Json
+          campaign_id?: string | null
+          company_name?: string
+          confidence?: number
+          contact_id?: string | null
+          contacted_at?: string | null
+          country?: string | null
+          created_at?: string
+          crm_lead_id?: string | null
+          dedupe_key?: string | null
+          domain?: string | null
+          email?: string | null
+          email_status?: string
+          first_name?: string | null
+          funded?: boolean
+          funding_amount?: string | null
+          funding_amount_usd?: number | null
+          funding_date?: string | null
+          funding_round?: string | null
+          id?: string
+          last_name?: string | null
+          linkedin_search_url?: string | null
+          linkedin_url?: string | null
+          need_summary?: string
+          prompt_version?: string
+          raw_item_id?: string | null
+          reason?: string
+          role?: string | null
+          score?: number
+          service_match?: string
+          signal_date?: string
+          source?: string
+          source_url?: string
+          status?: string
+          tier?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
+      scraper_page_cache: {
+        Row: {
+          content_text: string
+          created_at: string
+          domain: string
+          expires_at: string
+          status_code: number
+          url: string
+          url_hash: string
+        }
+        Insert: {
+          content_text: string
+          created_at?: string
+          domain: string
+          expires_at: string
+          status_code?: number
+          url: string
+          url_hash: string
+        }
+        Update: {
+          content_text?: string
+          created_at?: string
+          domain?: string
+          expires_at?: string
+          status_code?: number
+          url?: string
+          url_hash?: string
+        }
+        Relationships: []
+      }
+      scraper_raw_items: {
+        Row: {
+          created_at: string
+          external_id: string
+          id: string
+          meta: Json
+          posted_at: string
+          processed: boolean
+          processing_error: string | null
+          prompt_version: string | null
+          source: string
+          source_url: string
+          text: string
+          title: string
+          workspace_id: string
+        }
+        Insert: {
+          created_at?: string
+          external_id: string
+          id?: string
+          meta?: Json
+          posted_at: string
+          processed?: boolean
+          processing_error?: string | null
+          prompt_version?: string | null
+          source: string
+          source_url: string
+          text: string
+          title: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          external_id?: string
+          id?: string
+          meta?: Json
+          posted_at?: string
+          processed?: boolean
+          processing_error?: string | null
+          prompt_version?: string | null
+          source?: string
+          source_url?: string
+          text?: string
+          title?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
+      scraper_runs: {
+        Row: {
+          errors: Json
+          finished_at: string | null
+          id: string
+          items_classified: number
+          items_fetched: number
+          items_new: number
+          job_type: string
+          leads_created: number
+          leads_skipped_dedupe: number
+          started_at: string
+          status: string
+          trigger_type: string
+          workspace_id: string
+        }
+        Insert: {
+          errors?: Json
+          finished_at?: string | null
+          id?: string
+          items_classified?: number
+          items_fetched?: number
+          items_new?: number
+          job_type: string
+          leads_created?: number
+          leads_skipped_dedupe?: number
+          started_at?: string
+          status?: string
+          trigger_type?: string
+          workspace_id: string
+        }
+        Update: {
+          errors?: Json
+          finished_at?: string | null
+          id?: string
+          items_classified?: number
+          items_fetched?: number
+          items_new?: number
+          job_type?: string
+          leads_created?: number
+          leads_skipped_dedupe?: number
+          started_at?: string
+          status?: string
+          trigger_type?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
       seller_personas: {
         Row: {
           company_name: string

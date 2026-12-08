@@ -28,6 +28,7 @@ import {
   GraduationCap,
   Coins,
   BadgePercent,
+  Radar,
   Server,
 } from "lucide-react";
 import { WorkspaceMenu } from "../workspaces/WorkspaceMenu";
@@ -64,6 +65,12 @@ export const sidebarItems: SidebarItemType[] = [
     title: "Lists",
     href: "/lists",
     aliases: ["/lists/(.*)"],
+  },
+  {
+    icon: <Radar className="h-5 w-5" />,
+    title: "Scraper Leads",
+    href: "/scraper-leads",
+    aliases: ["/scraper-leads/(.*)"],
   },
   {
     icon: <LineChart className="h-5 w-5" />,

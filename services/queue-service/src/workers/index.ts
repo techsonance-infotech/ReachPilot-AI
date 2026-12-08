@@ -29,6 +29,9 @@ import {
     linkEmailReplyTask,
     followEmailReplyTask,
 } from "@/tasks/queueBridge/task";
+import { runLeadScraperCollectorTask } from "@/tasks/runLeadScraperCollector/task";
+import { runLeadScraperPipelineTask } from "@/tasks/runLeadScraperPipeline/task";
+import { buildScraperCronItems } from "@/workers/scraperCrons";
 import { Pool } from "pg";
 import log from "@/utils/log";
 
@@ -90,6 +93,7 @@ export async function startGraphileWorker() {
                     jobKey: JobTypes.ScanCompletedContacts,
                 },
             },
+            ...buildScraperCronItems(),
         ]),
         taskList: {
             [JobTypes.ScheduleCampaignProcessing]:
@@ -113,6 +117,8 @@ export async function startGraphileWorker() {
             [JobTypes.LaunchCampaign]: launchCampaignTask,
             [JobTypes.LinkEmailReply]: linkEmailReplyTask,
             [JobTypes.FollowEmailReply]: followEmailReplyTask,
+            [JobTypes.RunLeadScraperCollector]: runLeadScraperCollectorTask,
+            [JobTypes.RunLeadScraperPipeline]: runLeadScraperPipelineTask,
         },
     });
 

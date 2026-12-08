@@ -44,6 +44,7 @@ export * from "./models/db/salesforceAuth";
 export * from "./models/db/salesforceCampaignMembers";
 export * from "./models/db/salesforceCampaigns";
 export * from "./models/db/salesforceSyncLogs";
+export * from "./models/db/scraper";
 export * from "./models/db/sellerPersonas";
 export * from "./models/db/userAppAccessPermissions";
 export * from "./models/db/users";

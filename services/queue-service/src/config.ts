@@ -29,6 +29,11 @@ function getNumber(key: string, defaultValue: number) {
     return value && !isNaN(Number(value)) ? Number(value) : defaultValue;
 }
 
+function getCronExpr(key: string, defaultCron: string): string {
+    const value = env[key]?.trim();
+    return value ? value : defaultCron;
+}
+
 checkEnv("AWS_REGION", false);
 checkEnv("AWS_SQS_ENDPOINT", false);
 const disableLinker = !isFalsy(env.DISABLE_LINKER);
@@ -173,6 +178,48 @@ const config = {
     },
     esg: {
         DISABLED: disableESG,
+    },
+    scraper: {
+        enabled: !isFalsy(env.SCRAPER_ENABLED),
+        workspaceId: env.SCRAPER_WORKSPACE_ID?.trim() || "",
+        maxRawPerRun: getNumber("SCRAPER_MAX_RAW_PER_RUN", 100),
+        productHuntToken: env.PRODUCT_HUNT_TOKEN?.trim() || "",
+        reacherApiUrl: env.REACHER_API_URL?.trim() || "",
+        reacherApiKey: env.REACHER_API_KEY?.trim() || "",
+        emailVerifierProvider:
+            (env.EMAIL_VERIFIER_PROVIDER || "reacher").toLowerCase() ===
+            "million_verifier"
+                ? ("million_verifier" as const)
+                : ("reacher" as const),
+        crons: {
+            techCrunch: getCronExpr("SCRAPER_CRON_TECHCRUNCH", "15 */6 * * *"),
+            hnFreelancerEarly: getCronExpr(
+                "SCRAPER_CRON_HN_FREELANCER_EARLY",
+                "0 1,13 1-7 * *",
+            ),
+            hnFreelancerLate: getCronExpr(
+                "SCRAPER_CRON_HN_FREELANCER_LATE",
+                "0 13 8-31 * *",
+            ),
+            hnHiringEarly: getCronExpr(
+                "SCRAPER_CRON_HN_HIRING_EARLY",
+                "10 1,13 1-7 * *",
+            ),
+            hnHiringLate: getCronExpr(
+                "SCRAPER_CRON_HN_HIRING_LATE",
+                "10 13 8-31 * *",
+            ),
+            hnShow: getCronExpr("SCRAPER_CRON_HN_SHOW", "30 */6 * * *"),
+            productHuntDaily: getCronExpr(
+                "SCRAPER_CRON_PRODUCT_HUNT_DAILY",
+                "0 14 * * *",
+            ),
+            productHuntWeekly: getCronExpr(
+                "SCRAPER_CRON_PRODUCT_HUNT_WEEKLY",
+                "0 15 * * 0",
+            ),
+            pipeline: getCronExpr("SCRAPER_CRON_PIPELINE", "45 */6 * * *"),
+        },
     },
 };
 
