@@ -61,7 +61,7 @@ export function Dropzone({
       className={cn(
         "rounded-lg border-2 border-dashed px-10 py-6 text-center transition-all",
         dragActive
-          ? "border-emerald-500 bg-emerald-500/10"
+          ? "border-blue-500 bg-blue-500/10"
           : "border-zinc-700 hover:border-zinc-500",
         className,
       )}

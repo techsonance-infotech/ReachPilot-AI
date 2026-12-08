@@ -320,7 +320,7 @@ export const LinkedInRegistrationForm = (props: Props) => {
               {/* Preferred Location Section */}
               <div className="mb-8">
                 <h2 className="mb-2 flex items-center gap-2 text-xl font-semibold text-white">
-                  <div className="h-2 w-2 rounded-full bg-green-500"></div>
+                  <div className="h-2 w-2 rounded-full bg-blue-500"></div>
                   Preferred Location
                 </h2>
                 <p className="text-sm text-zinc-400">

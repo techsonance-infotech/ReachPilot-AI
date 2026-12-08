@@ -585,7 +585,7 @@ const ActionNode: FC<{
             type="source"
             position={Position.Bottom}
             id="accepted"
-            className="h-3 w-3 bg-green-400"
+            className="h-3 w-3 bg-blue-400"
             style={{ left: "75%" }}
           />
         </>
@@ -658,7 +658,7 @@ const ConditionNode: FC<{
         type="source"
         position={Position.Bottom}
         id="true"
-        className="h-3 w-3 bg-green-400"
+        className="h-3 w-3 bg-blue-400"
         style={{ left: "75%" }}
       />
     </div>
@@ -1346,12 +1346,12 @@ export function WorkflowBuilder({
       {/* Save Workflow Modal */}
       {showSaveModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md">
-          <div className="w-full max-w-md rounded-2xl border border-zinc-700/50 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 p-6 shadow-2xl shadow-green-500/10">
+          <div className="w-full max-w-md rounded-2xl border border-zinc-700/50 bg-gradient-to-br from-zinc-900 via-zinc-800 to-zinc-900 p-6 shadow-2xl shadow-blue-500/10">
             {/* Header */}
             <div className="mb-6 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-500/30 bg-gradient-to-br from-green-500/20 to-emerald-500/20 shadow-lg shadow-green-500/20">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-gradient-to-br from-blue-500/20 to-blue-500/20 shadow-lg shadow-blue-500/20">
                 <svg
-                  className="h-5 w-5 text-green-400"
+                  className="h-5 w-5 text-blue-400"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor">
@@ -1384,7 +1384,7 @@ export function WorkflowBuilder({
                   value={workflowName}
                   onChange={(e) => setWorkflowName(e.target.value)}
                   placeholder="Enter workflow name..."
-                  className="w-full rounded-lg border border-zinc-600/50 bg-zinc-800/80 px-3 py-2.5 text-sm text-white placeholder-zinc-400 backdrop-blur-sm transition-all duration-200 hover:border-zinc-500/70 focus:border-green-500/70 focus:outline-none focus:ring-2 focus:ring-green-500/50"
+                  className="w-full rounded-lg border border-zinc-600/50 bg-zinc-800/80 px-3 py-2.5 text-sm text-white placeholder-zinc-400 backdrop-blur-sm transition-all duration-200 hover:border-zinc-500/70 focus:border-blue-500/70 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                   autoFocus
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && workflowName.trim()) {
@@ -1403,7 +1403,7 @@ export function WorkflowBuilder({
                   onChange={(e) => setWorkflowDescription(e.target.value)}
                   placeholder="Describe your workflow..."
                   rows={2}
-                  className="w-full resize-none rounded-lg border border-zinc-600/50 bg-zinc-800/80 px-3 py-2.5 text-sm text-white placeholder-zinc-400 backdrop-blur-sm transition-all duration-200 hover:border-zinc-500/70 focus:border-green-500/70 focus:outline-none focus:ring-2 focus:ring-green-500/50"
+                  className="w-full resize-none rounded-lg border border-zinc-600/50 bg-zinc-800/80 px-3 py-2.5 text-sm text-white placeholder-zinc-400 backdrop-blur-sm transition-all duration-200 hover:border-zinc-500/70 focus:border-blue-500/70 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
                 />
               </div>
             </div>
@@ -2343,19 +2343,19 @@ export function WorkflowFlow({
       if (sourceNode?.type === "if_connected") {
         data.label = conn.sourceHandle === "true" ? "Yes" : "No";
         data.labelClass =
-          conn.sourceHandle === "true" ? "fill-green-400" : "fill-red-400";
+          conn.sourceHandle === "true" ? "fill-blue-400" : "fill-red-400";
       } else if (sourceNode?.type === "if_responded") {
         data.label =
           conn.sourceHandle === "true"
             ? "Yes, responded"
             : "No, didn't respond";
         data.labelClass =
-          conn.sourceHandle === "true" ? "fill-green-400" : "fill-red-400";
+          conn.sourceHandle === "true" ? "fill-blue-400" : "fill-red-400";
       } else if (sourceNode?.type === "send_invite") {
         data.label =
           conn.sourceHandle === "accepted" ? "Accepted" : "Still not accepted";
         data.labelClass =
-          conn.sourceHandle === "accepted" ? "fill-green-400" : "fill-red-400";
+          conn.sourceHandle === "accepted" ? "fill-blue-400" : "fill-red-400";
       }
 
       generatedEdges.push({
@@ -2430,7 +2430,7 @@ export function WorkflowFlow({
             type: "custom",
             data: {
               label: node.type === "if_responded" ? "Yes, responded" : "Yes",
-              labelClass: "fill-green-400",
+              labelClass: "fill-blue-400",
               delay,
               onDelayClick: delay
                 ? () =>
@@ -2518,7 +2518,7 @@ export function WorkflowFlow({
             type: "custom",
             data: {
               label: "Accepted",
-              labelClass: "fill-green-400",
+              labelClass: "fill-blue-400",
               delay: defaultDelay,
               onDelayClick: () =>
                 setEditingDelay({

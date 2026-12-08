@@ -28,7 +28,7 @@ const Slider = React.forwardRef<
         <SliderPrimitive.Range
           className={cn(
             "absolute h-full",
-            isRangeSlider ? "bg-[#006239]" : "bg-primary",
+            isRangeSlider ? "bg-[#2563eb]" : "bg-primary",
           )}
         />
       </SliderPrimitive.Track>
@@ -38,7 +38,7 @@ const Slider = React.forwardRef<
           className={cn(
             "bg-background focus-visible:ring-ring block h-4 w-4 rounded-full border shadow transition-colors focus-visible:outline-none focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50",
             isRangeSlider
-              ? "border-[#006239] hover:border-[#00724a]"
+              ? "border-[#2563eb] hover:border-[#3b82f6]"
               : "border-primary/50",
           )}
         />

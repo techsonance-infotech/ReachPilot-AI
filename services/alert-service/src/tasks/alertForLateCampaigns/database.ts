@@ -6,7 +6,7 @@ import {
     campaignType,
     CampaignRow,
     WorkspaceSettingRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 
 export async function getCampaignMailboxes(campaignId: string) {
@@ -63,7 +63,7 @@ export async function getCampaignStats(campaign: CampaignRow) {
                 )
                 .from("emails")
                 .where("campaign_id", campaign.id)
-                .where("from_email", "!=", "hello@instasdr.ai")
+                .where("from_email", "!=", "hello@reachpilot.ai")
                 .groupBy("campaign_id"),
         )
         .with("planned_emails", (qb) =>

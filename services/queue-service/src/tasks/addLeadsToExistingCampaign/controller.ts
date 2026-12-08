@@ -11,7 +11,7 @@ import {
     CampaignUpdate,
     isLinkedInCampaignType,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { updateCampaign } from "@/components/subscriptions/database";
 
 interface AddLeadsPayload {

@@ -11,7 +11,7 @@ import { useHasCredits } from "@/client/hooks/useHasCredits";
 import { useUser } from "@/client/hooks/useUser";
 import { isMailboxSupportedForWarmup } from "@/common/utils/mailbox/warmup";
 import { Switch } from "@/client/components/ui/switch";
-import { MailboxRow, mailboxStatus, EmailProxyRow } from "@instasdr/db";
+import { MailboxRow, mailboxStatus, EmailProxyRow } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import {
   Mail,
@@ -158,7 +158,7 @@ export function MailboxItem({
           <div className="flex items-center gap-6">
             <div className="font-medium text-white">{mailbox.email}</div>
             <div className="flex items-center gap-4 text-sm font-medium">
-              <div className="flex items-center gap-1 text-green-400">
+              <div className="flex items-center gap-1 text-blue-400">
                 <span className="text-white/70">Sent:</span>
                 <span>
                   {isLoadingEmailSentToday || isLoadingWorkspaceSettings
@@ -188,7 +188,7 @@ export function MailboxItem({
         </div>
         <div className="flex items-center gap-4">
           {mailbox.status === mailboxStatus.Values.Connected && (
-            <div className="flex items-center gap-1 text-sm text-green-400">
+            <div className="flex items-center gap-1 text-sm text-blue-400">
               <CircleCheckBig className="h-4 w-4" />
               <span>Connected</span>
             </div>

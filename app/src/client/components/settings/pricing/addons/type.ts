@@ -1,7 +1,7 @@
 import { LucideIcon } from "lucide-react";
 import { ReactNode } from "react";
 import { AddOnProductListType } from "../type";
-import { PricingPlanRow } from "@instasdr/db";
+import { PricingPlanRow } from "@reachpilot-ai/db";
 
 export interface showConfirmationMessageType {
     showConfirmationMessage: boolean;

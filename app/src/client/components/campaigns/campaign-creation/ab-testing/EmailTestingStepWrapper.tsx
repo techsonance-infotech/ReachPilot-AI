@@ -61,7 +61,7 @@ import {
   genericStatus,
   EnabledEmailPromptIds,
   campaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { CampaignRowWithRelationships } from "@/common/models/api/campaigns/relationships";
 import {
   Select,
@@ -83,7 +83,7 @@ import { useConfirmationModal } from "@/client/components/modals/confirmation/ho
 import { ABTestingDummyDataAlert } from "./ABTestingDummyDataAlert";
 import { TriggerCampaignDummyDataAlert } from "../trigger/TriggerCampaignDummyDataAlert";
 import { SmartVariableDropdown } from "../steps/shared/url/SmartVariableDropdown";
-import { isLinkedInCampaignType, EmailPromptCardRow } from "@instasdr/db";
+import { isLinkedInCampaignType, EmailPromptCardRow } from "@reachpilot-ai/db";
 
 const DEFAULT_PROMPTS = {
   send_email_1: {
@@ -2071,7 +2071,7 @@ export function EmailTestingStepWrapper() {
             <Button
               onClick={handleOpenResetDialog}
               disabled={isViewOnly}
-              className="h-9 bg-green-600 px-4 text-white hover:bg-green-700">
+              className="h-9 bg-blue-600 px-4 text-white hover:bg-blue-700">
               <span className="hidden sm:inline">
                 {isLinkedInCampaign
                   ? "Update Preview Messages"
@@ -2518,7 +2518,7 @@ export function EmailTestingStepWrapper() {
                       {/* Basic Information Section */}
                       <div className="space-y-3 rounded-lg border border-zinc-700 bg-zinc-900/50 p-4">
                         <div className="flex items-center gap-2">
-                          <FileText className="h-4 w-4 text-green-400" />
+                          <FileText className="h-4 w-4 text-blue-400" />
                           <h3 className="text-sm font-medium text-white">
                             Prompt Details
                           </h3>
@@ -2538,7 +2538,7 @@ export function EmailTestingStepWrapper() {
                                 delayDuration={500}>
                                 <TooltipTrigger asChild>
                                   <button type="button" tabIndex={-1}>
-                                    <HelpCircle className="h-4 w-4 cursor-help text-zinc-400 hover:text-green-400" />
+                                    <HelpCircle className="h-4 w-4 cursor-help text-zinc-400 hover:text-blue-400" />
                                   </button>
                                 </TooltipTrigger>
                                 <TooltipContent
@@ -2577,7 +2577,7 @@ export function EmailTestingStepWrapper() {
 
                                 return (
                                   <div className="relative">
-                                    <div className="pointer-events-none absolute left-3 top-1/2 z-20 -translate-y-1/2 select-none text-sm font-semibold text-green-400">
+                                    <div className="pointer-events-none absolute left-3 top-1/2 z-20 -translate-y-1/2 select-none text-sm font-semibold text-blue-400">
                                       {prefix}
                                     </div>
                                     <Input
@@ -2591,7 +2591,7 @@ export function EmailTestingStepWrapper() {
                                         )
                                       }
                                       placeholder="Prompt Name description"
-                                      className="h-auto w-full border-zinc-600 bg-zinc-800 py-2 pl-20 pr-3 text-white placeholder-zinc-400 transition-all focus:border-green-500 focus:ring-1 focus:ring-green-500/20"
+                                      className="h-auto w-full border-zinc-600 bg-zinc-800 py-2 pl-20 pr-3 text-white placeholder-zinc-400 transition-all focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
                                     />
                                   </div>
                                 );
@@ -2621,7 +2621,7 @@ export function EmailTestingStepWrapper() {
                                 delayDuration={500}>
                                 <TooltipTrigger asChild>
                                   <button type="button" tabIndex={-1}>
-                                    <Info className="h-4 w-4 cursor-help text-zinc-400 hover:text-green-400" />
+                                    <Info className="h-4 w-4 cursor-help text-zinc-400 hover:text-blue-400" />
                                   </button>
                                 </TooltipTrigger>
                                 <TooltipContent
@@ -2640,7 +2640,7 @@ export function EmailTestingStepWrapper() {
                               id="description"
                               name="description"
                               placeholder="e.g., 'Focuses on ROI benefits for C-level executives in tech companies'"
-                              className="h-auto w-full border-zinc-600 bg-zinc-800 px-3 py-2 text-white placeholder-zinc-400 transition-all focus:border-green-500 focus:ring-1 focus:ring-green-500/20"
+                              className="h-auto w-full border-zinc-600 bg-zinc-800 px-3 py-2 text-white placeholder-zinc-400 transition-all focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
                             />
                             {errors.description && touched.description && (
                               <p className="mt-1 flex items-center gap-1 text-sm text-red-500">
@@ -3047,7 +3047,7 @@ export function EmailTestingStepWrapper() {
             </Button>
             <Button
               onClick={handleResetConfirm}
-              className="bg-green-600 text-white hover:bg-green-700">
+              className="bg-blue-600 text-white hover:bg-blue-700">
               Reset
             </Button>
           </DialogFooter>

@@ -1,4 +1,4 @@
-import { CampaignVideoUpdate, contactNextAction } from "@instasdr/db";
+import { CampaignVideoUpdate, contactNextAction } from "@reachpilot-ai/db";
 import { splitIntoChunks } from "@/utils/array";
 import { supabase } from "@/services/supabase";
 import logger from "@/utils/log";

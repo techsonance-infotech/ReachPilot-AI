@@ -9,7 +9,7 @@ import { downloadFileFromS3, uploadFileToS3 } from "../../services/s3";
 import { Semaphore } from "async-mutex";
 import config from "@/config";
 import logger from "@/services/log";
-import { CampaignVideoRow, genericStatus } from "@instasdr/db";
+import { CampaignVideoRow, genericStatus } from "@reachpilot-ai/db";
 import {
     getCampaign,
     getContact,

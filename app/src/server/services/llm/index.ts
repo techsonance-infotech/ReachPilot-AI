@@ -42,7 +42,7 @@ import {
     emailPsychology,
     UnsubscribeType,
     CustomDomainRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     removeSignatureFromEmailPrompt,
     generateSellerPersonaPrompt,
@@ -76,7 +76,7 @@ import {
     getCompanyDetailsPrompt,
     getFAQResponsePrompt,
     normalizeMessagesForGemini,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 import { ApiError, HTTP_CODES } from "@/common/models/api/ApiError";
 import {
     appendHtmlSignatureToEmail,
@@ -89,7 +89,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import config from "@/server/config";
 import { generateText } from "ai";
 import { deductCredits } from "@/server/components/subscription-credits/credit-manager";
-import { CreditType } from "@instasdr/db/src/types/knex";
+import { CreditType } from "@reachpilot-ai/db/src/types/knex";
 
 // Pre-create the OpenAI client and a typed web search tool to avoid `any`.
 type TextTool = NonNullable<

@@ -13,7 +13,7 @@ import {
     SubscriptionCreditProductRow,
     SubscriptionCreditInsert,
     campaignStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { z } from "zod";
 import dayjs from "@/common/utils/dayjs";
 import { addCreditsMetadata } from "@/common/models/api/subscriptions";
@@ -332,8 +332,8 @@ async function handleCheckoutSessionCompleted(
             one_time_setup_credits: 0,
             visitor_reveal_credits: 0,
             uploaded_contacts_per_month: 0,
-            instasdr_leads_per_month: 0,
-            instasdr_emails_per_month: 0,
+            reachpilot_leads_per_month: 0,
+            reachpilot_emails_per_month: 0,
             dedicated_ip_credits: 0,
             ab_tests: 0,
             chat_support: false,
@@ -441,8 +441,8 @@ async function handlePaymentIntentSucceeded(
         bundle_credits: 0,
         visitor_reveal_credits: 0,
         uploaded_contacts_per_month: 0,
-        instasdr_leads_per_month: 0,
-        instasdr_emails_per_month: 0,
+        reachpilot_leads_per_month: 0,
+        reachpilot_emails_per_month: 0,
         ab_tests: 0,
         chat_support: false,
         export_capabilities: false,

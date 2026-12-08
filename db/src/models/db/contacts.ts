@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { json } from "../common";
-import { contactDoNotSendReason, contactEmailStatus } from "./enums";
+import {
+    contactDoNotSendReason,
+    contactEmailStatus,
+    intentEmailStatus,
+    intentLeadStatus,
+} from "./enums";
 
 export const contactRow = z.object({
     id: z.string(),
@@ -95,6 +100,11 @@ export const contactRow = z.object({
     email_validated_at: z.string().nullable(),
     source_id: z.string().nullable(),
     enriched_at: z.string().nullable(),
+    source_post_id: z.string().uuid().nullable().optional(),
+    source_post_url: z.string().nullable().optional(),
+    intent_reason: z.string().nullable().optional(),
+    intent_email_status: intentEmailStatus.nullable().optional(),
+    intent_status: intentLeadStatus.nullable().optional(),
 });
 
 export const contactInsert = contactRow.partial({
@@ -139,6 +149,11 @@ export const contactInsert = contactRow.partial({
     email_validated_at: true,
     source_id: true,
     enriched_at: true,
+    source_post_id: true,
+    source_post_url: true,
+    intent_reason: true,
+    intent_email_status: true,
+    intent_status: true,
 });
 
 export const contactUpdate = contactRow.partial();

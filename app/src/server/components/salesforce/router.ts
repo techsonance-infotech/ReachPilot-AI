@@ -1,7 +1,7 @@
 import { route } from "@/server/utils/routes";
 import * as controller from "./controller";
 import * as db from "./database";
-import { salesforceAuthRow, salesforceAuthUpdate } from "@instasdr/db";
+import { salesforceAuthRow, salesforceAuthUpdate } from "@reachpilot-ai/db";
 import { paginationSearchParam } from "@/common/models/common";
 import { NextResponse } from "next/server";
 import { ApiError } from "@/common/models/api/ApiError";

@@ -40,7 +40,7 @@ import {
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { campaignApi } from "@/client/api/query-keys/campaign";
-import { campaignStatus, genericStatus } from "@instasdr/db";
+import { campaignStatus, genericStatus } from "@reachpilot-ai/db";
 import { CampaignCreationHeader } from "../../CampaignCreationHeader";
 import { useUser } from "@/client/hooks/useUser";
 import { useUpdateCampaignMetadataField } from "@/client/api/mutations/campaign";
@@ -389,7 +389,7 @@ export function LinkedInSequenceStep() {
 
   // Check if current campaign has an in-progress LinkedIn campaign (moved here to avoid TDZ error)
   const currentLinkedInCampaign = linkedInCampaignsData?.campaigns?.find(
-    (liCampaign) => liCampaign.instaSDRCampaignId === campaignId,
+    (liCampaign) => liCampaign.reachPilotCampaignId === campaignId,
   );
   const isLinkedInCampaignInProgress =
     currentLinkedInCampaign?.status === LinkedInCampaignStatus.IN_PROGRESS;
@@ -439,7 +439,7 @@ export function LinkedInSequenceStep() {
 
             // Update LinkedIn campaign if it exists
             const linkedInCampaign = linkedInCampaignsData?.campaigns?.find(
-              (liCampaign) => liCampaign.instaSDRCampaignId === campaignId,
+              (liCampaign) => liCampaign.reachPilotCampaignId === campaignId,
             );
 
             if (linkedInCampaign?._id) {
@@ -995,7 +995,7 @@ export function LinkedInSequenceStep() {
           <Button
             variant="outline"
             size="sm"
-            className="flex items-center gap-2 border-zinc-600/50 bg-zinc-800/80 text-base font-semibold text-zinc-300 shadow-lg backdrop-blur-sm transition-all duration-200 hover:border-transparent hover:bg-emerald-600 hover:text-white"
+            className="flex items-center gap-2 border-zinc-600/50 bg-zinc-800/80 text-base font-semibold text-zinc-300 shadow-lg backdrop-blur-sm transition-all duration-200 hover:border-transparent hover:bg-blue-600 hover:text-white"
             onClick={handleCreateCustomWorkflow}
             disabled={isViewOnly}>
             <Plus className="h-5 w-5" />
@@ -1322,18 +1322,18 @@ function TemplateCard({
         showValidationError && !isSelected
           ? "border-red-400/60 bg-gradient-to-br from-red-900/10 via-red-800/5 to-red-700/5 shadow-red-500/10 ring-1 ring-red-400/20 backdrop-blur-sm"
           : isSelected
-            ? "border-emerald-400/40 bg-gradient-to-br from-emerald-900/10 via-emerald-800/5 to-emerald-700/5 shadow-emerald-500/10 ring-1 ring-emerald-400/20 backdrop-blur-sm"
+            ? "border-blue-400/40 bg-gradient-to-br from-blue-900/10 via-blue-800/5 to-blue-700/5 shadow-blue-500/10 ring-1 ring-blue-400/20 backdrop-blur-sm"
             : "border-zinc-600/30 bg-gradient-to-br from-zinc-800/80 to-zinc-700/80 backdrop-blur-sm hover:border-zinc-500/50 hover:bg-zinc-800/90 hover:shadow-xl"
       }`}
       onClick={isDisabled ? undefined : handleCardClick}>
       {/* Selection Confirmation Overlay */}
       {showSelectionConfirmation && isSelected && (
-        <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-emerald-500/10 backdrop-blur-sm">
-          <div className="flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-900/90 p-3 shadow-lg">
-            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500">
+        <div className="absolute inset-0 z-20 flex items-center justify-center rounded-2xl bg-blue-500/10 backdrop-blur-sm">
+          <div className="flex items-center gap-2 rounded-xl border border-blue-400/30 bg-blue-900/90 p-3 shadow-lg">
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-500">
               <Check className="h-3 w-3 text-white" />
             </div>
-            <span className="text-sm font-medium text-emerald-100">
+            <span className="text-sm font-medium text-blue-100">
               Selected this workflow
             </span>
           </div>
@@ -1344,7 +1344,7 @@ function TemplateCard({
       {isUpdating && isSelected && (
         <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-black/10 backdrop-blur-sm">
           <div className="flex flex-col items-center gap-3 rounded-xl border border-zinc-600/30 bg-zinc-900/90 p-4 shadow-lg">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-b-zinc-600 border-l-zinc-600 border-r-zinc-600 border-t-emerald-400"></div>
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-b-zinc-600 border-l-zinc-600 border-r-zinc-600 border-t-blue-400"></div>
             <span className="text-sm font-medium text-zinc-200">
               Selecting template...
             </span>
@@ -1361,12 +1361,12 @@ function TemplateCard({
               isDisabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
             } ${
               isSelected
-                ? "bg-emerald-500 shadow-lg shadow-emerald-500/25"
+                ? "bg-blue-500 shadow-lg shadow-blue-500/25"
                 : showValidationError && !isSelected
                   ? "border border-red-400 bg-red-500/10 hover:border-red-400 hover:bg-red-500/20"
                   : isDisabled
                     ? "border border-zinc-600 bg-zinc-800/30"
-                    : "border border-zinc-500 bg-zinc-800/50 hover:border-emerald-400 hover:bg-emerald-500/10"
+                    : "border border-zinc-500 bg-zinc-800/50 hover:border-blue-400 hover:bg-blue-500/10"
             }`}
             onClick={(e) => {
               e.stopPropagation();
@@ -1400,7 +1400,7 @@ function TemplateCard({
                   className={`rounded-lg border p-1.5 shadow-sm transition-all duration-200 ${
                     isEditDisabled
                       ? "cursor-not-allowed border-zinc-600/30 bg-zinc-800/30 text-zinc-500"
-                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:border-emerald-400/50 hover:bg-emerald-500/20 hover:text-emerald-300"
+                      : "border-blue-500/30 bg-blue-500/10 text-blue-400 hover:border-blue-400/50 hover:bg-blue-500/20 hover:text-blue-300"
                   }`}
                   onClick={isEditDisabled ? undefined : handleEdit}>
                   <svg

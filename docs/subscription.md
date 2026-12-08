@@ -76,8 +76,8 @@ You will find over here ![image](https://github.com/user-attachments/assets/de47
 | `email_warmup_credits` | number | Number of email warmup credits. |
 | `linkedin_credits` | number | Number of LinkedIn usage credits. |
 | `uploaded_contacts_per_month` | number | Number of contacts that can be uploaded per month. |
-| `instasdr_leads_per_month` | number | Number of InstaSDR leads allowed per month. |
-| `instasdr_emails_per_month` | number | Number of InstaSDR emails allowed per month. |
+| `reachpilot_leads_per_month` | number | Number of ReachPilot-AI leads allowed per month. |
+| `reachpilot_emails_per_month` | number | Number of ReachPilot-AI emails allowed per month. |
 | `ab_tests` | number | Number of A/B tests that can be run. |
 | `chat_support` | boolean | Indicates if chat support is included. |
 | `export_capabilities` | boolean | Indicates if data export is supported. |
@@ -135,8 +135,8 @@ You will find over here ![image](https://github.com/user-attachments/assets/de47
 | `bundle_credits` | number | Number of bundle credits for purchases or automation. |
 | `one_time_setup_credits` | number | Number of credits used for one-time setup services. |
 | `uploaded_contacts_per_month` | number | Number of contacts that can be uploaded per month. |
-| `instasdr_leads_per_month` | number | Number of InstaSDR leads allowed per month. |
-| `instasdr_emails_per_month` | number | Number of InstaSDR emails allowed per month. |
+| `reachpilot_leads_per_month` | number | Number of ReachPilot-AI leads allowed per month. |
+| `reachpilot_emails_per_month` | number | Number of ReachPilot-AI emails allowed per month. |
 | `ab_tests` | number | Number of A/B tests allowed. |
 | `chat_support` | boolean | Indicates if chat support is included. |
 | `export_capabilities` | boolean | Indicates if data export is supported. |
@@ -973,8 +973,8 @@ export const subscriptionCredits = {
         "email_warmup_credits",
         "linkedin_credits",
         "uploaded_contacts_per_month",
-        "instasdr_leads_per_month",
-        "instasdr_emails_per_month",
+        "reachpilot_leads_per_month",
+        "reachpilot_emails_per_month",
         "ab_tests",
         "account_fit_analysis",
     ];

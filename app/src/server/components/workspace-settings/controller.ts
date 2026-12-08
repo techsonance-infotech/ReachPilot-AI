@@ -2,7 +2,7 @@ import {
     getOrCreateWorkspaceSetting,
     updateWorkspaceSetting,
 } from "./database";
-import { WorkspaceSettingUpdate } from "@instasdr/db";
+import { WorkspaceSettingUpdate } from "@reachpilot-ai/db";
 import log from "@/server/utils/log";
 import { User } from "@supabase/supabase-js";
 

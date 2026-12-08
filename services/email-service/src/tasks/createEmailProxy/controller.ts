@@ -1,4 +1,4 @@
-import { MailboxRow, EmailProxyRow, emailProxyStatus } from "@instasdr/db";
+import { MailboxRow, EmailProxyRow, emailProxyStatus } from "@reachpilot-ai/db";
 import {
     EC2Client,
     RunInstancesCommand,

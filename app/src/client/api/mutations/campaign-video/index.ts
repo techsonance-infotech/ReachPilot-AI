@@ -4,7 +4,7 @@ import {
     CampaignVideoInsert,
     CampaignVideoRow,
     CampaignVideoUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 export function useCreateCampaignVideo() {
     return useMutation({

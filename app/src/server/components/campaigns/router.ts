@@ -25,8 +25,9 @@ import {
     campaignCompanyUpdate,
     WorkspaceRow,
     Json,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
+    createIntentCampaignBody,
     triggerCampaignBody,
     unsubscribeEmailFromCampaignBody,
     updateCampaignMetadataFieldBody,
@@ -409,6 +410,8 @@ export const campaign = {
                         id: campaign.id,
                         workspace_id: campaign.workspace_id,
                         status: campaignStatus.Values.Running,
+                        pause_reason: null,
+                        safety_paused_until: null,
                     };
                 } else {
                     // Allow field updates while preserving paused status
@@ -1427,6 +1430,17 @@ export const GET = route<never, never, "excludeDrafts" | "lightweight">(
         });
 
         return campaigns;
+    },
+);
+
+export const createCampaignPost = route<typeof createIntentCampaignBody>(
+    {
+        auth: "required",
+        roles: ["Owner", "Manager"],
+        body: createIntentCampaignBody,
+    },
+    async function ({ body, workspace, user }) {
+        return controller.createIntentCampaign(body, workspace, user);
     },
 );
 

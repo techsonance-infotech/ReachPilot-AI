@@ -3,7 +3,7 @@ import {
     WorkspaceSettingRow,
     WorkspaceSettingInsert,
     WorkspaceSettingUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import pg from "@/server/services/db";
 import log from "@/server/utils/log";
 

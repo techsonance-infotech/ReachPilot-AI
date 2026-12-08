@@ -1,6 +1,25 @@
 import { campaignRowWithRelationships } from "@/common/models/api/campaigns/relationships";
 import { csvHeader, csvRow } from "@/common/models/api/lists";
+import {
+    campaignStatus,
+    campaignType,
+    intentConfigSchema,
+} from "@reachpilot-ai/db";
 import { z } from "zod";
+
+export const createIntentCampaignBody = z.object({
+    name: z.string().trim().min(1).max(200).optional(),
+    type: z.literal(campaignType.Values.LINKEDIN_INTENT_SEARCH),
+    intent_config: intentConfigSchema,
+    seller_persona_id: z.string().uuid().optional(),
+    status: z
+        .enum([campaignStatus.Values.Draft, campaignStatus.Values.Running])
+        .optional()
+        .default(campaignStatus.Values.Draft),
+});
+export type CreateIntentCampaignBody = z.infer<
+    typeof createIntentCampaignBody
+>;
 
 export const updateCampaignSellerPersonas = z.array(
     z.object({

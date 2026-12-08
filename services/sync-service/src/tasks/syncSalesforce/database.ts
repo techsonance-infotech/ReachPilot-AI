@@ -9,7 +9,7 @@ import {
     SalesforceCampaignMemberInsert,
     SalesforceSyncLogUpdate,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { StandardSchema } from "jsforce";
 
 export async function updateSalesforceAuth(

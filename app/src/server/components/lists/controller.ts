@@ -1,7 +1,7 @@
 import { CreateListBody } from "@/common/models/api/lists/crud";
 import * as db from "./database";
 import { ApiError, HTTP_CODES } from "@/common/models/api/ApiError";
-import { ListUpdate, WorkspaceRow } from "@instasdr/db";
+import { ListUpdate, WorkspaceRow } from "@reachpilot-ai/db";
 
 export async function createList(
     listBody: CreateListBody,

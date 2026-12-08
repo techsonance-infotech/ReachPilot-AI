@@ -5,7 +5,7 @@ import {
     EmailPromptsType,
     EmailPromptRow,
     isLinkedInCampaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 // Helper function to build freeform default prompts with proper narrative structure
 function buildFreeformDefaultBodyPrompt(

@@ -345,7 +345,7 @@ export function VideoForm({ formik, isViewOnly }: VideoFormProps) {
                   <p className="text-sm leading-relaxed text-orange-300">
                     To ensure high deliverability, add all your mailboxes to
                     custom domains so that GIF and landing page URLs match the
-                    sending domain instead of InstaSDR's default.
+                    sending domain instead of ReachPilot-AI's default.
                   </p>
                   <div className="rounded-md border border-orange-500/20 bg-orange-500/20 p-3">
                     <p className="mb-1 text-sm font-medium text-orange-200">
@@ -358,7 +358,7 @@ export function VideoForm({ formik, isViewOnly }: VideoFormProps) {
                       </span>
                       , the default URL is{" "}
                       <span className="font-mono text-orange-200">
-                        https://instasdr.ai/landingpageurl
+                        https://reachpilot.ai/landingpageurl
                       </span>
                       , but with custom domains it becomes{" "}
                       <span className="font-mono text-orange-200">

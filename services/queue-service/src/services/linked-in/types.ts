@@ -1,4 +1,4 @@
-import { Weekday } from "@instasdr/db";
+import { Weekday } from "@reachpilot-ai/db";
 
 export type AddContactsToLinkedInCampaignBody = {
     prospects: Array<{
@@ -79,7 +79,7 @@ export type LinkedInCampaign = {
     };
     sending_schedule: Weekday[];
     current_workspace_id: string;
-    instaSDRCampaignId: string;
+    reachPilotCampaignId: string;
     senderName: string;
     senderProfileImage: string;
     connectionCounts: number;
@@ -250,7 +250,7 @@ export type Prospect = {
         message: string;
         sentiment: string;
     }>;
-    messagesSentFromInstaSDR?: Array<{
+    messagesSentFromReachPilot?: Array<{
         time?: string | null;
         message?: string | null;
         action?: string | null;

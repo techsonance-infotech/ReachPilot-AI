@@ -4,7 +4,7 @@ import logger from "@/server/utils/log";
 import { ApiError } from "@/common/models/api/ApiError";
 import { z } from "zod";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 
 const updateSchema = z.object({
     subscriptionId: z.string().min(1, "Subscription ID is required"),
@@ -87,8 +87,8 @@ export const PUT = route(
                 "bundle_credits",
                 "one_time_setup_credits",
                 "uploaded_contacts_per_month",
-                "instasdr_leads_per_month",
-                "instasdr_emails_per_month",
+                "reachpilot_leads_per_month",
+                "reachpilot_emails_per_month",
                 "ab_tests",
                 "ai_research_credits",
                 "dedicated_ip_credits",

@@ -2,7 +2,7 @@ import { mailboxApi } from "@/client/api/query-keys/mailbox";
 import { queryClient } from "@/client/components/LayoutClient";
 import apiClient from "@/client/services/api";
 import { ConnectMailboxBody } from "@/common/models/api/mailboxes/connect";
-import { MailboxRow, MailboxUpdate, WithId } from "@instasdr/db";
+import { MailboxRow, MailboxUpdate, WithId } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 

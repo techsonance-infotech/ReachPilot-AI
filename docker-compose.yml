@@ -92,6 +92,13 @@ services:
             queue:
                 condition: service_healthy
 
+    reacher:
+        image: reacherhq/backend:latest
+        ports:
+            - "8080:8080"
+        networks:
+            - localstack_network
+
     sync-service:
         build:
             context: ./
@@ -176,7 +183,7 @@ networks:
             config:
                 - subnet: 10.0.2.0/24
     default:
-        name: instasdr_network
+        name: reachpilot_network
 
 volumes:
     localstack_data:

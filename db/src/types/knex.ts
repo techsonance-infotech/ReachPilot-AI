@@ -42,6 +42,46 @@ export enum CampaignType {
   LinkedInCsvUpload = "LinkedIn CSV Upload",
   TriggerBased = "Trigger-Based",
   LinkedInPostEngagement = "LinkedIn Post Engagement",
+  LinkedinIntentSearch = "LINKEDIN_INTENT_SEARCH",
+}
+
+export enum IntentPostStatus {
+  New = "NEW",
+  RejectedRule = "REJECTED_RULE",
+  Classified = "CLASSIFIED",
+  Qualified = "QUALIFIED",
+  RejectedLlm = "REJECTED_LLM",
+}
+
+export enum IntentLeadStatus {
+  Found = "FOUND",
+  Qualified = "QUALIFIED",
+  Approved = "APPROVED",
+  Enriched = "ENRICHED",
+  Engaged = "ENGAGED",
+}
+
+export enum IntentEmailStatus {
+  Found = "FOUND",
+  NotFound = "NOT_FOUND",
+  Error = "ERROR",
+}
+
+export enum LinkedinActionType {
+  Search = "SEARCH",
+  ProfileView = "PROFILE_VIEW",
+  Comment = "COMMENT",
+  Like = "LIKE",
+  Connect = "CONNECT",
+  Message = "MESSAGE",
+}
+
+export enum LinkedinActionStatus {
+  Success = "SUCCESS",
+  Failed = "FAILED",
+  Skipped = "SKIPPED",
+  DryRun = "DRY_RUN",
+  BlockedSafety = "BLOCKED_SAFETY",
 }
 
 export enum CodeChallengeMethod {
@@ -109,8 +149,8 @@ export enum CreditType {
   SeatCredits = "seat_credits",
   LinkedinCredits = "linkedin_credits",
   UploadedContactsPerMonth = "uploaded_contacts_per_month",
-  InstasdrLeadsPerMonth = "instasdr_leads_per_month",
-  InstasdrEmailsPerMonth = "instasdr_emails_per_month",
+  ReachpilotLeadsPerMonth = "reachpilot_leads_per_month",
+  ReachpilotEmailsPerMonth = "reachpilot_emails_per_month",
   AbTests = "ab_tests",
   AiResearchCredits = "ai_research_credits",
   LinkedinCampaigns = "linkedin_campaigns",
@@ -512,12 +552,15 @@ export enum Table {
   HubspotSyncLogs = "hubspot_sync_logs",
   ImportedContacts = "imported_contacts",
   ImportedDomains = "imported_domains",
+  IntentClassifications = "intent_classifications",
+  IntentPosts = "intent_posts",
   Invitations = "invitations",
   LandingPageInfo = "landing_page_info",
   LeadActivities = "lead_activities",
   LeadScores = "lead_scores",
   LeadScoringRules = "lead_scoring_rules",
   LinkedinAccounts = "linkedin_accounts",
+  LinkedinActionLog = "linkedin_action_log",
   LinkedinSellerPersonas = "linkedin_seller_personas",
   Lists = "lists",
   MailboxSellerPersonas = "mailbox_seller_personas",
@@ -528,6 +571,10 @@ export enum Table {
   SalesforceCampaignMembers = "salesforce_campaign_members",
   SalesforceCampaigns = "salesforce_campaigns",
   SalesforceSyncLogs = "salesforce_sync_logs",
+  ScraperLeads = "scraper_leads",
+  ScraperPageCache = "scraper_page_cache",
+  ScraperRawItems = "scraper_raw_items",
+  ScraperRuns = "scraper_runs",
   SellerPersonas = "seller_personas",
   StageTransitions = "stage_transitions",
   StopSequenceForLeads = "stop_sequence_for_leads",
@@ -598,12 +645,15 @@ export type Tables = {
   "hubspot_sync_logs": HubspotSyncLogs,
   "imported_contacts": ImportedContacts,
   "imported_domains": ImportedDomains,
+  "intent_classifications": IntentClassifications,
+  "intent_posts": IntentPosts,
   "invitations": Invitations,
   "landing_page_info": LandingPageInfo,
   "lead_activities": LeadActivities,
   "lead_scores": LeadScores,
   "lead_scoring_rules": LeadScoringRules,
   "linkedin_accounts": LinkedinAccounts,
+  "linkedin_action_log": LinkedinActionLog,
   "linkedin_seller_personas": LinkedinSellerPersonas,
   "lists": Lists,
   "mailbox_seller_personas": MailboxSellerPersonas,
@@ -614,6 +664,10 @@ export type Tables = {
   "salesforce_campaign_members": SalesforceCampaignMembers,
   "salesforce_campaigns": SalesforceCampaigns,
   "salesforce_sync_logs": SalesforceSyncLogs,
+  "scraper_leads": ScraperLeads,
+  "scraper_page_cache": ScraperPageCache,
+  "scraper_raw_items": ScraperRawItems,
+  "scraper_runs": ScraperRuns,
   "seller_personas": SellerPersonas,
   "stage_transitions": StageTransitions,
   "stop_sequence_for_leads": StopSequenceForLeads,
@@ -873,6 +927,8 @@ export type Campaigns = {
   email_count_per_lead: number;
   day_count_between_emails: number;
   enable_email_ramp_up: boolean;
+  intent_config: unknown | null;
+  safety_paused_until: Date | null;
 };
 
 export type CompanyDetails = {
@@ -937,6 +993,59 @@ export type Contacts = {
   enriched_at: Date | null;
   email_validated_at: Date | null;
   email_validation_status: unknown | null;
+  source_post_id: string | null;
+  source_post_url: string | null;
+  intent_reason: string | null;
+  intent_email_status: IntentEmailStatus | null;
+  intent_status: IntentLeadStatus | null;
+};
+
+export type IntentPosts = {
+  id: string;
+  campaign_id: string;
+  post_url: string;
+  post_urn: string | null;
+  post_text: string;
+  posted_at_raw: string;
+  posted_at_est: Date;
+  author_url: string;
+  author_name: string | null;
+  author_headline: string | null;
+  found_by_keyword: string;
+  status: IntentPostStatus;
+  reject_reason: string | null;
+  created_at: Date;
+};
+
+export type IntentClassifications = {
+  id: string;
+  post_id: string;
+  is_buyer: boolean;
+  is_hiring_employee: boolean;
+  is_vendor_or_bde: boolean;
+  stage: string;
+  service_needed: string;
+  decision_maker: boolean;
+  country: string | null;
+  confidence: number;
+  reason: string;
+  model: string;
+  prompt_version: string;
+  raw_response: unknown | null;
+  created_at: Date;
+};
+
+export type LinkedinActionLog = {
+  id: string;
+  account_id: string;
+  campaign_id: string | null;
+  action_type: LinkedinActionType;
+  target_url: string | null;
+  status: LinkedinActionStatus;
+  idempotency_key: string | null;
+  error_message: string | null;
+  metadata: unknown | null;
+  created_at: Date;
 };
 
 export type CreditUsageTransactions = {
@@ -1572,8 +1681,8 @@ export type PricingPlans = {
   chat_support: boolean;
   export_capabilities: boolean;
   hubspot_integration: boolean;
-  instasdr_emails_per_month: number;
-  instasdr_leads_per_month: number;
+  reachpilot_emails_per_month: number;
+  reachpilot_leads_per_month: number;
   salesforce_integration: boolean;
   uploaded_contacts_per_month: number;
   discount_annually: number;
@@ -1675,6 +1784,88 @@ export type SalesforceSyncLogs = {
   workspace_id: string;
 };
 
+export type ScraperLeads = {
+  id: string;
+  workspace_id: string;
+  raw_item_id: string | null;
+  first_name: string | null;
+  last_name: string | null;
+  role: string | null;
+  company_name: string;
+  domain: string | null;
+  country: string | null;
+  linkedin_url: string | null;
+  linkedin_search_url: string | null;
+  email: string | null;
+  email_status: string;
+  funded: boolean;
+  funding_round: string | null;
+  funding_amount: string | null;
+  funding_amount_usd: number | null;
+  funding_date: Date | null;
+  need_summary: string;
+  buying_signals: unknown;
+  reason: string;
+  service_match: string;
+  confidence: number;
+  prompt_version: string;
+  score: number;
+  tier: string;
+  source: string;
+  source_url: string;
+  signal_date: Date;
+  status: string;
+  contact_id: string | null;
+  crm_lead_id: string | null;
+  campaign_id: string | null;
+  contacted_at: Date | null;
+  dedupe_key: string | null;
+  created_at: Date;
+  updated_at: Date;
+};
+
+export type ScraperPageCache = {
+  url_hash: string;
+  url: string;
+  domain: string;
+  status_code: number;
+  content_text: string;
+  expires_at: Date;
+  created_at: Date;
+};
+
+export type ScraperRawItems = {
+  id: string;
+  workspace_id: string;
+  source: string;
+  source_url: string;
+  external_id: string;
+  title: string;
+  text: string;
+  meta: unknown;
+  posted_at: Date;
+  processed: boolean;
+  processing_error: string | null;
+  prompt_version: string | null;
+  created_at: Date;
+};
+
+export type ScraperRuns = {
+  id: string;
+  workspace_id: string;
+  job_type: string;
+  trigger_type: string;
+  started_at: Date;
+  finished_at: Date | null;
+  status: string;
+  items_fetched: number;
+  items_new: number;
+  items_classified: number;
+  leads_created: number;
+  leads_skipped_dedupe: number;
+  errors: unknown;
+};
+
 export type SellerPersonas = {
   id: string;
   name: string;
@@ -1747,8 +1938,8 @@ export type SubscriptionCreditUsages = {
   ab_tests: number;
   campaign_credits: number;
   email_credits: number;
-  instasdr_emails_per_month: number;
-  instasdr_leads_per_month: number;
+  reachpilot_emails_per_month: number;
+  reachpilot_leads_per_month: number;
   linkedin_credits: number;
   seat_credits: number;
   uploaded_contacts_per_month: number;
@@ -1787,8 +1978,8 @@ export type SubscriptionCredits = {
   chat_support: boolean | null;
   export_capabilities: boolean;
   hubspot_integration: boolean;
-  instasdr_emails_per_month: number;
-  instasdr_leads_per_month: number;
+  reachpilot_emails_per_month: number;
+  reachpilot_leads_per_month: number;
   salesforce_integration: boolean;
   uploaded_contacts_per_month: number;
   ai_research_credits: number;

@@ -1,6 +1,6 @@
 import apiClient from "@/client/services/api";
 import { VideoLandingPageApiResponse } from "@/common/models/api/video-landing-page-settings/types";
-import { VideoLandingPageSettingsRow } from "@instasdr/db";
+import { VideoLandingPageSettingsRow } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const videoLandingPageApi = createQueryKeys("videoLandingPages", {

@@ -196,7 +196,7 @@ const getOrdinalSuffix = (num: number): string => {
 // Map simple color keys to Tailwind classes for consistent light/dark styling
 const indicatorColorClasses: Record<string, string> = {
   blue: "bg-blue-500/20 text-blue-300 border-blue-500/30",
-  green: "bg-green-500/20 text-green-300 border-green-500/30",
+  green: "bg-blue-500/20 text-blue-300 border-blue-500/30",
   purple: "bg-purple-500/20 text-purple-300 border-purple-500/30",
   teal: "bg-teal-500/20 text-teal-300 border-teal-500/30",
   yellow: "bg-yellow-500/20 text-yellow-300 border-yellow-500/30",
@@ -264,7 +264,7 @@ export function LinkedInMessageList({
                   <div>
                     {/* Message preview */}
                     {(() => {
-                      // Get the most recent message from either replyMessage or messagesSentFromInstaSDR
+                      // Get the most recent message from either replyMessage or messagesSentFromReachPilot
                       let messagePreview = "";
 
                       if (
@@ -276,12 +276,12 @@ export function LinkedInMessageList({
                             prospect.replyMessage.length - 1
                           ].message;
                       } else if (
-                        prospect.messagesSentFromInstaSDR &&
-                        prospect.messagesSentFromInstaSDR.length > 0
+                        prospect.messagesSentFromReachPilot &&
+                        prospect.messagesSentFromReachPilot.length > 0
                       ) {
                         messagePreview =
-                          prospect.messagesSentFromInstaSDR[
-                            prospect.messagesSentFromInstaSDR.length - 1
+                          prospect.messagesSentFromReachPilot[
+                            prospect.messagesSentFromReachPilot.length - 1
                           ].message || "";
                       }
 

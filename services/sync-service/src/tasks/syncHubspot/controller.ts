@@ -10,7 +10,7 @@ import { updateHubspotAuth } from "@/tasks/syncHubspot/database";
 import { Member } from "@/types/config";
 import { getErrorMessage } from "@/utils/error";
 import logger from "@/utils/log";
-import { genericStatus, HubspotAuthRow } from "@instasdr/db";
+import { genericStatus, HubspotAuthRow } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 
 export async function syncHubspot(hubspotAuth: HubspotAuthRow, log = logger) {

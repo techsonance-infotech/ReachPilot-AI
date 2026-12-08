@@ -1,6 +1,6 @@
 "use client";
 
-import { WorkspaceRole, workspaceRole } from "@instasdr/db";
+import { WorkspaceRole, workspaceRole } from "@reachpilot-ai/db";
 import { getLowerRolesThan } from "@/common/utils/workspaces/roles";
 import { FormikConfig, Formik, Form, Field, FormikHelpers } from "formik";
 import { z } from "zod";
@@ -163,7 +163,7 @@ export function InviteUserForm({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex h-[42px] items-center justify-center rounded-[6px] bg-[#006239] px-4 py-2 text-white hover:bg-[#00733e] disabled:opacity-50">
+              className="flex h-[42px] items-center justify-center rounded-[6px] bg-[#2563eb] px-4 py-2 text-white hover:bg-[#1d4ed8] disabled:opacity-50">
               <UserPlus className="mr-2 h-4 w-4" />
               {isSubmitting ? <Loader position="relative" /> : "Invite"}
             </button>

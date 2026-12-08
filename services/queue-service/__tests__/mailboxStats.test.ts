@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { calculateMailboxStats } from "../src/tasks/generateEmails/mailboxStats";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 
 const mkMailbox = (id: string, email: string): MailboxRow =>
     ({ id, email, workspace_id: "ws" }) as unknown as MailboxRow;

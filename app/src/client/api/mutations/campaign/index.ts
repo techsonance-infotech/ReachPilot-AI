@@ -6,6 +6,7 @@ import {
     AddLeadsToCampaignBody,
     AddLeadsToCampaignResponse,
     CloneCampaignResponse,
+    CreateIntentCampaignBody,
     UpdateCampaignSellerPersonas,
 } from "@/common/models/api/campaigns/crud";
 import {
@@ -37,7 +38,7 @@ import {
     CampaignCompanyUpdate,
     SellerPersonaRow,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useMutation, UseMutationOptions } from "@tanstack/react-query";
 
 export function useLaunchCampaign() {
@@ -595,6 +596,19 @@ export const useAddLeadsToCampaign = () => {
                 `/campaigns/${campaignId}/leads`,
                 body,
             );
+        },
+    });
+};
+
+export const useCreateIntentCampaign = () => {
+    return useMutation({
+        mutationFn: (body: CreateIntentCampaignBody) =>
+            apiClient.post<CampaignRow, CreateIntentCampaignBody>(
+                "/campaigns",
+                body,
+            ),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["campaigns"] });
         },
     });
 };

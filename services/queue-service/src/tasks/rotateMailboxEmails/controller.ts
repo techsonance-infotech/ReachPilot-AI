@@ -1,6 +1,6 @@
 import pg from "@/services/db";
 import logger from "@/utils/log";
-import { mailboxStatus } from "@instasdr/db";
+import { mailboxStatus } from "@reachpilot-ai/db";
 import { getSellerPersonasWithMailboxes } from "@/tasks/generateEmails/database";
 import { getMailboxStats } from "@/tasks/generateEmails/controller";
 import dayjs from "@/utils/dayjs";

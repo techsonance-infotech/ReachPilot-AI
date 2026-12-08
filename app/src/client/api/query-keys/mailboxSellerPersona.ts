@@ -1,5 +1,5 @@
 import { createQueryKeys } from "@lukemorales/query-key-factory";
-import { MailboxIds } from "@instasdr/db";
+import { MailboxIds } from "@reachpilot-ai/db";
 import apiClient from "@/client/services/api";
 
 export const mailboxSellerPersonasApi = createQueryKeys(

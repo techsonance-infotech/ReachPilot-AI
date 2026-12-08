@@ -37,11 +37,11 @@ import {
   DialogTitle,
 } from "@/client/components/ui/dialog";
 import toast from "react-hot-toast";
-import { EmailPromptCardRow, GenericStatus, genericStatus } from "@instasdr/db";
+import { EmailPromptCardRow, GenericStatus, genericStatus } from "@reachpilot-ai/db";
 import { ResearchInsightsDisplay } from "@/client/components/campaigns/campaign-creation/common/ResearchInsightsDisplay";
 import { SecureEmailHtml } from "@/client/utils/secureHtmlRenderer";
-import { isLinkedInCampaignType } from "@instasdr/db";
-import { CampaignType } from "@instasdr/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
+import { CampaignType } from "@reachpilot-ai/db";
 import { cn } from "@/client/utils/cn";
 
 type EmailDisplayType = "regular" | "video";
@@ -245,9 +245,9 @@ export function EmailPromptCard({
                     </span>
                   </div>
                   <div className="grid grid-cols-2 gap-1 text-xs">
-                    <div className="flex items-center gap-1 rounded bg-green-50 px-2 py-0.5">
-                      <User className="h-2.5 w-2.5 text-green-600" />
-                      <span className="text-green-700">LinkedIn Posts</span>
+                    <div className="flex items-center gap-1 rounded bg-blue-50 px-2 py-0.5">
+                      <User className="h-2.5 w-2.5 text-blue-600" />
+                      <span className="text-blue-700">LinkedIn Posts</span>
                     </div>
                     <div className="flex items-center gap-1 rounded bg-purple-50 px-2 py-0.5">
                       <Building2 className="h-2.5 w-2.5 text-purple-600" />
@@ -274,41 +274,41 @@ export function EmailPromptCard({
               ) : (
                 <div className="space-y-2">
                   <div className="flex items-center gap-1">
-                    <CheckCircle className="h-3 w-3 text-green-600" />
-                    <span className="text-xs font-medium text-green-800">
+                    <CheckCircle className="h-3 w-3 text-blue-600" />
+                    <span className="text-xs font-medium text-blue-800">
                       AI Research Completed
                     </span>
                   </div>
 
                   {/* Show what research was performed - specific activities with checkmarks */}
                   <div className="grid grid-cols-2 gap-1 text-xs">
-                    <div className="flex items-center gap-1 rounded bg-green-50 px-2 py-0.5">
-                      <CheckCircle className="h-2.5 w-2.5 text-green-600" />
-                      <User className="h-2.5 w-2.5 text-green-600" />
-                      <span className="text-green-700">LinkedIn Posts</span>
+                    <div className="flex items-center gap-1 rounded bg-blue-50 px-2 py-0.5">
+                      <CheckCircle className="h-2.5 w-2.5 text-blue-600" />
+                      <User className="h-2.5 w-2.5 text-blue-600" />
+                      <span className="text-blue-700">LinkedIn Posts</span>
                     </div>
                     <div className="flex items-center gap-1 rounded bg-purple-50 px-2 py-0.5">
-                      <CheckCircle className="h-2.5 w-2.5 text-green-600" />
+                      <CheckCircle className="h-2.5 w-2.5 text-blue-600" />
                       <Building2 className="h-2.5 w-2.5 text-purple-600" />
                       <span className="text-purple-700">Company News</span>
                     </div>
                     <div className="flex items-center gap-1 rounded bg-orange-50 px-2 py-0.5">
-                      <CheckCircle className="h-2.5 w-2.5 text-green-600" />
+                      <CheckCircle className="h-2.5 w-2.5 text-blue-600" />
                       <Newspaper className="h-2.5 w-2.5 text-orange-600" />
                       <span className="text-orange-700">Recent Articles</span>
                     </div>
                     <div className="flex items-center gap-1 rounded bg-teal-50 px-2 py-0.5">
-                      <CheckCircle className="h-2.5 w-2.5 text-green-600" />
+                      <CheckCircle className="h-2.5 w-2.5 text-blue-600" />
                       <Users className="h-2.5 w-2.5 text-teal-600" />
                       <span className="text-teal-700">Job Openings</span>
                     </div>
                     <div className="flex items-center gap-1 rounded bg-indigo-50 px-2 py-0.5">
-                      <CheckCircle className="h-2.5 w-2.5 text-green-600" />
+                      <CheckCircle className="h-2.5 w-2.5 text-blue-600" />
                       <TrendingUp className="h-2.5 w-2.5 text-indigo-600" />
                       <span className="text-indigo-700">Achievements</span>
                     </div>
                     <div className="flex items-center gap-1 rounded bg-pink-50 px-2 py-0.5">
-                      <CheckCircle className="h-2.5 w-2.5 text-green-600" />
+                      <CheckCircle className="h-2.5 w-2.5 text-blue-600" />
                       <Search className="h-2.5 w-2.5 text-pink-600" />
                       <span className="text-pink-700">Media Coverage</span>
                     </div>
@@ -320,28 +320,28 @@ export function EmailPromptCard({
                       "none_found" && (
                       <div className="flex flex-wrap items-center gap-1">
                         {/* Research Type Badge */}
-                        <div className="flex items-center gap-1 rounded bg-green-100 px-2 py-1">
+                        <div className="flex items-center gap-1 rounded bg-blue-100 px-2 py-1">
                           {previewEmail.research_insights.insight_type ===
                             "person_achievement" && (
-                            <User className="h-3 w-3 text-green-600" />
+                            <User className="h-3 w-3 text-blue-600" />
                           )}
                           {previewEmail.research_insights.insight_type ===
                             "company_news" && (
-                            <Building2 className="h-3 w-3 text-green-600" />
+                            <Building2 className="h-3 w-3 text-blue-600" />
                           )}
                           {previewEmail.research_insights.insight_type ===
                             "timing_opportunity" && (
-                            <TrendingUp className="h-3 w-3 text-green-600" />
+                            <TrendingUp className="h-3 w-3 text-blue-600" />
                           )}
                           {previewEmail.research_insights.insight_type ===
                             "hiring_growth" && (
-                            <Users className="h-3 w-3 text-green-600" />
+                            <Users className="h-3 w-3 text-blue-600" />
                           )}
                           {previewEmail.research_insights.insight_type ===
                             "media_coverage" && (
-                            <Newspaper className="h-3 w-3 text-green-600" />
+                            <Newspaper className="h-3 w-3 text-blue-600" />
                           )}
-                          <span className="text-xs font-medium text-green-800">
+                          <span className="text-xs font-medium text-blue-800">
                             {previewEmail.research_insights.insight_type ===
                               "person_achievement" && "Found Achievement"}
                             {previewEmail.research_insights.insight_type ===
@@ -361,7 +361,7 @@ export function EmailPromptCard({
                             className={`flex items-center gap-1 rounded px-2 py-1 ${
                               previewEmail.research_insights
                                 .confidence_level === "high"
-                                ? "bg-green-100"
+                                ? "bg-blue-100"
                                 : previewEmail.research_insights
                                       .confidence_level === "medium"
                                   ? "bg-yellow-100"
@@ -369,7 +369,7 @@ export function EmailPromptCard({
                             }`}>
                             {previewEmail.research_insights.confidence_level ===
                               "high" && (
-                              <CheckCircle className="h-2.5 w-2.5 text-green-600" />
+                              <CheckCircle className="h-2.5 w-2.5 text-blue-600" />
                             )}
                             {previewEmail.research_insights.confidence_level ===
                               "medium" && (
@@ -383,7 +383,7 @@ export function EmailPromptCard({
                               className={`text-xs font-medium ${
                                 previewEmail.research_insights
                                   .confidence_level === "high"
-                                  ? "text-green-800"
+                                  ? "text-blue-800"
                                   : previewEmail.research_insights
                                         .confidence_level === "medium"
                                     ? "text-yellow-800"
@@ -610,7 +610,7 @@ export function EmailPromptCard({
                     disabled={isLoading || isWaiting || isViewOnly}
                     variant="outline"
                     size="sm"
-                    className="!h-6 rounded-md border-none bg-zinc-800 px-3 py-1 text-xs text-green-400 transition-colors hover:bg-green-900/20 hover:text-green-300">
+                    className="!h-6 rounded-md border-none bg-zinc-800 px-3 py-1 text-xs text-blue-400 transition-colors hover:bg-blue-900/20 hover:text-blue-300">
                     <div className="flex items-center justify-center gap-1">
                       <SquarePen className="h-3 w-3" />
                     </div>
@@ -698,7 +698,7 @@ export function EmailPromptCard({
               className={
                 isSelected
                   ? "border-red-500/50 bg-red-500/10 hover:bg-red-500 hover:text-white"
-                  : "border-green-500/50 bg-green-500/10 hover:bg-green-500 hover:text-white"
+                  : "border-blue-500/50 bg-blue-500/10 hover:bg-blue-500 hover:text-white"
               }>
               {isEnablingTest ? (
                 <Loader position="relative" />

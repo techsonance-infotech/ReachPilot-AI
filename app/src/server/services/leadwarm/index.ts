@@ -11,7 +11,7 @@ import config from "@/server/config";
 import axios, { Axios, AxiosError } from "axios";
 import { isMailboxSupportedForWarmup } from "@/common/utils/mailbox/warmup";
 import { ApiError } from "@/common/models/api/ApiError";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 
 class LeadwarmClient {
     private axios: Axios;

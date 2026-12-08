@@ -20,7 +20,7 @@ import {
     EmailRow,
     mailboxProvider,
     MailboxRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { OpenEvent, LinkClickEvent } from "@/models/tracking";
 import sanitizeHTML from "sanitize-html";
 import MailComposer from "nodemailer/lib/mail-composer";
@@ -92,7 +92,7 @@ async function getMailOptions(emails: EmailRow[], linkTrackingUrl?: string) {
         if (
             html &&
             linkTrackingUrl &&
-            email.from_email !== "hello@instasdr.ai" &&
+            email.from_email !== "hello@reachpilot.ai" &&
             email.campaign_id &&
             campaignTrackingMap.get(email.campaign_id) !== false
         ) {

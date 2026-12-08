@@ -113,7 +113,7 @@ export const ResetPassword = () => {
             )}
 
             {success && (
-              <div className="my-5 whitespace-pre-line rounded-lg border border-green-500 p-2 text-center text-green-400">
+              <div className="my-5 whitespace-pre-line rounded-lg border border-blue-500 p-2 text-center text-blue-400">
                 {success}
               </div>
             )}

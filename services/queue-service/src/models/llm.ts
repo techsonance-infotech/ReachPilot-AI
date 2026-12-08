@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { emailPsychology, responseType } from "@instasdr/db";
+import { emailPsychology, responseType } from "@reachpilot-ai/db";
 import { emailQualityScore } from "./email";
 
 export const sellerPersonaFromLLM = z.object({

@@ -47,8 +47,8 @@ export function MailboxSummary({ summary, isLoading }: MailboxSummaryProps) {
       label: "Connected",
       value: connectedCount,
       icon: Wifi,
-      color: "text-green-400",
-      bgColor: "bg-green-400/10",
+      color: "text-blue-400",
+      bgColor: "bg-blue-400/10",
     },
     {
       label: "Disconnected",

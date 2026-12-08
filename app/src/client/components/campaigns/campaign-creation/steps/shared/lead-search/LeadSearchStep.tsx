@@ -11,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { subscriptionApi } from "@/client/api/query-keys/subscription";
 import { useQueryClient } from "@tanstack/react-query";
 import { ABTestingDummyDataAlert } from "../../../ab-testing/ABTestingDummyDataAlert";
-import { campaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
 
 export function LeadSearchStep() {
   const {

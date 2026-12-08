@@ -14,7 +14,7 @@ import {
     StartLinkedInCampaignBody,
 } from "@/types/linkedin";
 import { useMutation } from "@tanstack/react-query";
-import { LinkedinAccountInsert, LinkedinAccountRow } from "@instasdr/db";
+import { LinkedinAccountInsert, LinkedinAccountRow } from "@reachpilot-ai/db";
 import { linkedAccountApi } from "@/client/api/query-keys/linkedinAccounts";
 import { linkedinApi } from "@/client/api/query-keys/linkedin";
 import { sellerPersonaApi } from "@/client/api/query-keys/sellerPersona";

@@ -1,4 +1,4 @@
-import { campaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
 import { CalendarIcon, FileText, Globe } from "lucide-react";
 
 export const formContent = {

@@ -48,7 +48,7 @@ import { useSearchParams } from "next/navigation";
 import { z } from "zod";
 import { toFormikValidationSchema } from "zod-formik-adapter";
 import { PrivacyPolicyText } from "../PrivacyPolicyText";
-import { campaignType, CampaignType } from "@instasdr/db";
+import { campaignType, CampaignType } from "@reachpilot-ai/db";
 import { CampaignFeatures } from "../CampaignFeatures";
 import { ExistingLeadsCampaignCreation } from "./ExistingLeadsCampaignCreation";
 import { CustomRadioButton } from "../url/URLForm";

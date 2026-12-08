@@ -1,4 +1,4 @@
-import { CompanySizes } from "@instasdr/db";
+import { CompanySizes } from "@reachpilot-ai/db";
 import { ApolloPeopleSearchOptions } from "./types";
 
 export function toApolloPeopleSearchOptions(

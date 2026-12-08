@@ -7,7 +7,7 @@ import {
     EmailRow,
     EmailSentiment,
     emailStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 export async function getLastSentEmailToContactInCampaign(
     contactId: string,

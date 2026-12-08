@@ -31,9 +31,10 @@ import {
     CampaignOffer,
     campaignType,
     CampaignContactInsert,
+    isIntentCampaign,
     isLinkedInCampaignType,
     ContactInsert,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import type { Organization as _Organization } from "@/models/apollo";
 import { ChatPromptTemplate } from "@langchain/core/prompts";
 import { z } from "zod";
@@ -78,6 +79,13 @@ export async function generateLeadsForCampaign(
     campaign: CampaignRow,
     log = logger,
 ) {
+    if (isIntentCampaign(campaign.type)) {
+        log.info("Ignoring LINKEDIN_INTENT_SEARCH in generateLeadsForCampaign", {
+            campaignId: campaign.id,
+        });
+        return;
+    }
+
     log = log.child({
         campaignId: campaign.id,
     });

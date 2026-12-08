@@ -1,8 +1,8 @@
-InstaSDR Onboarding — 5‑Minute Audio Script (v2)
+ReachPilot-AI Onboarding — 5‑Minute Audio Script (v2)
 
 [Tone: clear, calm, confident. Pacing: brisk but unhurried.]
 
-Welcome to InstaSDR. In the next five minutes, we’ll take you from a brand‑new account to campaign‑ready. At the top of your screen you’ll see an onboarding progress bar. We’ll move it from zero of four to four of four, together.
+Welcome to ReachPilot AI. In the next five minutes, we’ll take you from a brand‑new account to campaign‑ready. At the top of your screen you’ll see an onboarding progress bar. We’ll move it from zero of four to four of four, together.
 
 [Beat]
 
@@ -11,7 +11,7 @@ Step one: Company information.
 Go to Settings, then the Company tab. You’ll see a short form. Only three fields are required and marked with red asterisks.
 
 -   Company Name: this appears in signatures and messaging.
--   Company Website: add the full URL. InstaSDR analyzes your site to tailor messaging and targeting.
+-   Company Website: add the full URL. ReachPilot-AI analyzes your site to tailor messaging and targeting.
 -   Company Address: this is required for email compliance and increases trust.
 
 Optional fields like Company Overview and Competitive Advantage strengthen personalization and reply rates. Fill what you can now; you can always return later.
@@ -30,9 +30,9 @@ For Gmail, first ensure IMAP is enabled. Click the white button labeled “Direc
 
 Next, choose your authentication method.
 
-Option A: OAuth for Google Workspace domains. Your Google Workspace admin must approve InstaSDR once per domain. In the Admin Console: Security, Access and data control, API Controls, Manage third‑party app access. Click Configure New App and enter this Client ID: 756752357642-rabneb2rf89b7ltsclovu44qds1em7vn.apps.googleusercontent.com. Choose InstaSDR, select the organizational units, set access to Trusted, and save. Now click Connect with Google, sign in, and authorize InstaSDR.
+Option A: OAuth for Google Workspace domains. Your Google Workspace admin must approve ReachPilot-AI once per domain. In the Admin Console: Security, Access and data control, API Controls, Manage third‑party app access. Click Configure New App and enter this Client ID: 756752357642-rabneb2rf89b7ltsclovu44qds1em7vn.apps.googleusercontent.com. Choose ReachPilot-AI, select the organizational units, set access to Trusted, and save. Now click Connect with Google, sign in, and authorize ReachPilot AI.
 
-Option B: App Password for personal Gmail or if OAuth isn’t approved. First enable two‑step verification in your Google Account security settings. Then open App Passwords at https://myaccount.google.com/apppasswords, create a new app named “InstaSDR,” copy the sixteen‑character password, and paste it into InstaSDR along with your email.
+Option B: App Password for personal Gmail or if OAuth isn’t approved. First enable two‑step verification in your Google Account security settings. Then open App Passwords at https://myaccount.google.com/apppasswords, create a new app named “ReachPilot-AI,” copy the sixteen‑character password, and paste it into ReachPilot-AI along with your email.
 
 Click Connect. Your mailbox appears in the list with a green check when verified.
 
@@ -40,7 +40,7 @@ For Outlook, click Add Mailbox and select Outlook.
 
 Option A: App Password (recommended). Enable 2‑step verification in your Microsoft Account security settings, create an app password, then paste it along with your Outlook email address.
 
-Option B: OAuth for enterprise accounts. Click Connect with Microsoft and authorize InstaSDR. Note: OAuth is convenient but does not support email warmup.
+Option B: OAuth for enterprise accounts. Click Connect with Microsoft and authorize ReachPilot AI. Note: OAuth is convenient but does not support email warmup.
 
 For Any Provider, select Any Provider to use IMAP and SMTP.
 
@@ -99,10 +99,10 @@ If something doesn’t connect:
 
 -   Authentication fails: confirm IMAP is enabled and 2FA plus an app password is in place if required.
 -   Test Connection fails: re‑check hostnames and ports—IMAP 993, SMTP 587 or 465—and ensure credentials match your provider.
--   Workspace OAuth blocked: ask your Google Workspace admin to trust the InstaSDR app using the Client ID mentioned earlier.
+-   Workspace OAuth blocked: ask your Google Workspace admin to trust the ReachPilot-AI app using the Client ID mentioned earlier.
 
 You can revisit any step at any time in Settings. And if you need help, click Help in the app to reach support.
 
 That’s it. You’ve added company details, connected email, registered LinkedIn, created a sender persona, and linked everything together. You’re ready to launch multi‑channel campaigns with confidence.
 
-Welcome to InstaSDR—let’s create pipeline.
+Welcome to ReachPilot-AI—let’s create pipeline.

@@ -3,7 +3,7 @@ import { Badge } from "@/client/components/ui/badge";
 import { Button } from "@/client/components/ui/button";
 import { Loader2, Flag, AlertTriangle, Info } from "lucide-react";
 import { cn } from "@/client/utils/cn";
-import { genericStatus } from "@instasdr/db";
+import { genericStatus } from "@reachpilot-ai/db";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCampaignCreationContext } from "@/client/components/campaigns/campaign-creation/CampaignCreationContext";
 import { campaignApi } from "@/client/api/query-keys/campaign";
@@ -70,7 +70,7 @@ function LeadCard({ lead, totalSignals }: LeadCardProps) {
 
     const score = lead.lead_fit_analysis.score;
     if (score && score >= 50) {
-      return "border-[#006239]/30 text-[#006239]";
+      return "border-[#2563eb]/30 text-[#2563eb]";
     }
     return "border-orange-500/30 text-orange-500";
   };
@@ -90,7 +90,7 @@ function LeadCard({ lead, totalSignals }: LeadCardProps) {
 
     const score = lead.lead_fit_analysis.score;
     if (score && score >= 50) {
-      return "text-[#006239]";
+      return "text-[#2563eb]";
     }
     return "text-orange-500";
   };
@@ -151,7 +151,7 @@ function LeadCard({ lead, totalSignals }: LeadCardProps) {
           </Badge>
         ) : (
           <div className="flex items-center gap-2">
-            {!!isFitLead && <Flag className="h-4 w-4 text-[#006239]" />}
+            {!!isFitLead && <Flag className="h-4 w-4 text-[#2563eb]" />}
             {!isFitLead &&
               lead.lead_fit_analysis.status ===
                 genericStatus.Values.Success && (
@@ -375,7 +375,7 @@ export function LeadFitResults({
               (areAllLeadsAnalyzed ? (
                 <Badge
                   variant="outline"
-                  className="border-[#006239]/30 text-[#006239]">
+                  className="border-[#2563eb]/30 text-[#2563eb]">
                   Analysis Complete
                 </Badge>
               ) : (
@@ -404,7 +404,7 @@ export function LeadFitResults({
                 </div>
                 <div className="space-y-1">
                   <div className="text-sm text-zinc-400">Matches &gt;50%</div>
-                  <div className="text-2xl font-semibold text-[#006239]">
+                  <div className="text-2xl font-semibold text-[#2563eb]">
                     {getHighScoreCount()}
                   </div>
                 </div>

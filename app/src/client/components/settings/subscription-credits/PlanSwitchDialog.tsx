@@ -178,7 +178,7 @@ export function PlanSwitchDialog({
           </div>
 
           {selectedPlan && (
-            <div className="rounded-lg border border-green-500/20 bg-green-500/5 p-3">
+            <div className="rounded-lg border border-blue-500/20 bg-blue-500/5 p-3">
               <div className="flex items-center gap-2 text-sm">
                 <span>Switching from </span>
                 <Badge variant="secondary" className="bg-foreground/10">
@@ -187,7 +187,7 @@ export function PlanSwitchDialog({
                 <ArrowRight className="h-4 w-4" />
                 <Badge
                   variant="secondary"
-                  className="bg-green-500/10 text-green-400">
+                  className="bg-blue-500/10 text-blue-400">
                   {selectedPlan.plan_name}
                 </Badge>
               </div>

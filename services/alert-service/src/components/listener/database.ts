@@ -1,6 +1,6 @@
 import logger from "@/utils/log";
 import pg from "@/services/db";
-import { workspaceRole, WorkspaceRow, WorkspaceUserRow } from "@instasdr/db";
+import { workspaceRole, WorkspaceRow, WorkspaceUserRow } from "@reachpilot-ai/db";
 
 export async function getMailbox(mailboxId: string, log = logger) {
     try {

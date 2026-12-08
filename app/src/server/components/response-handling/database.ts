@@ -2,7 +2,7 @@ import {
     CampaignResponseHandling,
     ResponseType,
     ResponseMode,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 // Define insert and update types locally until the table is in Supabase types
 export interface CampaignResponseHandlingCreate {

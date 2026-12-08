@@ -11,7 +11,7 @@ import {
 } from "@/client/components/campaigns/campaign-creation/steps/event/EventCampaignOfferForm";
 import { CampaignCreationHeader } from "@/client/components/campaigns/campaign-creation/CampaignCreationHeader";
 import { useFormikWithContext } from "@/client/components/campaigns/campaign-creation/hooks/useFormikWithContext";
-import { CampaignOffer } from "@instasdr/db";
+import { CampaignOffer } from "@reachpilot-ai/db";
 
 // Define the type for our offer to avoid TypeScript errors
 interface EventCampaignOfferType extends CampaignOffer {

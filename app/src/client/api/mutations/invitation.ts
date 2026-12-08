@@ -5,7 +5,7 @@ import {
     InvitationTokenParam,
     InviteUserToWorkspace,
 } from "@/common/models/api/invitations/crud";
-import { WorkspaceRow, InvitationRow } from "@instasdr/db";
+import { WorkspaceRow, InvitationRow } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 
 export function useJoinWorkspace() {

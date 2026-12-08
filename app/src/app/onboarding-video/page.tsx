@@ -25,7 +25,7 @@ export default function OnboardingVideoPage() {
       {/* Title */}
       <div className="absolute left-6 top-6 z-20">
         <h1 className="text-xl font-semibold text-white">
-          InstaSDR Setup Guide
+          ReachPilot-AI Setup Guide
         </h1>
         <p className="text-sm text-white/60">5-minute walkthrough</p>
       </div>
@@ -36,7 +36,7 @@ export default function OnboardingVideoPage() {
           {/* Wistia Video Player */}
           <iframe
             src="https://fast.wistia.net/embed/iframe/cf089i45kp?autoPlay=true&controlsVisibleOnLoad=true&version=v1&volumeControl=true&fullscreenButton=true&settingsControl=true"
-            title="InstaSDR Setup Guide"
+            title="ReachPilot-AI Setup Guide"
             allow="autoplay; fullscreen"
             allowFullScreen
             className="h-full w-full"

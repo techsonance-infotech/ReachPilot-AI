@@ -212,8 +212,8 @@ async function testAdaptiveWrongPersonResponses() {
                             sellerName: "Raja Rao",
                             sellerTitle: "CEO & Founder",
                             companyContext:
-                                "InstaSDR - AI-powered sales automation",
-                            ctaUrl: "https://calendly.com/raja-instasdr/demo",
+                                "ReachPilot-AI - AI-powered sales automation",
+                            ctaUrl: "https://calendly.com/raja-reachpilot/demo",
                         });
 
                         // Analyze if the response was adaptive

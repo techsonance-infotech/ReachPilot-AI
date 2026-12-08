@@ -1,5 +1,5 @@
 import React from "react";
-import { EmailProxyRow, emailProxyStatus } from "@instasdr/db";
+import { EmailProxyRow, emailProxyStatus } from "@reachpilot-ai/db";
 import Link from "next/link";
 import { PlusCircle, Server, Globe } from "lucide-react";
 import { Badge } from "@/client/components/common/badge";
@@ -11,7 +11,7 @@ type DedicatedIpListProps = {
 
 const statusBadgeColor = {
   [emailProxyStatus.Values.Pending]: "bg-yellow-500",
-  [emailProxyStatus.Values.Active]: "bg-green-500",
+  [emailProxyStatus.Values.Active]: "bg-blue-500",
   [emailProxyStatus.Values.Failed]: "bg-red-500",
   [emailProxyStatus.Values.Creating]: "bg-blue-500",
 };

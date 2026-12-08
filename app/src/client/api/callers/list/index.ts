@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { ListRow } from "@instasdr/db";
+import { ListRow } from "@reachpilot-ai/db";
 
 export async function getListByName(name: string) {
     const lists = await apiClient.get<ListRow[]>(`/lists?name=${name}`);

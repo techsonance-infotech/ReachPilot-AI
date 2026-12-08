@@ -8,7 +8,7 @@ import {
 import React, { useEffect, useMemo, useState } from "react";
 import { domainsListApi } from "@/client/api/query-keys/domainList";
 import { useQuery } from "@tanstack/react-query";
-import { ImportedDomainRow } from "@instasdr/db";
+import { ImportedDomainRow } from "@reachpilot-ai/db";
 import { useParams } from "next/navigation";
 import Pagination from "../salesforce/Pagination";
 import { Table } from "@/client/components/common/Table";

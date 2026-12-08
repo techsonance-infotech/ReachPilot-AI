@@ -39,7 +39,7 @@ export const IntentSignalsCard = () => {
             </h2>
             <Badge
               variant="outline"
-              className="border-0 bg-[#006239]/10 text-[#006239]">
+              className="border-0 bg-[#2563eb]/10 text-[#2563eb]">
               AI-Powered
             </Badge>
           </div>
@@ -63,7 +63,7 @@ export const IntentSignalsCard = () => {
             ];
             handleSignalUpdate(newSignals);
           }}
-          className="whitespace-nowrap border-[#3ecf8e] bg-[#006239]/20 text-xs font-medium text-[#3ecf8e] hover:border-[#3ecf8e] hover:bg-[#006239]/30">
+          className="whitespace-nowrap border-[#60a5fa] bg-[#2563eb]/20 text-xs font-medium text-[#60a5fa] hover:border-[#60a5fa] hover:bg-[#2563eb]/30">
           <Plus className="mr-1 h-3 w-3" />
           Add Signal
         </Button>
@@ -74,7 +74,7 @@ export const IntentSignalsCard = () => {
           <div
             key={signal.id}
             className="signal-item group flex w-full items-center gap-3 rounded-lg border border-zinc-700 bg-zinc-900/50 p-3 transition-colors hover:border-zinc-600">
-            <div className="signal-dot h-2 w-2 flex-shrink-0 rounded-full bg-[#006239]/80 shadow-lg shadow-[#006239]/20" />
+            <div className="signal-dot h-2 w-2 flex-shrink-0 rounded-full bg-[#2563eb]/80 shadow-lg shadow-[#2563eb]/20" />
             {signal.isEditing ? (
               <div className="w-full flex-1">
                 <input

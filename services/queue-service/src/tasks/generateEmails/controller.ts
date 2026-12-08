@@ -35,7 +35,7 @@ import {
     SubscriptionRow,
     CustomDomainRow,
     campaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { insertEmail } from "@/components/follower/database";
 import { getCampaignVideo } from "@/tasks/submitVideoBatch/database";
 import { splitIntoChunks } from "@/utils/array";
@@ -68,7 +68,7 @@ import {
     GenerateEmailOptions,
     getCustomBodyPrompt,
     getCustomSubjectPrompt,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 import { calculateMailboxStats } from "@/tasks/generateEmails/mailboxStats";
 
 /**
@@ -1354,7 +1354,7 @@ export async function getMailboxStats(
         .from("emails")
         .select("mailbox_id")
         .in("mailbox_id", mailboxIds)
-        .neq("from_email", config.common.INSTASDR_CONTACT_EMAIL)
+        .neq("from_email", config.common.REACHPILOT_CONTACT_EMAIL)
         .or(
             [
                 `and(status.in.(Sent,Bounced),sent_at.gte.${startTime},sent_at.lte.${endTime})`,

@@ -4,7 +4,7 @@ import {
     CampaignRow,
     CampaignVideoUpdate,
     videoJobStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { ExtendedContact } from "@/tasks/base.task";
 import {
     getCampaignContactsForVideoGeneration,
@@ -15,7 +15,7 @@ import { getCompanyByCampaignId } from "@/components/launcher/database";
 import { toName } from "@/utils/text/convert";
 import { splitIntoChunks } from "@/utils/array";
 import { getAvailableEmailSpotsTodayForCampaign } from "@/tasks/scheduleCampaignProcessing/controller";
-import { GenerateVideoBannerMessageInput } from "@instasdr/prompts";
+import { GenerateVideoBannerMessageInput } from "@reachpilot-ai/prompts";
 
 export async function processJob(
     campaign: CampaignRow,

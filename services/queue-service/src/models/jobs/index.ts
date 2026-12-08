@@ -16,4 +16,6 @@ export enum JobTypes {
     LaunchCampaign = "launchCampaign",
     LinkEmailReply = "linkEmailReply",
     FollowEmailReply = "followEmailReply",
+    RunLeadScraperCollector = "runLeadScraperCollector",
+    RunLeadScraperPipeline = "runLeadScraperPipeline",
 }

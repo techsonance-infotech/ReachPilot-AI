@@ -14,7 +14,7 @@ import {
   CompanyDetailsUpdateBody,
   CreateCompanyDetailsBody,
 } from "@/common/models/api/company/generate";
-import { CompanyDetailRow } from "@instasdr/db";
+import { CompanyDetailRow } from "@reachpilot-ai/db";
 import toast from "react-hot-toast";
 import { useFormContext } from "@/context/FormContextType";
 import { useUser } from "@/client/hooks/useUser";
@@ -585,7 +585,7 @@ export default function CompanyForm({ companyDetail }: Props) {
                             isCreateCompanyPending ||
                             isUpdateCompanyPending
                           }
-                          className="relative h-[44px] min-w-[227px] rounded-md bg-[#006239] px-5 py-2.5 text-white transition-all hover:bg-[#00733e] hover:shadow-[0_4px_12px_rgba(0,98,57,0.3)] disabled:cursor-not-allowed disabled:opacity-50"
+                          className="relative h-[44px] min-w-[227px] rounded-md bg-[#2563eb] px-5 py-2.5 text-white transition-all hover:bg-[#1d4ed8] hover:shadow-[0_4px_12px_rgba(37, 99, 235,0.3)] disabled:cursor-not-allowed disabled:opacity-50"
                           style={{ opacity: formik.dirty ? 1 : 0.5 }}>
                           {isCreateCompanyPending || isUpdateCompanyPending ? (
                             <Loader size={20} position="relative" />

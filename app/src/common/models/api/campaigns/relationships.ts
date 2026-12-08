@@ -5,7 +5,7 @@ import {
     campaignType,
     contactRow,
     emailRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { sellerPersonaRowWithMailboxes } from "@/common/models/api/sellerPersonas/relationships";
 
 export const campaignRowWithRelationships = campaignRow.extend({

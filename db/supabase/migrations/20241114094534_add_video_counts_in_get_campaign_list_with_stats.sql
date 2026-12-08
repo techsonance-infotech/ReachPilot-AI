@@ -114,7 +114,7 @@ FROM
 LEFT JOIN
             emails e ON
 	e.campaign_id = c.id
-	AND e.from_email != 'hello@instasdr.ai'
+	AND e.from_email != 'hello@reachpilot.ai'
 LEFT JOIN
             campaign_contacts cc ON
 	cc.campaign_id = c.id

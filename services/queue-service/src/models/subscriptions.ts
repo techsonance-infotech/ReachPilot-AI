@@ -14,8 +14,8 @@ export const subscriptionCredits = z.object({
     bundle_credits: z.number(),
     one_time_setup_credits: z.number(),
     uploaded_contacts_per_month: z.number(),
-    instasdr_leads_per_month: z.number(),
-    instasdr_emails_per_month: z.number(),
+    reachpilot_leads_per_month: z.number(),
+    reachpilot_emails_per_month: z.number(),
     ab_tests: z.number(),
     ai_research_credits: z.number(),
     // LinkedIn-specific credits

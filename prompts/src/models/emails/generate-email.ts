@@ -4,7 +4,7 @@ import {
     companyDetailsRow,
     contactRow,
     sellerPersonaRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const ChannelType = {

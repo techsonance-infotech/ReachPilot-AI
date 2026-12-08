@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { InvitationRow } from "@instasdr/db";
+import { InvitationRow } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const invitationApi = createQueryKeys("invitations", {

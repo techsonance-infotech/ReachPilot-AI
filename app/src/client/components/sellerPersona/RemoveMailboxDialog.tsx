@@ -21,7 +21,7 @@ import { Button } from "@/client/components/ui/button";
 import { SellerPersonaCampaignResponse } from "@/client/api/query-keys/sellerPersona";
 import { useUpdateCampaign } from "@/client/api/mutations/campaign";
 import { useUpdateMailboxSellerPersona } from "@/client/api/mutations/seller-persona";
-import { campaignStatus } from "@instasdr/db";
+import { campaignStatus } from "@reachpilot-ai/db";
 import toast from "react-hot-toast";
 import { queryClient } from "@/client/components/LayoutClient";
 import { sellerPersonaApi } from "@/client/api/query-keys/sellerPersona";
@@ -289,7 +289,7 @@ export const BulkRemoveMailboxDialog = ({
                               </span>
                             </div>
                             <div className="mt-1 flex items-center gap-2 text-zinc-300">
-                              <Mail className="h-4 w-4 text-green-400" />
+                              <Mail className="h-4 w-4 text-blue-400" />
                               <span>Status:</span>
                               <span className="font-medium capitalize text-white">
                                 {campaignData.campaigns.status}

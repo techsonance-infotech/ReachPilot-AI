@@ -6,7 +6,7 @@ import {
     createSupabaseServerClient,
     createSupabaseServiceClient,
 } from "@/server/services/supabase";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 import { CreditType } from "../../../../../db/src/types/knex";
 import { getWorkspace } from "../workspaces/database";
 import {

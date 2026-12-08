@@ -10,8 +10,8 @@
         "strict": true /* Enable all strict type-checking options. */,
         "skipLibCheck": true /* Skip type checking all .d.ts files. */,
         "paths": {
-            "@instasdr/queue-service": ["../services/queue-service/src"],
-            "@instasdr/email-service ": ["../services/email-service/src"]
+            "@reachpilot-ai/queue-service": ["../services/queue-service/src"],
+            "@reachpilot-ai/email-service ": ["../services/email-service/src"]
         }
     },
     "exclude": ["node_modules", "scripts", "__tests__"]

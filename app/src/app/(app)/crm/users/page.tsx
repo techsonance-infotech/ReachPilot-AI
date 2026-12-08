@@ -293,7 +293,7 @@ export default function CrmUsersPage() {
                   placeholder="Search users..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800/50 py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-400 transition-all duration-200 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full rounded-lg border border-zinc-700 bg-zinc-800/50 py-2.5 pl-10 pr-4 text-sm text-white placeholder-zinc-400 transition-all duration-200 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
             }
@@ -306,7 +306,7 @@ export default function CrmUsersPage() {
                       setShowModal(true);
                       resetForm();
                     }}
-                    className="flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-emerald-600/25 transition-all duration-200 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                    className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/20">
                     <Plus className="h-4 w-4" />
                     Add CRM User
                   </button>
@@ -397,7 +397,7 @@ export default function CrmUsersPage() {
                     className={cn(
                       "text-xs",
                       user.is_active
-                        ? "border-green-800 bg-green-900/50 text-green-400"
+                        ? "border-blue-800 bg-blue-900/50 text-blue-400"
                         : "border-zinc-600 bg-zinc-700 text-zinc-400",
                     )}>
                     {user.is_active ? "Active" : "Inactive"}

@@ -1,6 +1,6 @@
 import { encrypt } from "@/server/utils/crypto";
 import { testImapAuth, testSmtpAuth } from "@/server/services/mail";
-import { WorkspaceRow, mailboxStatus } from "@instasdr/db";
+import { WorkspaceRow, mailboxStatus } from "@reachpilot-ai/db";
 import { ConnectMailboxBody } from "@/common/models/api/mailboxes/connect";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import { getMailboxByEmail } from "@/server/components/mailboxes/database";

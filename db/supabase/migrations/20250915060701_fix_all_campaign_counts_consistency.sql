@@ -53,7 +53,7 @@ AS $function$BEGIN
             COUNT(DISTINCT e.contact_id) AS total_contacts
         FROM emails e
         WHERE e.workspace_id = workspaceid
-        AND e.from_email != 'hello@instasdr.ai'
+        AND e.from_email != 'hello@reachpilot.ai'
         -- Exclude cancelled and preview emails like unibox
         AND e.status NOT IN ('Cancelled', 'Preview')
         GROUP BY e.campaign_id
@@ -78,7 +78,7 @@ AS $function$BEGIN
         LEFT JOIN campaign_videos cv ON cv.campaign_id = e.campaign_id 
             AND cv.contact_id = e.contact_id
         WHERE e.workspace_id = workspaceid
-        AND e.from_email != 'hello@instasdr.ai'
+        AND e.from_email != 'hello@reachpilot.ai'
         AND e.status NOT IN ('Cancelled', 'Preview')
         GROUP BY e.campaign_id
     ),
@@ -189,7 +189,7 @@ BEGIN
             COUNT(CASE WHEN 'Positive' = ANY(e.sentiments) AND e.status != 'Bounced' AND 'Bounced' != ALL(e.sentiments) THEN e.id END) AS warm_replies,
             COUNT(DISTINCT e.contact_id) AS total_contacts
         FROM emails e
-        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@reachpilot.ai'
         -- Exclude cancelled and preview emails like unibox
         AND e.status NOT IN ('Cancelled', 'Preview')
         GROUP BY e.campaign_id
@@ -207,7 +207,7 @@ BEGIN
         FROM emails e
         LEFT JOIN email_activity_events eae ON e.id = eae.email_id AND eae.type IN ('Open', 'LinkClick', 'Unsubscribe', 'VideoClick', 'VideoWatch')
         LEFT JOIN campaign_videos cv ON cv.campaign_id = e.campaign_id AND cv.contact_id = e.contact_id
-        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@reachpilot.ai'
         AND e.status NOT IN ('Cancelled', 'Preview')
         GROUP BY e.campaign_id
     ),
@@ -419,7 +419,7 @@ BEGIN
             COUNT(DISTINCT e.contact_id) AS total_contacts
         FROM emails e
         LEFT JOIN campaign_videos cv ON cv.campaign_id = e.campaign_id AND cv.contact_id = e.contact_id
-        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@reachpilot.ai'
           AND e.campaign_id = campaignid
           -- Exclude cancelled and preview emails like unibox
           AND e.status NOT IN ('Cancelled', 'Preview')
@@ -438,7 +438,7 @@ BEGIN
         FROM emails e
         LEFT JOIN email_activity_events eae ON e.id = eae.email_id AND eae.type IN ('Open', 'LinkClick', 'Unsubscribe', 'VideoClick', 'VideoWatch')
         LEFT JOIN campaign_videos cv ON cv.campaign_id = e.campaign_id AND cv.contact_id = e.contact_id
-        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@instasdr.ai'
+        WHERE e.workspace_id = workspaceid AND e.from_email != 'hello@reachpilot.ai'
           AND e.campaign_id = campaignid
           AND e.status NOT IN ('Cancelled', 'Preview')
         GROUP BY e.campaign_id

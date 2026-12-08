@@ -428,11 +428,11 @@ Hi Jeremy,
 
 Great to hear you're interested! Our AI-powered automation typically helps companies like yours increase response rates by 40% while saving about 15 hours per week on manual follow-ups.
 
-I'd love to show you how this could work for your specific use case. Here's my calendar if you'd like to chat: https://calendly.com/raja-instasdr/demo
+I'd love to show you how this could work for your specific use case. Here's my calendar if you'd like to chat: https://calendly.com/raja-reachpilot/demo
 
 Best,
 Raja Rao
-CEO, InstaSDR
+CEO, ReachPilot-AI
 ```
 
 **Improvements**: Natural language, real name, specific benefits, conversational tone

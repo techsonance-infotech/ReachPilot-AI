@@ -166,7 +166,7 @@ export default function QueueDashboardPage() {
           <div>
             <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
               Queue Monitor
-              <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-400 border border-emerald-800/60 font-normal">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-950/80 text-blue-400 border border-blue-800/60 font-normal">
                 Live
               </span>
             </h1>
@@ -294,7 +294,7 @@ export default function QueueDashboardPage() {
               : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40"
           }`}
         >
-          <Radio className="h-3.5 w-3.5 text-emerald-400" />
+          <Radio className="h-3.5 w-3.5 text-blue-400" />
           <span>AWS / LocalStack SQS</span>
           <span className="ml-1 text-[11px] px-1.5 py-0.2 rounded-full bg-zinc-700/60 text-zinc-300">
             {sqsQueues.length}

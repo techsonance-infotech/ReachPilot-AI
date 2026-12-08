@@ -152,7 +152,7 @@ export function FileUpload({
       className={`rounded-xl border border-dashed ${hasError ? "border-red-500/60" : "border-zinc-700/60"} bg-zinc-800/20 p-5 backdrop-blur-sm transition-colors duration-200 hover:bg-zinc-800/30`}>
       <div className="mb-4 flex items-center justify-between">
         <h3 className="flex items-center text-sm font-medium text-zinc-300">
-          <span className={hasError ? "text-red-500" : "text-emerald-500"}>
+          <span className={hasError ? "text-red-500" : "text-blue-500"}>
             {labelIcon}
           </span>
           <span className="ml-2 text-sm">{label}</span>
@@ -192,7 +192,7 @@ export function FileUpload({
             ) : (
               <div className="flex items-center">
                 <span
-                  className={hasError ? "text-red-500" : "text-emerald-500"}>
+                  className={hasError ? "text-red-500" : "text-blue-500"}>
                   {icon}
                 </span>
                 <div className="ml-2 flex-1 truncate">
@@ -227,7 +227,7 @@ export function FileUpload({
             disabled={disabled}>
             <div className="flex flex-col items-center py-2">
               <span
-                className={`mb-2 ${hasError ? "text-red-500" : "text-emerald-500"}`}>
+                className={`mb-2 ${hasError ? "text-red-500" : "text-blue-500"}`}>
                 {icon}
               </span>
               <span className="text-xs font-light">

@@ -30,17 +30,17 @@ const _hashPassword = async (password) => {
 // Sample company details for different users
 const sampleCompanyDetails = {
     "free_tier@test.com": {
-        company_name: "InstaSDR",
-        company_website: "https://instasdr.ai",
+        company_name: "ReachPilot-AI",
+        company_website: "https://reachpilot.ai",
         company_overview:
             "AI-powered sales development platform that automates outbound sales while maintaining a personal touch.",
         use_in_campaigns: true,
         company_description:
-            "InstaSDR is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, InstaSDR enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
+            "ReachPilot-AI is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, ReachPilot-AI enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
         offerings:
             "AI sales development platform, automated email campaigns, buyer persona generation, sales intelligence tools, CRM integration.",
         competitive_advantage:
-            "InstaSDR's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
+            "ReachPilot-AI's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
         competitors: ["Apollo.io", "Outreach.io", "SalesLoft", "Reply.io"],
         buyers: [
             "VP of Sales",
@@ -55,8 +55,8 @@ const sampleCompanyDetails = {
             "Sales Operations",
         ],
         industries: ["B2B SaaS", "Technology", "Sales Tech", "AI Solutions"],
-        linkedin_url: "https://linkedin.com/company/instasdr",
-        twitter_url: "https://twitter.com/instasdr",
+        linkedin_url: "https://linkedin.com/company/reachpilot",
+        twitter_url: "https://twitter.com/reachpilot",
         company_address: "525 Market St, San Francisco, CA 94105",
     },
     "starter_tier@test.com": {
@@ -1271,7 +1271,7 @@ async function generateSampleData(generateCampaigns = false) {
                        lead_enrichment_credits, lead_search_credits, video_credits, email_warmup_credits,
                        linkedin_credits, ai_research_credits, customer_fit_credits,
                        ab_tests, advanced_analytics, chat_support, export_capabilities,
-                       hubspot_integration, instasdr_emails_per_month, instasdr_leads_per_month,
+                       hubspot_integration, reachpilot_emails_per_month, reachpilot_leads_per_month,
                        salesforce_integration, uploaded_contacts_per_month
                 FROM pricing_plans
             `);
@@ -1303,10 +1303,10 @@ async function generateSampleData(generateCampaigns = false) {
                     chat_support: plan.chat_support || false,
                     export_capabilities: plan.export_capabilities || false,
                     hubspot_integration: plan.hubspot_integration || false,
-                    instasdr_emails_per_month:
-                        plan.instasdr_emails_per_month || 0,
-                    instasdr_leads_per_month:
-                        plan.instasdr_leads_per_month || 0,
+                    reachpilot_emails_per_month:
+                        plan.reachpilot_emails_per_month || 0,
+                    reachpilot_leads_per_month:
+                        plan.reachpilot_leads_per_month || 0,
                     salesforce_integration:
                         plan.salesforce_integration || false,
                     uploaded_contacts_per_month:
@@ -1656,8 +1656,8 @@ async function generateSampleData(generateCampaigns = false) {
                             chat_support = $18,
                             export_capabilities = $19,
                             hubspot_integration = $20,
-                            instasdr_emails_per_month = $21,
-                            instasdr_leads_per_month = $22,
+                            reachpilot_emails_per_month = $21,
+                            reachpilot_leads_per_month = $22,
                             salesforce_integration = $23,
                             uploaded_contacts_per_month = $24
                             WHERE subscription_id = $25
@@ -1685,8 +1685,8 @@ async function generateSampleData(generateCampaigns = false) {
                                 userPlanFeatures.chat_support,
                                 userPlanFeatures.export_capabilities,
                                 userPlanFeatures.hubspot_integration,
-                                userPlanFeatures.instasdr_emails_per_month,
-                                userPlanFeatures.instasdr_leads_per_month,
+                                userPlanFeatures.reachpilot_emails_per_month,
+                                userPlanFeatures.reachpilot_leads_per_month,
                                 userPlanFeatures.salesforce_integration,
                                 userPlanFeatures.uploaded_contacts_per_month,
                                 subscriptionId,
@@ -1711,7 +1711,7 @@ async function generateSampleData(generateCampaigns = false) {
                                 bundle_credits, one_time_setup_credits,
                                 customer_fit_credits, ab_tests, advanced_analytics,
                                 chat_support, export_capabilities, hubspot_integration,
-                                instasdr_emails_per_month, instasdr_leads_per_month,
+                                reachpilot_emails_per_month, reachpilot_leads_per_month,
                                 salesforce_integration, uploaded_contacts_per_month
                             ) VALUES (
                                 $1, $2, 
@@ -1753,8 +1753,8 @@ async function generateSampleData(generateCampaigns = false) {
                                 userPlanFeatures.chat_support,
                                 userPlanFeatures.export_capabilities,
                                 userPlanFeatures.hubspot_integration,
-                                userPlanFeatures.instasdr_emails_per_month,
-                                userPlanFeatures.instasdr_leads_per_month,
+                                userPlanFeatures.reachpilot_emails_per_month,
+                                userPlanFeatures.reachpilot_leads_per_month,
                                 userPlanFeatures.salesforce_integration,
                                 userPlanFeatures.uploaded_contacts_per_month,
                             ],
@@ -2114,7 +2114,7 @@ async function generateSampleData(generateCampaigns = false) {
                         name: `${user.name}`,
                         title: "Senior Sales Executive",
                         company_name: "InstSDR",
-                        company_url: "https://instasdr.ai",
+                        company_url: "https://reachpilot.ai",
                         signature_html: `<p>Best regards,<br>${user.name}<br>Senior Sales Executive<br>InstSDR</p>`,
                         signature_text: `Best regards,\n${user.name}\nSenior Sales Executive\nInstSDR`,
                     },
@@ -2329,7 +2329,7 @@ async function generateSampleData(generateCampaigns = false) {
                                     null, // embed_url
                                     "Learn More", // call_to_action_text
                                     "https://example.com", // call_to_action_url
-                                    "InstaSDR", // logo_text
+                                    "ReachPilot-AI", // logo_text
                                     "This is a hero subtitle", // hero_subtitle
                                     "https://example.com/videos/hero-video.mp4", // hero_video_url
                                 ],

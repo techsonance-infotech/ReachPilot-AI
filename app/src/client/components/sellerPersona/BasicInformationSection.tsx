@@ -19,7 +19,7 @@ export const BasicInformationSection = ({
 }: BasicInformationSectionProps) => {
   return (
     <div className="card-gradient relative mb-8 overflow-hidden rounded-lg border border-zinc-800/50 p-6">
-      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-teal-500/20 via-teal-400/40 to-emerald-400/20"></div>
+      <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-teal-500/20 via-teal-400/40 to-blue-400/20"></div>
       <h2 className="mb-2 text-xl font-semibold">Basic Information</h2>
       <p className="mb-6 text-sm text-zinc-400">
         Enter the persona's personal and company details

@@ -1,6 +1,6 @@
 import apiClient from "@/client/services/api";
-import { WorkspaceRow, WorkspaceWithRole } from "@instasdr/db";
-import { WorkspaceUserRowWithRelationships } from "@instasdr/db";
+import { WorkspaceRow, WorkspaceWithRole } from "@reachpilot-ai/db";
+import { WorkspaceUserRowWithRelationships } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const workspaceApi = createQueryKeys("workspaces", {

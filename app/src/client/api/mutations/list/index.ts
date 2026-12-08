@@ -1,7 +1,7 @@
 import { queryClient } from "@/client/components/LayoutClient";
 import apiClient from "@/client/services/api";
 import { CreateListBody } from "@/common/models/api/lists/crud";
-import { ListRow, ListUpdate } from "@instasdr/db";
+import { ListRow, ListUpdate } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 import { listApi } from "@/client/api/query-keys/list";
 

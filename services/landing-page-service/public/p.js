@@ -1,4 +1,4 @@
-/* InstaSDR Website Tracking */
+/* ReachPilot-AI Website Tracking */
 (function () {
     var TRACKING_ENDPOINT_START = "https://vidoeshq.com/api/t/collect";
     var TRACKING_ENDPOINT_END = "https://vidoeshq.com/api/t/collect";
@@ -39,7 +39,7 @@
         }
 
         setCookie("isdr_last_seen", nowSessionID.toString(), 30);
-        window.instasdr_session_id = sessionId; // Expose session ID globally
+        window.reachpilot_session_id = sessionId; // Expose session ID globally
         return sessionId;
     }
 

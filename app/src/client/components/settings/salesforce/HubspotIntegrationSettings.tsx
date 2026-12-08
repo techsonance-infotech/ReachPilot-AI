@@ -9,7 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Loader from "../../Loader";
-import { genericStatus } from "@instasdr/db";
+import { genericStatus } from "@reachpilot-ai/db";
 
 interface SyncStats {
   total: number;

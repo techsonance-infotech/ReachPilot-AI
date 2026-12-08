@@ -118,7 +118,7 @@ export function MultiSelectBadge({
             className={cn("cursor-pointer border transition-all duration-200", {
               "opacity-60": disabled,
               "pointer-events-none": disabled,
-              "border-emerald-500/60 bg-emerald-950/30 text-emerald-300 shadow-sm shadow-emerald-900/30":
+              "border-blue-500/60 bg-blue-950/30 text-blue-300 shadow-sm shadow-blue-900/30":
                 currentSelections[index],
               "border-zinc-700/60 bg-zinc-800/60 text-zinc-400 hover:border-zinc-600":
                 !currentSelections[index],

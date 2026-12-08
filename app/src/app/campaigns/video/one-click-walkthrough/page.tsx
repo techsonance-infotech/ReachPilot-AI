@@ -100,8 +100,8 @@ export default function OneClickWalkthroughVideoPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg border-l-4 border-green-500 bg-zinc-800 p-6">
-                  <h3 className="mb-3 text-xl font-semibold text-green-400">
+                <div className="rounded-lg border-l-4 border-blue-500 bg-zinc-800 p-6">
+                  <h3 className="mb-3 text-xl font-semibold text-blue-400">
                     Step 3: Account Search Analysis
                   </h3>
                   <p className="mb-4">
@@ -115,7 +115,7 @@ export default function OneClickWalkthroughVideoPage() {
                     that match your ideal customer profile. This isn't random
                     prospecting - it's precision targeting.
                   </p>
-                  <p className="text-green-300">
+                  <p className="text-blue-300">
                     <strong>Speed advantage:</strong> What used to take hours of
                     manual research happens in seconds. The AI can analyze
                     thousands of potential companies instantly.
@@ -259,8 +259,8 @@ export default function OneClickWalkthroughVideoPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg border-l-4 border-green-400 bg-gradient-to-r from-green-900/50 to-blue-900/50 p-6">
-                  <h3 className="mb-3 text-xl font-semibold text-green-400">
+                <div className="rounded-lg border-l-4 border-blue-400 bg-gradient-to-r from-blue-900/50 to-blue-900/50 p-6">
+                  <h3 className="mb-3 text-xl font-semibold text-blue-400">
                     Step 10: Launch Campaign
                   </h3>
                   <p className="mb-4">
@@ -273,7 +273,7 @@ export default function OneClickWalkthroughVideoPage() {
                     authentication, and compliance. Once you hit launch, the
                     campaign starts running automatically.
                   </p>
-                  <p className="font-semibold text-green-300">
+                  <p className="font-semibold text-blue-300">
                     <strong>The moment of truth:</strong> You've just gone from
                     zero to a fully operational, AI-powered email campaign in
                     under 10 minutes. This is what used to take days or weeks
@@ -303,8 +303,8 @@ export default function OneClickWalkthroughVideoPage() {
                     </ul>
                   </div>
 
-                  <div className="rounded-lg bg-green-900/30 p-4">
-                    <h4 className="mb-3 text-lg font-semibold text-green-300">
+                  <div className="rounded-lg bg-blue-900/30 p-4">
+                    <h4 className="mb-3 text-lg font-semibold text-blue-300">
                       InstasSDR approach:
                     </h4>
                     <ul className="space-y-2 text-sm">
@@ -314,7 +314,7 @@ export default function OneClickWalkthroughVideoPage() {
                         • AI handles testing and optimization automatically
                       </li>
                       <li>• AI manages responses and follow-ups</li>
-                      <li className="font-semibold text-green-400">
+                      <li className="font-semibold text-blue-400">
                         • Total time: 10 minutes to launch
                       </li>
                     </ul>

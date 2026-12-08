@@ -1,7 +1,7 @@
 "use client";
 
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
-import { mailboxProvider, MailboxRow } from "@instasdr/db";
+import { mailboxProvider, MailboxRow } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import dayjs from "dayjs";
 import { signIn } from "next-auth/react";

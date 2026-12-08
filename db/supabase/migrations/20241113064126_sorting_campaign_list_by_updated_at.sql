@@ -65,7 +65,7 @@ AS $function$BEGIN
         FROM
             campaigns c
         LEFT JOIN
-            emails e ON e.campaign_id = c.id AND e.from_email != 'hello@instasdr.ai'
+            emails e ON e.campaign_id = c.id AND e.from_email != 'hello@reachpilot.ai'
         LEFT JOIN
             campaign_contacts cc ON cc.campaign_id = c.id
         LEFT JOIN

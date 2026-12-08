@@ -6,7 +6,7 @@ import {
 import {
     mailboxSellerPersonaInsert,
     campaignSellerPersonaRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     sellerPersonaInsert,
     SellerPersonaInsert,
@@ -14,7 +14,7 @@ import {
     sellerPersonaRow,
     sellerPersonaUpdate,
     SellerPersonaUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import log from "@/server/utils/log";
 import { z } from "zod";
@@ -26,7 +26,7 @@ import {
 import {
     linkedinSellerPersonaInsert,
     linkedinSellerPersonaGet,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import logger from "@/server/utils/log";
 import { getMailbox } from "@/server/components/mailboxes/database";
 

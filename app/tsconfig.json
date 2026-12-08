@@ -17,8 +17,8 @@
         "jsx": "react-jsx",
         "paths": {
             "@/*": ["./src/*"],
-            "@instasdr/db": ["../db/src"],
-            "@instasdr/prompts": ["../prompts/src"],
+            "@reachpilot-ai/db": ["../db/src"],
+            "@reachpilot-ai/prompts": ["../prompts/src"],
             "react": ["./node_modules/@types/react"]
         },
         "plugins": [

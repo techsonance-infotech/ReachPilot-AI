@@ -1,4 +1,4 @@
-import { emailRow } from "@instasdr/db";
+import { emailRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const emailSentStatusParam = z.object({

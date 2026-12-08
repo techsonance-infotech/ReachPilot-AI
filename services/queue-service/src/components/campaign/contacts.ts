@@ -8,7 +8,7 @@ import {
     contactDoNotSendReason,
     thirdPartyServiceEndpoint,
     CampaignOffer,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     searchApolloContacts,
     searchOrganizations,
@@ -1120,7 +1120,7 @@ export async function getEmailsViaIcyPeas(
 
     const bulkRequest: IcyPeasBulkSearchRequest = {
         task: "email-search",
-        name: `instasdr-${Date.now()}`,
+        name: `reachpilot-${Date.now()}`,
         data: dataRows,
     };
 

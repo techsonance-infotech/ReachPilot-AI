@@ -5,7 +5,7 @@ import {
     getLastSentEmailToContactInCampaign,
     updateEmailSentiment,
 } from "@/server/components/emails/database";
-import { emailActivityEventType, emailSentiment } from "@instasdr/db";
+import { emailActivityEventType, emailSentiment } from "@reachpilot-ai/db";
 
 export async function addClickedCampaignVideoEvent(campaignVideoId: string) {
     const currentTime = new Date().toISOString();

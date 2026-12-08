@@ -11,7 +11,7 @@ import {
   Person,
   CompanySizes,
   BuyerPersona,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { toFormikValidationSchema } from "zod-formik-adapter";
 import AccountFitFilter from "@/client/components/common/campaign/AccountFitFilter";
 import BuyerPersonaFilter from "@/client/components/campaigns/campaign-creation/steps/shared/buyer-personas/BuyerPersonasFilter";

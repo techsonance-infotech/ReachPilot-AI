@@ -7,12 +7,12 @@ import { ApiTokensTable } from "@/client/components/settings/api/ApiTokensTable"
 import { NewlyCreatedToken } from "@/client/components/settings/api/NewlyCreatedToken";
 import { Button } from "@/client/components/ui/button";
 import { useUser } from "@/client/hooks/useUser";
-import { ApiTokenRow } from "@instasdr/db";
+import { ApiTokenRow } from "@reachpilot-ai/db";
 import { AlertCircle, Plus } from "lucide-react";
 import { useState } from "react";
 
 // Supabase green color
-export const supabaseGreen = "#006239";
+export const supabaseGreen = "#2563eb";
 
 export interface ApiToken {
   id: string;
@@ -122,7 +122,7 @@ export default function ApiTokensPage() {
                 className="rounded-md px-4 py-2 text-white transition-colors"
                 style={{ backgroundColor: supabaseGreen }}
                 onMouseOver={(e) =>
-                  (e.currentTarget.style.backgroundColor = "#005230")
+                  (e.currentTarget.style.backgroundColor = "#1d4ed8")
                 }
                 onMouseOut={(e) =>
                   (e.currentTarget.style.backgroundColor = supabaseGreen)

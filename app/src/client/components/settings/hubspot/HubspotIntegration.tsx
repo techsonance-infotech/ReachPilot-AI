@@ -86,26 +86,26 @@ function HubspotIntegration() {
             </p>
             <ul className="mt-2 space-y-1">
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Import your Hubspot contacts for campaigns
                 </span>
               </li>
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Automatically update contact status in Hubspot based on email
                   engagement
                 </span>
               </li>
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Sync email engagement data back to Hubspot as activities
                 </span>
               </li>
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Keep your Hubspot database up-to-date with campaign results
                 </span>

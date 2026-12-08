@@ -1,4 +1,4 @@
-import { CampaignRow, contactNextAction, ContactRow } from "@instasdr/db";
+import { CampaignRow, contactNextAction, ContactRow } from "@reachpilot-ai/db";
 import {
     getImportedContacts,
     insertCampaignContacts,

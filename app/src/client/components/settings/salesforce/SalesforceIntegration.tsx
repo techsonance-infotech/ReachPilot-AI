@@ -58,7 +58,7 @@ const SalesforceIntegration = () => {
           disabled={
             connectingWithSalesforce || isRefetchingSalesForceFeatureData
           }
-          className={`flex items-center justify-center rounded-md bg-[#006239] px-6 py-3 font-medium text-white transition-all hover:bg-opacity-90 ${connectingWithSalesforce ? "cursor-not-allowed opacity-75" : ""}`}>
+          className={`flex items-center justify-center rounded-md bg-[#2563eb] px-6 py-3 font-medium text-white transition-all hover:bg-opacity-90 ${connectingWithSalesforce ? "cursor-not-allowed opacity-75" : ""}`}>
           {isRefetchingSalesForceFeatureData ? (
             <Loader2 className="mr-2 h-6 w-6 animate-spin" />
           ) : (
@@ -92,26 +92,26 @@ const SalesforceIntegration = () => {
             </p>
             <ul className="mt-2 space-y-1">
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Import your Salesforce contacts for campaigns
                 </span>
               </li>
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Automatically update contact status in Salesforce based on
                   email engagement
                 </span>
               </li>
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Sync email engagement data back to Salesforce as activities
                 </span>
               </li>
               <li className="flex items-start">
-                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-green-500" />
+                <Check className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500" />
                 <span className="text-sm text-zinc-300">
                   Keep your Salesforce database up-to-date with campaign results
                 </span>

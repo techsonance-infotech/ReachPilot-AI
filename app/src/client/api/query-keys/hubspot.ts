@@ -1,6 +1,6 @@
 import apiClient from "@/client/services/api";
 import { HubspotContactListRowWithCount } from "@/common/models/api/hubspotContactLists/relationships";
-import { HubspotAuthRow, HubspotContactsWithPageCount } from "@instasdr/db";
+import { HubspotAuthRow, HubspotContactsWithPageCount } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const hubspotApi = createQueryKeys("hubspot", {

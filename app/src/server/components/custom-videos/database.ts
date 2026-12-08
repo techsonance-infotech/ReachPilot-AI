@@ -1,7 +1,7 @@
 import { ApiError } from "@/common/models/api/ApiError";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import logger from "@/server/utils/log";
-import { emailStatus } from "@instasdr/db";
+import { emailStatus } from "@reachpilot-ai/db";
 
 export async function getCustomVideo(customVideoId: string) {
     const supabase = createSupabaseServiceClient();

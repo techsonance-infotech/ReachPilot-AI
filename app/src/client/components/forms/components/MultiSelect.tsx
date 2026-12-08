@@ -296,7 +296,7 @@ export const MultiSelect = ({
                                       setInputValue(option.label as string);
                                       setUpdatingOptionValue(option.value);
                                     }}
-                                    className="rounded p-1 text-green-500 hover:bg-zinc-800 hover:text-green-400">
+                                    className="rounded p-1 text-blue-500 hover:bg-zinc-800 hover:text-blue-400">
                                     <Pencil className="h-3 w-3" />
                                   </button>
                                 )}
@@ -379,7 +379,7 @@ export const MultiSelect = ({
                 </button>
 
                 <button
-                  className="flex items-center rounded-md bg-[#006239] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#00733e]"
+                  className="flex items-center rounded-md bg-[#2563eb] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
                   onClick={handleDelete}>
                   Delete
                 </button>

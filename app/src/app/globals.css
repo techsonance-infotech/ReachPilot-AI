@@ -152,7 +152,7 @@ button:focus-visible {
         --card-foreground: 0 0% 3.9%;
         --popover: 0 0% 100%;
         --popover-foreground: 0 0% 3.9%;
-        --primary: 154.9 100% 19.2%;
+        --primary: 221.2 83.2% 53.3%;
         --primary-foreground: 0 0% 98%;
         --secondary: 0 0% 96.1%;
         --secondary-foreground: 0 0% 9%;
@@ -164,7 +164,7 @@ button:focus-visible {
         --destructive-foreground: 0 0% 98%;
         --warning: 33 100% 50%;
         --warning-foreground: 0 0% 98%;
-        --success: 160.1 84.1% 39.4%;
+        --success: 217.2 91.2% 59.8%;
         --success-foreground: 0 0% 98%;
         --border: 240 3.7% 15.9%;
         --input: 0 0% 3.9%;
@@ -183,8 +183,8 @@ button:focus-visible {
         --card-foreground: 0 0% 98%;
         --popover: 0 0% 3.9%;
         --popover-foreground: 0 0% 98%;
-        --primary: 142.1 76.2% 36.3%;
-        --primary-foreground: 0 0% 9%;
+        --primary: 221.2 83.2% 53.3%;
+        --primary-foreground: 0 0% 98%;
         --secondary: 0 0% 14.9%;
         --secondary-foreground: 0 0% 98%;
         --muted: 0 0% 14.9%;
@@ -195,7 +195,7 @@ button:focus-visible {
         --destructive-foreground: 0 0% 98%;
         --warning: 33 100% 50%;
         --warning-foreground: 0 0% 98%;
-        --success: 160.1 84.1% 39.4%;
+        --success: 217.2 91.2% 59.8%;
         --success-foreground: 0 0% 98%;
         --border: 0 0% 14.9%;
         --input: 0 0% 14.9%;

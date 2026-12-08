@@ -17,8 +17,8 @@ import Pagination from "../salesforce/Pagination";
 import { campaignApi } from "@/client/api/query-keys/campaign";
 import { linkedinApi } from "@/client/api/query-keys/linkedin";
 import { Table } from "@/client/components/common/Table";
-import { ContactRow } from "@instasdr/db";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { ContactRow } from "@reachpilot-ai/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 const campaignContactColumnHelper = createColumnHelper<Partial<ContactRow>>();
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { MultiSelect } from "@/client/components/forms/components/MultiSelect";
-import { companySizes } from "@instasdr/db";
+import { companySizes } from "@reachpilot-ai/db";
 import { Form, FormikProps, FormikProvider } from "formik";
 import { z } from "zod";
 import { Button } from "@/client/components/ui/button";
@@ -267,8 +267,8 @@ export function AccountSearchAnalysisForm({
                 e.preventDefault();
               }
             }}>
-            <div className="relative isolate rounded-lg border border-emerald-800/20 bg-gradient-to-br from-zinc-900/95 via-zinc-800/80 to-zinc-900/90 p-5 shadow-lg shadow-black/30 backdrop-blur-[10px]">
-              <div className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-t from-transparent via-emerald-950/5 to-emerald-900/5 opacity-70"></div>
+            <div className="relative isolate rounded-lg border border-blue-800/20 bg-gradient-to-br from-zinc-900/95 via-zinc-800/80 to-zinc-900/90 p-5 shadow-lg shadow-black/30 backdrop-blur-[10px]">
+              <div className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-t from-transparent via-blue-950/5 to-blue-900/5 opacity-70"></div>
 
               <div className="relative mb-4">
                 <div className="mb-1.5 flex items-center gap-1">
@@ -279,7 +279,7 @@ export function AccountSearchAnalysisForm({
                     <span className="text-red-500">*</span>
                   </Label>
                   <INTooltip content="Enter domain names to find similar companies. Example: salesforce.com, hubspot.com">
-                    <Info className="h-3.5 w-3.5 text-emerald-400/70" />
+                    <Info className="h-3.5 w-3.5 text-blue-400/70" />
                   </INTooltip>
                 </div>
                 <div className="mb-2 text-xs text-zinc-400">
@@ -289,7 +289,7 @@ export function AccountSearchAnalysisForm({
                 <Textarea
                   id="lookAlikeCompanies"
                   placeholder="domain1.com,domain2.com"
-                  className="mt-1 min-h-[80px] w-full resize-none rounded-md border border-zinc-700/50 bg-zinc-800/90 px-4 py-2 text-sm shadow-inner shadow-black/20 outline-none transition-all placeholder:text-zinc-500 focus:border-emerald-700/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-emerald-800/30 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-1 min-h-[80px] w-full resize-none rounded-md border border-zinc-700/50 bg-zinc-800/90 px-4 py-2 text-sm shadow-inner shadow-black/20 outline-none transition-all placeholder:text-zinc-500 focus:border-blue-700/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-800/30 disabled:cursor-not-allowed disabled:opacity-50"
                   value={
                     formik.values.rawLookAlikeCompanies ||
                     formik.values.lookAlikeCompanies.join(", ")
@@ -326,7 +326,7 @@ export function AccountSearchAnalysisForm({
                     <span className="text-zinc-400">(Optional)</span>
                   </Label>
                   <INTooltip content="Domains that will be excluded from search results">
-                    <Info className="mt-1 h-3.5 w-3.5 text-emerald-400/70" />
+                    <Info className="mt-1 h-3.5 w-3.5 text-blue-400/70" />
                   </INTooltip>
                 </div>
                 <div className="mb-2 text-xs text-zinc-400">
@@ -336,7 +336,7 @@ export function AccountSearchAnalysisForm({
                 <Textarea
                   id="companiesToAvoid"
                   placeholder="excludedomain1.com,excludedomain2.com"
-                  className="mt-1 min-h-[80px] w-full resize-none rounded-md border border-zinc-700/50 bg-zinc-800/90 px-4 py-2 text-sm shadow-inner shadow-black/20 outline-none transition-all placeholder:text-zinc-500 focus:border-emerald-700/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-emerald-800/30 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-1 min-h-[80px] w-full resize-none rounded-md border border-zinc-700/50 bg-zinc-800/90 px-4 py-2 text-sm shadow-inner shadow-black/20 outline-none transition-all placeholder:text-zinc-500 focus:border-blue-700/50 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-blue-800/30 disabled:cursor-not-allowed disabled:opacity-50"
                   value={
                     formik.values.rawCompaniesToAvoid ||
                     getDomainsToExclude().join(", ")
@@ -472,15 +472,15 @@ export function AccountSearchAnalysisForm({
               </div>
             </div>
 
-            <div className="relative isolate w-full rounded-lg border border-emerald-800/20 bg-gradient-to-br from-zinc-900/95 via-zinc-800/80 to-zinc-900/90 p-5 shadow-lg shadow-black/30 backdrop-blur-[10px]">
-              <div className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-t from-transparent via-emerald-950/5 to-emerald-900/5 opacity-70"></div>
+            <div className="relative isolate w-full rounded-lg border border-blue-800/20 bg-gradient-to-br from-zinc-900/95 via-zinc-800/80 to-zinc-900/90 p-5 shadow-lg shadow-black/30 backdrop-blur-[10px]">
+              <div className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-t from-transparent via-blue-950/5 to-blue-900/5 opacity-70"></div>
 
               <div className="relative mb-1.5 flex items-center gap-1">
                 <Label className="text-sm font-medium text-white">
                   Number of results during preview
                 </Label>
                 <INTooltip content="Number of preview results to display">
-                  <Info className="h-3.5 w-3.5 text-emerald-400/70" />
+                  <Info className="h-3.5 w-3.5 text-blue-400/70" />
                 </INTooltip>
               </div>
               <Select
@@ -492,7 +492,7 @@ export function AccountSearchAnalysisForm({
                   formik.setFieldValue("companiesToAnalyze", numValue);
                 }}
                 defaultValue={formik.values.company_profile.per_page?.toString()}>
-                <SelectTrigger className="mt-1 h-9 border-zinc-700/50 bg-zinc-800/90 text-sm focus:border-emerald-700/50 focus:ring-emerald-800/30">
+                <SelectTrigger className="mt-1 h-9 border-zinc-700/50 bg-zinc-800/90 text-sm focus:border-blue-700/50 focus:ring-blue-800/30">
                   <SelectValue placeholder="Results to display" />
                 </SelectTrigger>
                 <SelectContent>
@@ -522,7 +522,7 @@ export function AccountSearchAnalysisForm({
         {/* Fixed button at the bottom */}
         <div className="mt-4 flex-shrink-0 border-t border-zinc-700/20 pt-4">
           <Button
-            className="flex w-full items-center gap-2 bg-emerald-700 text-white hover:bg-emerald-600"
+            className="flex w-full items-center gap-2 bg-blue-700 text-white hover:bg-blue-600"
             size="sm"
             type="button"
             icon={<Search className="h-4 w-4" />}
@@ -573,7 +573,7 @@ export function AccountSearchAnalysisForm({
           <AlertDialogFooter>
             <AlertDialogAction
               onClick={() => setShowValidationDialog(false)}
-              className="bg-emerald-700 hover:bg-emerald-600">
+              className="bg-blue-700 hover:bg-blue-600">
               Fix Domains
             </AlertDialogAction>
           </AlertDialogFooter>

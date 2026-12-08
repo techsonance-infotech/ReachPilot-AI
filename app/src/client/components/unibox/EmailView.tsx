@@ -1,6 +1,6 @@
 import { UniboxEmptyView } from "@/client/components/unibox/UniboxEmptyView";
 import { LinkedInMessageView } from "@/client/components/unibox/LinkedInMessageView";
-import { EmailRow, emailStatus } from "@instasdr/db";
+import { EmailRow, emailStatus } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { Letter } from "react-letter";
 import {
@@ -454,7 +454,7 @@ export function EmailView({
       <div className="sticky bottom-0 left-0 right-0 border-t border-[#e2e8f0] bg-white p-4 shadow-lg">
         <div className="space-y-3">
           {replySuccess && (
-            <div className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+            <div className="rounded-md border border-blue-200 bg-blue-50 p-3 text-sm text-blue-700">
               Reply sent successfully!
             </div>
           )}

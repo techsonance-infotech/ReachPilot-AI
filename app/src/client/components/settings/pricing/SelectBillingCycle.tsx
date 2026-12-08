@@ -19,7 +19,7 @@ export const SelectBillingCycle: React.FC<PlanTypeProps> = ({
         <button
           className={`rounded-md px-4 py-2 text-sm transition-colors ${billingCycle === "annual" ? "bg-zinc-800 text-white" : "text-zinc-400"}`}
           onClick={() => setBillingCycle("annual")}>
-          Annual <span className="ml-1 text-xs text-emerald-400">Save 20%</span>
+          Annual <span className="ml-1 text-xs text-blue-400">Save 20%</span>
         </button>
       </div>
     </div>

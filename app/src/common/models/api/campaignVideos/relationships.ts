@@ -1,4 +1,4 @@
-import { campaignVideoRow, contactRow } from "@instasdr/db";
+import { campaignVideoRow, contactRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const campaignVideoRowWithRelationships = campaignVideoRow.extend({

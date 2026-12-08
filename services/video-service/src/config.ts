@@ -18,8 +18,8 @@ const config = {
         accessKeyId: env.AWS_ACCESS_KEY_ID || "",
         secretAccessKey: env.AWS_SECRET_ACCESS_KEY || "",
         s3: {
-            inputBucket: env.AWS_S3_INPUT_BUCKET || "instasdr-input-videos",
-            outputBucket: env.AWS_S3_OUTPUT_BUCKET || "instasdr-public-videos",
+            inputBucket: env.AWS_S3_INPUT_BUCKET || "reachpilot-input-videos",
+            outputBucket: env.AWS_S3_OUTPUT_BUCKET || "reachpilot-public-videos",
         },
     },
     db: {

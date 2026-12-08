@@ -86,8 +86,8 @@ export function ContactSalesModal({
       <Dialog open={true} onOpenChange={handleClose}>
         <DialogContent className="border border-zinc-800 bg-zinc-900 sm:max-w-md">
           <DialogHeader className="text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10">
-              <CheckCircle className="h-6 w-6 text-green-500" />
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-blue-500/10">
+              <CheckCircle className="h-6 w-6 text-blue-500" />
             </div>
             <DialogTitle className="text-white">Thank You!</DialogTitle>
             <DialogDescription className="text-zinc-400">

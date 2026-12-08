@@ -1,5 +1,5 @@
 {
-    "name": "@instasdr/alert-service",
+    "name": "@reachpilot-ai/alert-service",
     "version": "1.0.0",
     "description": "",
     "main": "index.js",
@@ -33,7 +33,7 @@
     },
     "dependencies": {
         "@aws-sdk/client-sqs": "^3.614.0",
-        "@instasdr/db": "1.0.0",
+        "@reachpilot-ai/db": "1.0.0",
         "callsite": "^1.0.0",
         "dayjs": "^1.11.11",
         "dotenv": "^16.4.5",

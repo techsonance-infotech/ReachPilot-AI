@@ -14,7 +14,7 @@ import { Card } from "@/client/components/ui/card";
 import AccountInfoCard from "../AccountInfoCard";
 import { SiSalesforce } from "react-icons/si";
 import { SalesforceConfigureFormSchema } from "@/client/components/settings/salesforce/SalesforceConfigureForm";
-import { SalesforceAuthRow } from "@instasdr/db";
+import { SalesforceAuthRow } from "@reachpilot-ai/db";
 
 interface MapFieldsStepProps {
   salesforceAuth: SalesforceAuthRow;
@@ -206,7 +206,7 @@ function MapFieldsStep({
             <div className="flex justify-center">
               <Button
                 type="submit"
-                className="flex items-center rounded-md bg-[#006239] px-6 py-2 text-sm font-medium transition-colors hover:bg-opacity-90">
+                className="flex items-center rounded-md bg-[#2563eb] px-6 py-2 text-sm font-medium transition-colors hover:bg-opacity-90">
                 Next
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>

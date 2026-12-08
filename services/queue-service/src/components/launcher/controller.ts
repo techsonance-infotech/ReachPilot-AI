@@ -7,7 +7,7 @@ import { SQSMessage } from "@/models/common";
 import { launchCampaignMessage } from "@/models/queue/launcher";
 import log from "@/utils/log";
 import { addJob } from "@/workers";
-import { campaignStatus, campaignType } from "@instasdr/db";
+import { campaignStatus, campaignType, isIntentCampaign } from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 
 const profile = "LAUNCH_CAMPAIGN";
@@ -44,8 +44,11 @@ export async function launchCampaign(message: SQSMessage) {
         started_at: dayjs().toISOString(),
     });
 
-    // Invoke the job to generate campaign leads
-    if (campaign.type !== campaignType.Values["Trigger-Based"]) {
+    // Invoke the job to generate campaign leads for legacy campaign types only
+    if (
+        campaign.type !== campaignType.Values["Trigger-Based"] &&
+        !isIntentCampaign(campaign.type)
+    ) {
         await addJob(
             JobTypes.GenerateCampaignLeads,
             { campaignId },

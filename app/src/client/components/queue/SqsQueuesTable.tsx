@@ -26,7 +26,7 @@ export function SqsQueuesTable({ queues }: SqsQueuesTableProps) {
 
     if (queue.approximateNumberOfMessagesNotVisible > 0) {
       return (
-        <Badge className="bg-emerald-950/80 text-emerald-300 border-emerald-800/80 flex items-center gap-1 font-normal">
+        <Badge className="bg-blue-950/80 text-blue-300 border-blue-800/80 flex items-center gap-1 font-normal">
           <Activity className="h-3 w-3 animate-pulse" />
           Processing
         </Badge>
@@ -63,7 +63,7 @@ export function SqsQueuesTable({ queues }: SqsQueuesTableProps) {
       <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 overflow-hidden shadow-sm">
         <div className="px-5 py-4 border-b border-zinc-800 bg-zinc-950/60 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Radio className="h-4 w-4 text-emerald-400" />
+            <Radio className="h-4 w-4 text-blue-400" />
             <h3 className="text-sm font-semibold text-white">
               AWS / LocalStack SQS Queues
             </h3>
@@ -145,7 +145,7 @@ export function SqsQueuesTable({ queues }: SqsQueuesTableProps) {
                       <span
                         className={
                           q.approximateNumberOfMessagesNotVisible > 0
-                            ? "text-emerald-300 font-semibold"
+                            ? "text-blue-300 font-semibold"
                             : "text-zinc-500"
                         }
                       >

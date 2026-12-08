@@ -6,7 +6,7 @@ import {
     Client,
 } from "@microsoft/microsoft-graph-client";
 import config from "@/config";
-import { MailboxRow, EmailProxyRow } from "@instasdr/db";
+import { MailboxRow, EmailProxyRow } from "@reachpilot-ai/db";
 import log from "@/utils/log";
 import { decrypt } from "@/utils/encrypt";
 import { AuthError } from "@/utils/routes/AuthError";

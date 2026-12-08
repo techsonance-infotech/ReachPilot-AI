@@ -19,8 +19,8 @@ function validateUrl(url) {
             throw new Error("Only HTTPS URLs are allowed");
         }
 
-        // Add domain whitelist - allow instasdr domains
-        const allowedDomains = ["instasdr.ai", "vidoeshq.com"];
+        // Add domain whitelist - allow reachpilot domains
+        const allowedDomains = ["reachpilot.ai", "vidoeshq.com"];
         if (
             !allowedDomains.some((domain) => urlObj.hostname.includes(domain))
         ) {
@@ -85,13 +85,13 @@ export default async function handler(req, res) {
         }
 
         // Validate base URL to prevent SSRF
-        let baseUrl = process.env.INSTASDR_APP_URL || "https://app.instasdr.ai";
+        let baseUrl = process.env.REACHPILOT_APP_URL || "https://app.reachpilot.ai";
         if (!validateUrl(baseUrl)) {
             console.error(
-                "Invalid INSTASDR_APP_URL environment variable, using fallback",
+                "Invalid REACHPILOT_APP_URL environment variable, using fallback",
             );
             // Use fallback URL
-            baseUrl = "https://app.instasdr.ai";
+            baseUrl = "https://app.reachpilot.ai";
             if (!validateUrl(baseUrl)) {
                 console.error(
                     "Fallback URL also invalid, returning success anyway",

@@ -1,6 +1,6 @@
 import { supabase } from "@/services/supabase";
 import log from "@/utils/log";
-import { campaignRow, CampaignRow, ContactRow } from "@instasdr/db";
+import { campaignRow, CampaignRow, ContactRow } from "@reachpilot-ai/db";
 
 export async function getEmailById(emailId: string) {
     const { data, error } = await supabase

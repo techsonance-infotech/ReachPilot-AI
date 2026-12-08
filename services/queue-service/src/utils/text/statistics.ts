@@ -1,6 +1,6 @@
 import Sentiment from "sentiment";
 import assert from "assert";
-import { spamWords } from "@instasdr/prompts";
+import { spamWords } from "@reachpilot-ai/prompts";
 
 // 🔒 Security: Pre-compile regexes to prevent ReDoS attacks
 // This replaces dynamic regex creation with safer static regexes

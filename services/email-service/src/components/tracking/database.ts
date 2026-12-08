@@ -2,7 +2,7 @@ import { TrackingEvent } from "@/models/tracking";
 import pg from "@/services/db";
 import { supabase } from "@/services/supabase";
 import log from "@/utils/log";
-import { EmailSentiment } from "@instasdr/db";
+import { EmailSentiment } from "@reachpilot-ai/db";
 import dayjs from "dayjs";
 
 export async function getEmailById(emailId: string) {

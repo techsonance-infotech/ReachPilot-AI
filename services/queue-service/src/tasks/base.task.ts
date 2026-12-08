@@ -10,7 +10,7 @@ import {
     MailboxRow,
     mailboxStatus,
     WorkspaceSettingRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import { Dayjs } from "dayjs";
 import config from "@/config";

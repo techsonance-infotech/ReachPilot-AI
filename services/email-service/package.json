@@ -1,5 +1,5 @@
 {
-    "name": "@instasdr/email-service",
+    "name": "@reachpilot-ai/email-service",
     "version": "1.0.0",
     "description": "",
     "main": "index.js",
@@ -47,7 +47,7 @@
         "@azure/identity": "^4.3.0",
         "@azure/msal-node": "^2.9.2",
         "@googleapis/gmail": "^11.0.0",
-        "@instasdr/db": "1.0.0",
+        "@reachpilot-ai/db": "1.0.0",
         "@jrmdayn/googleapis-batcher": "^0.8.0",
         "@microsoft/microsoft-graph-client": "^3.0.7",
         "@supabase/supabase-js": "^2.50.0",

@@ -8,8 +8,9 @@ import {
 import {
     CampaignRow,
     campaignType,
+    isIntentCampaign,
     isLinkedInCampaignType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     scheduleEmailGenerationTask,
     scheduleVideoGenerationTask,
@@ -30,6 +31,14 @@ export const generateCampaignLeadsTask = task(
             logger.error("Campaign not found", {
                 campaignId,
             });
+            return;
+        }
+
+        if (isIntentCampaign(campaign.type)) {
+            logger.info(
+                "Skipping legacy generateCampaignLeadsTask for intent campaign",
+                { campaignId },
+            );
             return;
         }
 

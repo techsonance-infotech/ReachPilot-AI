@@ -18,7 +18,7 @@ const pool = new Pool({
 const MAIN_DOMAIN = process.env.MAIN_DOMAIN || "vidoeshq.com";
 const NGINX_CONFIG_DIR =
     process.env.NGINX_CONFIG_DIR || "/etc/nginx/conf.d/custom";
-const CERTBOT_EMAIL = process.env.CERTBOT_EMAIL || "antonio@instasdr.ai";
+const CERTBOT_EMAIL = process.env.CERTBOT_EMAIL || "antonio@reachpilot.ai";
 const CRON_SCHEDULE = process.env.CRON_SCHEDULE || "* * * * *";
 const AWS_S3_BUCKET_NAME = process.env.AWS_S3_BUCKET_NAME || "videoshq";
 const EMAIL_SERVICE_URL =
@@ -30,8 +30,8 @@ const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || "")
     .split(",")
     .map((e) => e.trim())
     .filter(Boolean);
-const INSTASDR_CONTACT_EMAIL =
-    process.env.INSTASDR_CONTACT_EMAIL || "hello@instasdr.ai";
+const REACHPILOT_CONTACT_EMAIL =
+    process.env.REACHPILOT_CONTACT_EMAIL || "hello@reachpilot.ai";
 
 let isProcessing = false;
 let processStartTime = 0;
@@ -408,7 +408,7 @@ async function sendFailureEmail(
 
         for (const adminEmail of ADMIN_EMAILS) {
             const body = new URLSearchParams({
-                from: INSTASDR_CONTACT_EMAIL,
+                from: REACHPILOT_CONTACT_EMAIL,
                 to: adminEmail,
                 subject: subject,
                 text: bodyText,
@@ -462,7 +462,7 @@ async function sendActivationEmail(client, baseDomain, workspaceId) {
 
         for (const adminEmail of ADMIN_EMAILS) {
             const body = new URLSearchParams({
-                from: INSTASDR_CONTACT_EMAIL,
+                from: REACHPILOT_CONTACT_EMAIL,
                 to: adminEmail,
                 subject: subject,
                 text: bodyText,

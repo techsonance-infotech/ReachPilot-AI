@@ -3,7 +3,7 @@ import {
     createCompanyDetailsBody,
     generateCompanyDetailsBody,
 } from "@/common/models/api/company/generate";
-import { companyDetailsRow } from "@instasdr/db";
+import { companyDetailsRow } from "@reachpilot-ai/db";
 import { route } from "@/server/utils/routes";
 import * as controller from "./controller";
 import * as db from "./database";

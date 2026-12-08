@@ -12,7 +12,7 @@ import { Badge } from "@/client/components/ui/badge";
 import {
   genericStatus,
   OrganizationWithAccountFitAnalysis,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { useFormik } from "formik";
 import { AlertCircle, ExternalLink, Info, Loader2, Search } from "lucide-react";
@@ -127,7 +127,7 @@ function CompanyCard({
 
     const score = company.account_fit_analysis.score;
     if (score >= 50) {
-      return "border-emerald-700/50 bg-emerald-900/30 text-emerald-400 font-medium";
+      return "border-blue-700/50 bg-blue-900/30 text-blue-400 font-medium";
     }
     return "border-zinc-600 bg-zinc-800/50 text-zinc-400 font-medium";
   };
@@ -397,8 +397,8 @@ function AccountSearchResults({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="relative isolate rounded-lg border border-emerald-800/20 bg-gradient-to-br from-zinc-900/95 via-zinc-800/80 to-zinc-900/90 p-6 shadow-lg shadow-black/30 backdrop-blur-[10px]">
-        <div className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-t from-transparent via-emerald-950/5 to-emerald-900/5 opacity-70"></div>
+      <div className="relative isolate rounded-lg border border-blue-800/20 bg-gradient-to-br from-zinc-900/95 via-zinc-800/80 to-zinc-900/90 p-6 shadow-lg shadow-black/30 backdrop-blur-[10px]">
+        <div className="pointer-events-none absolute inset-0 rounded-lg bg-gradient-to-t from-transparent via-blue-950/5 to-blue-900/5 opacity-70"></div>
 
         <div className="relative mb-4">
           <h2 className="text-xl font-semibold text-white">Preview Results</h2>
@@ -792,10 +792,10 @@ export function AccountSearchAnalysisStep() {
               !hasCompanies &&
               (() => {
                 return (
-                  <div className="flex min-h-[500px] items-center justify-center rounded-lg border border-emerald-900/20 bg-gradient-to-br from-zinc-900 via-zinc-900/90 to-emerald-950/20 p-8 shadow-lg">
+                  <div className="flex min-h-[500px] items-center justify-center rounded-lg border border-blue-900/20 bg-gradient-to-br from-zinc-900 via-zinc-900/90 to-blue-950/20 p-8 shadow-lg">
                     <div className="text-center">
-                      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-950/40 p-3 shadow-inner shadow-emerald-950/60">
-                        <Search className="h-8 w-8 text-emerald-400" />
+                      <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-950/40 p-3 shadow-inner shadow-blue-950/60">
+                        <Search className="h-8 w-8 text-blue-400" />
                       </div>
                       <h3 className="text-xl font-medium text-white">
                         No Results Yet

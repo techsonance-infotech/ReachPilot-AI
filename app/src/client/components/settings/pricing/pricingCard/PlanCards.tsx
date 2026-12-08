@@ -7,7 +7,7 @@ import { PlanCardButton } from "./PlanCardButtons";
 import { PlanCardHeader } from "./PlanHeader";
 import { useCancelSubscription } from "@/client/api/mutations/subscription";
 import CancelSubscriptionModal from "../cancelPlanModal";
-import { PricingPlanRow } from "@instasdr/db";
+import { PricingPlanRow } from "@reachpilot-ai/db";
 import { PlaneIcon, ChevronLeft, ChevronRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { subscriptionApi } from "@/client/api/query-keys/subscription";
@@ -376,7 +376,7 @@ export const PricingCards: React.FC<PlanCardsType> = ({
               }}
               className={`h-2 w-2 rounded-full transition-all duration-200 ${
                 index === currentSlide
-                  ? "scale-125 bg-green-500 shadow-sm shadow-green-500/30"
+                  ? "scale-125 bg-blue-500 shadow-sm shadow-blue-500/30"
                   : "bg-zinc-600 hover:scale-110 hover:bg-zinc-500"
               }`}
               aria-label={`Go to slide ${index + 1}`}></button>

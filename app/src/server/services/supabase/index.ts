@@ -1,4 +1,4 @@
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 import { createServerClient } from "@supabase/ssr";
 import { SupabaseClient, createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";

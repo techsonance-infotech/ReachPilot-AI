@@ -10,7 +10,7 @@ import {
   campaignType,
   CampaignType,
   unsubscribeType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { Form, FormikProps, FormikProvider } from "formik";
 import {
   Calendar,
@@ -32,7 +32,7 @@ import { PerformanceTrackingSection } from "./PerformanceTrackingSection";
 import { UnsubscribeSettingsSection } from "./UnsubscribeSettingsSection";
 import { AdditionalTestingLeadsSection } from "./AdditionalTestingLeadsSection";
 import React, { useState } from "react";
-import { isLinkedInCampaignType, WorkspaceSettingRow } from "@instasdr/db";
+import { isLinkedInCampaignType, WorkspaceSettingRow } from "@reachpilot-ai/db";
 import { Save } from "lucide-react";
 import { Input } from "@/client/components/forms/components/Input";
 import { Checkbox } from "@/client/components/ui/checkbox";
@@ -233,7 +233,7 @@ export function CampaignEmailConfig({
               <CardSection
                 heading={
                   <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-green-500/20 bg-green-500/10 text-green-500">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-500">
                       <Users className="h-5 w-5" />
                     </div>
                     Additional Testing Leads
@@ -264,7 +264,7 @@ export function CampaignEmailConfig({
               <CardSection
                 heading={
                   <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-green-500/20 bg-green-500/10 text-green-500">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-500">
                       <Calendar className="h-5 w-5" />
                     </div>
                     Sending Schedule
@@ -437,7 +437,7 @@ export function CampaignEmailConfig({
             {/* Save Button - Show for launched campaigns */}
             {onClickSaveCampaign && campaign.status !== "Draft" && (
               <Button
-                className="ring-offset-background focus-visible:ring-ring inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md border border-green-500/30 bg-green-500/10 px-6 py-6 text-lg font-medium text-green-500 shadow-xl transition-colors hover:bg-green-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                className="ring-offset-background focus-visible:ring-ring inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md border border-blue-500/30 bg-blue-500/10 px-6 py-6 text-lg font-medium text-blue-500 shadow-xl transition-colors hover:bg-blue-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
                 size="xl"
                 type="button"
                 onClick={async () => {
@@ -458,7 +458,7 @@ export function CampaignEmailConfig({
             {/* Launch Button - Show for draft campaigns or when not in edit mode */}
             {campaign.status === "Draft" && (
               <Button
-                className="ring-offset-background focus-visible:ring-ring hover:bg-primary/90 inline-flex h-10 w-[280px] items-center justify-center whitespace-nowrap rounded-md border-none bg-gradient-to-r from-[#006239] to-[#00825a] px-10 py-6 text-lg font-medium text-white shadow-xl transition-colors hover:from-[#00502f] hover:to-[#006c4a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+                className="ring-offset-background focus-visible:ring-ring hover:bg-primary/90 inline-flex h-10 w-[280px] items-center justify-center whitespace-nowrap rounded-md border-none bg-gradient-to-r from-[#2563eb] to-[#2563eb] px-10 py-6 text-lg font-medium text-white shadow-xl transition-colors hover:from-[#1d4ed8] hover:to-[#2563eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
                 size="xl"
                 type="button"
                 onClick={async () => {

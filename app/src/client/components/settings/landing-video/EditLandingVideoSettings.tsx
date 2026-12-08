@@ -4,7 +4,7 @@ import LandingPageSettingsForm from "../../videoLandingPage/VideoLandingPageSett
 import { LandingPageType } from "../../videoLandingPage/types";
 import { useQuery } from "@tanstack/react-query";
 import { videoLandingPageApi } from "@/client/api/query-keys/video-landing-page-settings";
-import { VideoLandingPageSettingsRow } from "@instasdr/db";
+import { VideoLandingPageSettingsRow } from "@reachpilot-ai/db";
 interface PageProps {
   params: {
     id: string;

@@ -25,7 +25,7 @@ import {
     emailStatus,
     isLinkedInCampaignType,
     videoJobStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const subscriptionCredits = z.object({
@@ -42,8 +42,8 @@ export const subscriptionCredits = z.object({
     bundle_credits: z.number(),
     one_time_setup_credits: z.number(),
     uploaded_contacts_per_month: z.number(),
-    instasdr_leads_per_month: z.number(),
-    instasdr_emails_per_month: z.number(),
+    reachpilot_leads_per_month: z.number(),
+    reachpilot_emails_per_month: z.number(),
     ab_tests: z.number(),
     chat_support: z.boolean().optional(),
     export_capabilities: z.boolean().optional(),
@@ -136,7 +136,7 @@ export async function getUsedEmailCountInTimeframe(
             .whereIn("workspace_id", workspaceIds)
             .where("created_at", ">=", startDate)
             .where("created_at", "<=", endDate)
-            .where("from_email", "!=", config.common.INSTASDR_CONTACT_EMAIL)
+            .where("from_email", "!=", config.common.REACHPILOT_CONTACT_EMAIL)
             .where("status", "=", emailStatus.Values.Sent);
 
         return Number(result[0].count);
@@ -675,8 +675,8 @@ const DEFAULT_USAGE: SubscriptionCredits = {
     bundle_credits: 0,
     one_time_setup_credits: 0,
     uploaded_contacts_per_month: 0,
-    instasdr_leads_per_month: 0,
-    instasdr_emails_per_month: 0,
+    reachpilot_leads_per_month: 0,
+    reachpilot_emails_per_month: 0,
     ab_tests: 0,
     ai_research_credits: 0,
     linkedin_campaigns: 0,
@@ -769,8 +769,8 @@ export async function getSubscriptionUsage(
         bundle_credits: bundleCredits,
         one_time_setup_credits: mailboxesUsed,
         uploaded_contacts_per_month: numberOfImportedContacts,
-        instasdr_leads_per_month: 0,
-        instasdr_emails_per_month: 0,
+        reachpilot_leads_per_month: 0,
+        reachpilot_emails_per_month: 0,
         ab_tests: numberOfABTestsCreated,
         ai_research_credits: aiResearchCredits,
         linkedin_campaigns: linkedinCampaignsUsed,

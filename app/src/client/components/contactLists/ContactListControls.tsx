@@ -6,7 +6,7 @@ import {
   useSearchParams,
 } from "next/navigation";
 import toast from "react-hot-toast";
-import { listViewType, ListViewType } from "@instasdr/db";
+import { listViewType, ListViewType } from "@reachpilot-ai/db";
 import { useDeleteList, useUpdateList } from "@/client/api/mutations/list";
 import { useRenameEntityModal } from "@/client/components/modals/rename/useRenameEntityModal";
 import { RenameEntityFormSchema } from "@/client/components/modals/rename/RenameEntityModal";
@@ -52,8 +52,8 @@ import NoPermissionModal from "../modals/NoPermissionModal";
 import { useCreditCheckModal } from "../modals/credit-check/hooks/useCreditCheckModal";
 import { useQuery } from "@tanstack/react-query";
 import { featureCheckApi } from "@/client/api/query-keys/featureCheck";
-import { CampaignType } from "@instasdr/db/src/types/knex";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { CampaignType } from "@reachpilot-ai/db/src/types/knex";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 type Params = { id: string };
 
@@ -72,8 +72,8 @@ export const linkedInSentimentSelectOptions = [
     dotColor: "#F6AD55",
     icon: CalendarClock,
   },
-  { value: "Replied", label: "Replied", dotColor: "#6DBF6D", icon: Reply },
-  { value: "Positive", label: "Positive", dotColor: "#6DBF6D", icon: ThumbsUp },
+  { value: "Replied", label: "Replied", dotColor: "#60a5fa", icon: Reply },
+  { value: "Positive", label: "Positive", dotColor: "#60a5fa", icon: ThumbsUp },
   { value: "Neutral", label: "Neutral", dotColor: "#8B8290", icon: Circle },
   {
     value: "Negative",
@@ -104,7 +104,7 @@ export const linkedInSentimentSelectOptions = [
   {
     value: "1st-follow-up",
     label: "1st Follow-up",
-    dotColor: "#37A169",
+    dotColor: "#3b82f6",
     icon: Inbox,
   },
   {
@@ -122,7 +122,7 @@ export const linkedInSentimentSelectOptions = [
   {
     value: "4th-follow-up",
     label: "4th Follow-up",
-    dotColor: "#25f5df",
+    dotColor: "#60a5fa",
     icon: Inbox,
   },
   {
@@ -140,13 +140,13 @@ export const linkedInSentimentSelectOptions = [
   {
     value: "Connected",
     label: "Connected",
-    dotColor: "#6DBF6D",
+    dotColor: "#60a5fa",
     icon: UserCheck,
   },
   {
     value: "Connect-w/o Message",
     label: "Connect-w/o Message",
-    dotColor: "#c4fb5e",
+    dotColor: "#93c5fd",
     icon: UserPlus,
   },
   {
@@ -166,12 +166,12 @@ export const linkedInSentimentSelectOptions = [
 export const emailSentimentSelectOptionsWithAll = [
   { value: "All", label: "All", dotColor: "#A0AEC0", icon: Circle },
   { value: "Sent", label: "Sent", dotColor: "#5B8BD0", icon: Send },
-  { value: "Replied", label: "Replied", dotColor: "#6DBF6D", icon: Reply },
+  { value: "Replied", label: "Replied", dotColor: "#60a5fa", icon: Reply },
   { value: "Opened", label: "Opened", dotColor: "#7F5AD5", icon: MailOpen },
   {
     value: "Clicked",
     label: "Clicked",
-    dotColor: "#37A169",
+    dotColor: "#3b82f6",
     icon: MousePointerClick,
   },
   {
@@ -198,7 +198,7 @@ export const emailSentimentSelectOptionsWithAll = [
     dotColor: "#A78BFA",
     icon: CalendarClock,
   },
-  { value: "Positive", label: "Positive", dotColor: "#6DBF6D", icon: ThumbsUp },
+  { value: "Positive", label: "Positive", dotColor: "#60a5fa", icon: ThumbsUp },
   {
     value: "Question",
     label: "Question",
@@ -233,7 +233,7 @@ export const emailSentimentSelectOptionsWithAll = [
   {
     value: "1st-follow-up",
     label: "1st Follow-up",
-    dotColor: "#37A169",
+    dotColor: "#3b82f6",
     icon: Inbox,
   },
   {
@@ -251,7 +251,7 @@ export const emailSentimentSelectOptionsWithAll = [
   {
     value: "4th-follow-up",
     label: "4th Follow-up",
-    dotColor: "#25f5df",
+    dotColor: "#60a5fa",
     icon: Inbox,
   },
   {
@@ -269,7 +269,7 @@ export const emailSentimentSelectOptionsWithAll = [
   {
     value: "Completed",
     label: "Completed",
-    dotColor: "#6DBF6D",
+    dotColor: "#60a5fa",
     icon: UserCheck,
   },
   {

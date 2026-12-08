@@ -28,7 +28,7 @@ import {
     HubspotAuthInsert,
     mailboxStatus,
     SalesforceAuthInsert,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { encrypt } from "@/server/utils/crypto";
 
 type ProfileResult = {
@@ -460,7 +460,7 @@ const authOptions: NextAuthOptions = {
                 } else if (account?.provider == "hubspot") {
                     return "/settings/hubspot";
                 } else {
-                    return "/";
+                    return "/dashboard";
                 }
             }
             switch (account?.provider) {

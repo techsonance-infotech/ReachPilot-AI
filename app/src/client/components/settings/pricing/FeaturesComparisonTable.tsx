@@ -6,7 +6,7 @@ import {
 } from "@/client/config/plan-features-comparison";
 import { cn } from "@/client/utils/cn";
 import { UNLIMITED_PLAN_CREDITS } from "@/common/constants";
-import { PricingPlanRow } from "@instasdr/db";
+import { PricingPlanRow } from "@reachpilot-ai/db";
 import { Check, Info, X } from "lucide-react";
 import React from "react";
 import { Feature } from "./type";
@@ -153,7 +153,7 @@ const FeatureValue = ({ feature }: { feature: GroupedFeature }) => {
       {!!feature.isBoolean &&
         // Boolean features show check/X marks
         (plan.value ? (
-          <Check className="mx-auto h-5 w-5 text-green-500" />
+          <Check className="mx-auto h-5 w-5 text-blue-500" />
         ) : (
           <X className="mx-auto h-5 w-5 text-gray-600" />
         ))}
@@ -163,7 +163,7 @@ const FeatureValue = ({ feature }: { feature: GroupedFeature }) => {
         <span
           className={cn("text-sm font-medium text-white", {
             "text-gray-600": plan.value === 0,
-            "text-green-400":
+            "text-blue-400":
               typeof plan.value === "number" && plan.value >= 999999,
           })}>
           {plan.displayValue}

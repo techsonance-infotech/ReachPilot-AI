@@ -22,7 +22,7 @@ const CustomToast = ({
 
   const bgColor =
     type === "success"
-      ? "bg-green-600"
+      ? "bg-blue-600"
       : type === "error"
         ? "bg-red-600"
         : "bg-gray-800";

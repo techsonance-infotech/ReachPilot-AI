@@ -190,7 +190,7 @@ async function testContextualResponses() {
                         selectedFAQContent: selectedFAQ.auto_response_text,
                         sellerName: "Raja Rao",
                         sellerTitle: "CEO",
-                        companyContext: "InstaSDR",
+                        companyContext: "ReachPilot-AI",
                         ctaUrl: "", // No CTA for redirect responses
                     });
 

@@ -20,7 +20,7 @@ import { LuSearch } from "react-icons/lu";
 import { TrashIcon, AlertTriangle } from "lucide-react";
 import { Spinner } from "../../ui/spinner";
 import dayjs from "dayjs";
-import { PricingPlanRow } from "@instasdr/db";
+import { PricingPlanRow } from "@reachpilot-ai/db";
 import { IoVideocamOutline } from "react-icons/io5";
 import { SubscriptionWithUsage } from "@/common/models/api/subscriptions";
 import { UNLIMITED_PLAN_CREDITS } from "@/common/constants";

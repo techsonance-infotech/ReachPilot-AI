@@ -1,6 +1,6 @@
 alter type "public"."credit_type" rename to "credit_type__old_version_to_be_dropped";
 
-create type "public"."credit_type" as enum ('bundle_credits','account_fit_analysis', 'account_search_credits', 'video_credits', 'email_warmup_credits', 'lead_enrichment_credits', 'customer_fit_credits', 'lead_search_credits', 'one_time_setup_credits', 'campaign_credits', 'email_credits', 'workspace_credits', 'seat_credits', 'linkedin_credits', 'uploaded_contacts_per_month', 'instasdr_leads_per_month', 'instasdr_emails_per_month', 'ab_tests');
+create type "public"."credit_type" as enum ('bundle_credits','account_fit_analysis', 'account_search_credits', 'video_credits', 'email_warmup_credits', 'lead_enrichment_credits', 'customer_fit_credits', 'lead_search_credits', 'one_time_setup_credits', 'campaign_credits', 'email_credits', 'workspace_credits', 'seat_credits', 'linkedin_credits', 'uploaded_contacts_per_month', 'reachpilot_leads_per_month', 'reachpilot_emails_per_month', 'ab_tests');
 
 alter table "public"."credit_usage_transactions" alter column credit_type type "public"."credit_type" using credit_type::text::"public"."credit_type";
 
@@ -13,9 +13,9 @@ alter table "public"."subscription_credit_usages" add column "campaign_credits" 
 
 alter table "public"."subscription_credit_usages" add column "email_credits" integer not null default 0;
 
-alter table "public"."subscription_credit_usages" add column "instasdr_emails_per_month" integer not null default 0;
+alter table "public"."subscription_credit_usages" add column "reachpilot_emails_per_month" integer not null default 0;
 
-alter table "public"."subscription_credit_usages" add column "instasdr_leads_per_month" integer not null default 0;
+alter table "public"."subscription_credit_usages" add column "reachpilot_leads_per_month" integer not null default 0;
 
 alter table "public"."subscription_credit_usages" add column "linkedin_credits" integer not null default 0;
 

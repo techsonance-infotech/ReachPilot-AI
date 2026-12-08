@@ -763,6 +763,7 @@ export type Database = {
           freeform_sample_subject: string | null
           freeform_target_audience: string | null
           id: string
+          intent_config: Json | null
           intro_video_url: string | null
           is_freeform_campaign: boolean | null
           lead_count: number
@@ -774,6 +775,7 @@ export type Database = {
           performance_tracking_enabled: boolean
           pitch_video_url: string | null
           recipient_timezone: Database["public"]["Enums"]["campaign_recipient_timezone_setting"]
+          safety_paused_until: string | null
           sending_schedule: Database["public"]["Enums"]["weekday"][]
           started_at: string | null
           status: Database["public"]["Enums"]["campaign_status"]
@@ -806,6 +808,7 @@ export type Database = {
           freeform_sample_subject?: string | null
           freeform_target_audience?: string | null
           id?: string
+          intent_config?: Json | null
           intro_video_url?: string | null
           is_freeform_campaign?: boolean | null
           lead_count?: number
@@ -817,6 +820,7 @@ export type Database = {
           performance_tracking_enabled?: boolean
           pitch_video_url?: string | null
           recipient_timezone?: Database["public"]["Enums"]["campaign_recipient_timezone_setting"]
+          safety_paused_until?: string | null
           sending_schedule?: Database["public"]["Enums"]["weekday"][]
           started_at?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
@@ -849,6 +853,7 @@ export type Database = {
           freeform_sample_subject?: string | null
           freeform_target_audience?: string | null
           id?: string
+          intent_config?: Json | null
           intro_video_url?: string | null
           is_freeform_campaign?: boolean | null
           lead_count?: number
@@ -860,6 +865,7 @@ export type Database = {
           performance_tracking_enabled?: boolean
           pitch_video_url?: string | null
           recipient_timezone?: Database["public"]["Enums"]["campaign_recipient_timezone_setting"]
+          safety_paused_until?: string | null
           sending_schedule?: Database["public"]["Enums"]["weekday"][]
           started_at?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
@@ -985,6 +991,13 @@ export type Database = {
           github_url: string | null
           headline: string | null
           id: string
+          intent_email_status:
+            | Database["public"]["Enums"]["intent_email_status"]
+            | null
+          intent_reason: string | null
+          intent_status:
+            | Database["public"]["Enums"]["intent_lead_status"]
+            | null
           last_name: string | null
           linkedin_url: string | null
           name: string | null
@@ -994,6 +1007,8 @@ export type Database = {
           seniority: string | null
           source: string | null
           source_id: string | null
+          source_post_id: string | null
+          source_post_url: string | null
           state: string | null
           subdepartments: string[] | null
           timezone: string | null
@@ -1032,6 +1047,13 @@ export type Database = {
           github_url?: string | null
           headline?: string | null
           id?: string
+          intent_email_status?:
+            | Database["public"]["Enums"]["intent_email_status"]
+            | null
+          intent_reason?: string | null
+          intent_status?:
+            | Database["public"]["Enums"]["intent_lead_status"]
+            | null
           last_name?: string | null
           linkedin_url?: string | null
           name?: string | null
@@ -1041,6 +1063,8 @@ export type Database = {
           seniority?: string | null
           source?: string | null
           source_id?: string | null
+          source_post_id?: string | null
+          source_post_url?: string | null
           state?: string | null
           subdepartments?: string[] | null
           timezone?: string | null
@@ -1079,6 +1103,13 @@ export type Database = {
           github_url?: string | null
           headline?: string | null
           id?: string
+          intent_email_status?:
+            | Database["public"]["Enums"]["intent_email_status"]
+            | null
+          intent_reason?: string | null
+          intent_status?:
+            | Database["public"]["Enums"]["intent_lead_status"]
+            | null
           last_name?: string | null
           linkedin_url?: string | null
           name?: string | null
@@ -1088,6 +1119,8 @@ export type Database = {
           seniority?: string | null
           source?: string | null
           source_id?: string | null
+          source_post_id?: string | null
+          source_post_url?: string | null
           state?: string | null
           subdepartments?: string[] | null
           timezone?: string | null
@@ -3241,6 +3274,127 @@ export type Database = {
           },
         ]
       }
+      intent_classifications: {
+        Row: {
+          confidence: number
+          country: string | null
+          created_at: string
+          decision_maker: boolean
+          id: string
+          is_buyer: boolean
+          is_hiring_employee: boolean
+          is_vendor_or_bde: boolean
+          model: string
+          post_id: string
+          prompt_version: string
+          raw_response: Json | null
+          reason: string
+          service_needed: string
+          stage: string
+        }
+        Insert: {
+          confidence: number
+          country?: string | null
+          created_at?: string
+          decision_maker: boolean
+          id?: string
+          is_buyer: boolean
+          is_hiring_employee: boolean
+          is_vendor_or_bde: boolean
+          model: string
+          post_id: string
+          prompt_version: string
+          raw_response?: Json | null
+          reason: string
+          service_needed: string
+          stage: string
+        }
+        Update: {
+          confidence?: number
+          country?: string | null
+          created_at?: string
+          decision_maker?: boolean
+          id?: string
+          is_buyer?: boolean
+          is_hiring_employee?: boolean
+          is_vendor_or_bde?: boolean
+          model?: string
+          post_id?: string
+          prompt_version?: string
+          raw_response?: Json | null
+          reason?: string
+          service_needed?: string
+          stage?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intent_classifications_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: true
+            referencedRelation: "intent_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      intent_posts: {
+        Row: {
+          author_headline: string | null
+          author_name: string | null
+          author_url: string
+          campaign_id: string
+          created_at: string
+          found_by_keyword: string
+          id: string
+          post_text: string
+          post_url: string
+          post_urn: string | null
+          posted_at_est: string
+          posted_at_raw: string
+          reject_reason: string | null
+          status: Database["public"]["Enums"]["intent_post_status"]
+        }
+        Insert: {
+          author_headline?: string | null
+          author_name?: string | null
+          author_url: string
+          campaign_id: string
+          created_at?: string
+          found_by_keyword: string
+          id?: string
+          post_text: string
+          post_url: string
+          post_urn?: string | null
+          posted_at_est: string
+          posted_at_raw: string
+          reject_reason?: string | null
+          status?: Database["public"]["Enums"]["intent_post_status"]
+        }
+        Update: {
+          author_headline?: string | null
+          author_name?: string | null
+          author_url?: string
+          campaign_id?: string
+          created_at?: string
+          found_by_keyword?: string
+          id?: string
+          post_text?: string
+          post_url?: string
+          post_urn?: string | null
+          posted_at_est?: string
+          posted_at_raw?: string
+          reject_reason?: string | null
+          status?: Database["public"]["Enums"]["intent_post_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "intent_posts_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       linkedin_accounts: {
         Row: {
           email: string
@@ -3290,6 +3444,60 @@ export type Database = {
             columns: ["workspace_id"]
             isOneToOne: false
             referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      linkedin_action_log: {
+        Row: {
+          account_id: string
+          action_type: Database["public"]["Enums"]["linkedin_action_type"]
+          campaign_id: string | null
+          created_at: string
+          error_message: string | null
+          id: string
+          idempotency_key: string | null
+          metadata: Json | null
+          status: Database["public"]["Enums"]["linkedin_action_status"]
+          target_url: string | null
+        }
+        Insert: {
+          account_id: string
+          action_type: Database["public"]["Enums"]["linkedin_action_type"]
+          campaign_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          idempotency_key?: string | null
+          metadata?: Json | null
+          status?: Database["public"]["Enums"]["linkedin_action_status"]
+          target_url?: string | null
+        }
+        Update: {
+          account_id?: string
+          action_type?: Database["public"]["Enums"]["linkedin_action_type"]
+          campaign_id?: string | null
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          idempotency_key?: string | null
+          metadata?: Json | null
+          status?: Database["public"]["Enums"]["linkedin_action_status"]
+          target_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "linkedin_action_log_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: false
+            referencedRelation: "linkedin_accounts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "linkedin_action_log_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
             referencedColumns: ["id"]
           },
         ]
@@ -3535,8 +3743,8 @@ export type Database = {
           gif_email: boolean
           hubspot_integration: boolean
           id: string
-          instasdr_emails_per_month: number
-          instasdr_leads_per_month: number
+          reachpilot_emails_per_month: number
+          reachpilot_leads_per_month: number
           interval: string
           is_deprecated: boolean
           is_enterprise_plan: boolean | null
@@ -3588,8 +3796,8 @@ export type Database = {
           gif_email?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           interval?: string
           is_deprecated?: boolean
           is_enterprise_plan?: boolean | null
@@ -3641,8 +3849,8 @@ export type Database = {
           gif_email?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           interval?: string
           is_deprecated?: boolean
           is_enterprise_plan?: boolean | null
@@ -3943,6 +4151,252 @@ export type Database = {
           },
         ]
       }
+      scraper_leads: {
+        Row: {
+          buying_signals: Json
+          campaign_id: string | null
+          company_name: string
+          confidence: number
+          contact_id: string | null
+          contacted_at: string | null
+          country: string | null
+          created_at: string
+          crm_lead_id: string | null
+          dedupe_key: string | null
+          domain: string | null
+          email: string | null
+          email_status: string
+          first_name: string | null
+          funded: boolean
+          funding_amount: string | null
+          funding_amount_usd: number | null
+          funding_date: string | null
+          funding_round: string | null
+          id: string
+          last_name: string | null
+          linkedin_search_url: string | null
+          linkedin_url: string | null
+          need_summary: string
+          prompt_version: string
+          raw_item_id: string | null
+          reason: string
+          role: string | null
+          score: number
+          service_match: string
+          signal_date: string
+          source: string
+          source_url: string
+          status: string
+          tier: string
+          updated_at: string
+          workspace_id: string
+        }
+        Insert: {
+          buying_signals?: Json
+          campaign_id?: string | null
+          company_name: string
+          confidence?: number
+          contact_id?: string | null
+          contacted_at?: string | null
+          country?: string | null
+          created_at?: string
+          crm_lead_id?: string | null
+          dedupe_key?: string | null
+          domain?: string | null
+          email?: string | null
+          email_status?: string
+          first_name?: string | null
+          funded?: boolean
+          funding_amount?: string | null
+          funding_amount_usd?: number | null
+          funding_date?: string | null
+          funding_round?: string | null
+          id?: string
+          last_name?: string | null
+          linkedin_search_url?: string | null
+          linkedin_url?: string | null
+          need_summary: string
+          prompt_version: string
+          raw_item_id?: string | null
+          reason: string
+          role?: string | null
+          score?: number
+          service_match: string
+          signal_date: string
+          source: string
+          source_url: string
+          status?: string
+          tier: string
+          updated_at?: string
+          workspace_id: string
+        }
+        Update: {
+          buying_signals?: Json
+          campaign_id?: string | null
+          company_name?: string
+          confidence?: number
+          contact_id?: string | null
+          contacted_at?: string | null
+          country?: string | null
+          created_at?: string
+          crm_lead_id?: string | null
+          dedupe_key?: string | null
+          domain?: string | null
+          email?: string | null
+          email_status?: string
+          first_name?: string | null
+          funded?: boolean
+          funding_amount?: string | null
+          funding_amount_usd?: number | null
+          funding_date?: string | null
+          funding_round?: string | null
+          id?: string
+          last_name?: string | null
+          linkedin_search_url?: string | null
+          linkedin_url?: string | null
+          need_summary?: string
+          prompt_version?: string
+          raw_item_id?: string | null
+          reason?: string
+          role?: string | null
+          score?: number
+          service_match?: string
+          signal_date?: string
+          source?: string
+          source_url?: string
+          status?: string
+          tier?: string
+          updated_at?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
+      scraper_page_cache: {
+        Row: {
+          content_text: string
+          created_at: string
+          domain: string
+          expires_at: string
+          status_code: number
+          url: string
+          url_hash: string
+        }
+        Insert: {
+          content_text: string
+          created_at?: string
+          domain: string
+          expires_at: string
+          status_code?: number
+          url: string
+          url_hash: string
+        }
+        Update: {
+          content_text?: string
+          created_at?: string
+          domain?: string
+          expires_at?: string
+          status_code?: number
+          url?: string
+          url_hash?: string
+        }
+        Relationships: []
+      }
+      scraper_raw_items: {
+        Row: {
+          created_at: string
+          external_id: string
+          id: string
+          meta: Json
+          posted_at: string
+          processed: boolean
+          processing_error: string | null
+          prompt_version: string | null
+          source: string
+          source_url: string
+          text: string
+          title: string
+          workspace_id: string
+        }
+        Insert: {
+          created_at?: string
+          external_id: string
+          id?: string
+          meta?: Json
+          posted_at: string
+          processed?: boolean
+          processing_error?: string | null
+          prompt_version?: string | null
+          source: string
+          source_url: string
+          text: string
+          title: string
+          workspace_id: string
+        }
+        Update: {
+          created_at?: string
+          external_id?: string
+          id?: string
+          meta?: Json
+          posted_at?: string
+          processed?: boolean
+          processing_error?: string | null
+          prompt_version?: string | null
+          source?: string
+          source_url?: string
+          text?: string
+          title?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
+      scraper_runs: {
+        Row: {
+          errors: Json
+          finished_at: string | null
+          id: string
+          items_classified: number
+          items_fetched: number
+          items_new: number
+          job_type: string
+          leads_created: number
+          leads_skipped_dedupe: number
+          started_at: string
+          status: string
+          trigger_type: string
+          workspace_id: string
+        }
+        Insert: {
+          errors?: Json
+          finished_at?: string | null
+          id?: string
+          items_classified?: number
+          items_fetched?: number
+          items_new?: number
+          job_type: string
+          leads_created?: number
+          leads_skipped_dedupe?: number
+          started_at?: string
+          status?: string
+          trigger_type?: string
+          workspace_id: string
+        }
+        Update: {
+          errors?: Json
+          finished_at?: string | null
+          id?: string
+          items_classified?: number
+          items_fetched?: number
+          items_new?: number
+          job_type?: string
+          leads_created?: number
+          leads_skipped_dedupe?: number
+          started_at?: string
+          status?: string
+          trigger_type?: string
+          workspace_id?: string
+        }
+        Relationships: []
+      }
       seller_personas: {
         Row: {
           company_name: string
@@ -4174,8 +4628,8 @@ export type Database = {
           email_credits: number
           email_warmup_credits: number
           id: number
-          instasdr_emails_per_month: number
-          instasdr_leads_per_month: number
+          reachpilot_emails_per_month: number
+          reachpilot_leads_per_month: number
           lead_enrichment_credits: number
           lead_search_credits: number
           linkedin_campaigns: number
@@ -4206,8 +4660,8 @@ export type Database = {
           email_credits?: number
           email_warmup_credits?: number
           id?: number
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -4238,8 +4692,8 @@ export type Database = {
           email_credits?: number
           email_warmup_credits?: number
           id?: number
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -4287,8 +4741,8 @@ export type Database = {
           export_capabilities: boolean
           hubspot_integration: boolean
           id: string
-          instasdr_emails_per_month: number
-          instasdr_leads_per_month: number
+          reachpilot_emails_per_month: number
+          reachpilot_leads_per_month: number
           lead_enrichment_credits: number
           lead_search_credits: number
           linkedin_campaigns: number
@@ -4327,8 +4781,8 @@ export type Database = {
           export_capabilities?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -4367,8 +4821,8 @@ export type Database = {
           export_capabilities?: boolean
           hubspot_integration?: boolean
           id?: string
-          instasdr_emails_per_month?: number
-          instasdr_leads_per_month?: number
+          reachpilot_emails_per_month?: number
+          reachpilot_leads_per_month?: number
           lead_enrichment_credits?: number
           lead_search_credits?: number
           linkedin_campaigns?: number
@@ -5660,6 +6114,7 @@ export type Database = {
         | "LinkedIn CSV Upload"
         | "Trigger-Based"
         | "LinkedIn Post Engagement"
+        | "LINKEDIN_INTENT_SEARCH"
       company_sizes:
         | "1-10"
         | "11-50"
@@ -5707,8 +6162,8 @@ export type Database = {
         | "seat_credits"
         | "linkedin_credits"
         | "uploaded_contacts_per_month"
-        | "instasdr_leads_per_month"
-        | "instasdr_emails_per_month"
+        | "reachpilot_leads_per_month"
+        | "reachpilot_emails_per_month"
         | "ab_tests"
         | "ai_research_credits"
         | "linkedin_campaigns"
@@ -5786,6 +6241,32 @@ export type Database = {
       email_test_status: "PENDING" | "SENT" | "FAILED"
       feedback_level: "Workspace" | "Campaign" | "Buyer persona"
       generic_status: "Ready" | "Success" | "Error" | "Loading"
+      intent_email_status: "FOUND" | "NOT_FOUND" | "ERROR"
+      intent_lead_status:
+        | "FOUND"
+        | "QUALIFIED"
+        | "APPROVED"
+        | "ENRICHED"
+        | "ENGAGED"
+      intent_post_status:
+        | "NEW"
+        | "REJECTED_RULE"
+        | "CLASSIFIED"
+        | "QUALIFIED"
+        | "REJECTED_LLM"
+      linkedin_action_status:
+        | "SUCCESS"
+        | "FAILED"
+        | "SKIPPED"
+        | "DRY_RUN"
+        | "BLOCKED_SAFETY"
+      linkedin_action_type:
+        | "SEARCH"
+        | "PROFILE_VIEW"
+        | "COMMENT"
+        | "LIKE"
+        | "CONNECT"
+        | "MESSAGE"
       lead_activity_type:
         | "email_sent"
         | "email_opened"
@@ -6027,6 +6508,7 @@ export const Constants = {
         "LinkedIn CSV Upload",
         "Trigger-Based",
         "LinkedIn Post Engagement",
+        "LINKEDIN_INTENT_SEARCH",
       ],
       company_sizes: [
         "1-10",
@@ -6079,8 +6561,8 @@ export const Constants = {
         "seat_credits",
         "linkedin_credits",
         "uploaded_contacts_per_month",
-        "instasdr_leads_per_month",
-        "instasdr_emails_per_month",
+        "reachpilot_leads_per_month",
+        "reachpilot_emails_per_month",
         "ab_tests",
         "ai_research_credits",
         "linkedin_campaigns",
@@ -6165,6 +6647,36 @@ export const Constants = {
       email_test_status: ["PENDING", "SENT", "FAILED"],
       feedback_level: ["Workspace", "Campaign", "Buyer persona"],
       generic_status: ["Ready", "Success", "Error", "Loading"],
+      intent_email_status: ["FOUND", "NOT_FOUND", "ERROR"],
+      intent_lead_status: [
+        "FOUND",
+        "QUALIFIED",
+        "APPROVED",
+        "ENRICHED",
+        "ENGAGED",
+      ],
+      intent_post_status: [
+        "NEW",
+        "REJECTED_RULE",
+        "CLASSIFIED",
+        "QUALIFIED",
+        "REJECTED_LLM",
+      ],
+      linkedin_action_status: [
+        "SUCCESS",
+        "FAILED",
+        "SKIPPED",
+        "DRY_RUN",
+        "BLOCKED_SAFETY",
+      ],
+      linkedin_action_type: [
+        "SEARCH",
+        "PROFILE_VIEW",
+        "COMMENT",
+        "LIKE",
+        "CONNECT",
+        "MESSAGE",
+      ],
       lead_activity_type: [
         "email_sent",
         "email_opened",

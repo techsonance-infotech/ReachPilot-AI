@@ -218,7 +218,7 @@ export function AddLeadsDomainUploadModal({
               <div className="rounded-lg border border-zinc-800 p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
-                    <CheckCircle className="mr-2 h-5 w-5 text-green-500" />
+                    <CheckCircle className="mr-2 h-5 w-5 text-blue-500" />
                     <span className="font-medium">{includeFile.name}</span>
                   </div>
                   <Button
@@ -262,7 +262,7 @@ export function AddLeadsDomainUploadModal({
               <div className="rounded-lg border border-zinc-800 p-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center">
-                    <CheckCircle className="mr-2 h-5 w-5 text-green-500" />
+                    <CheckCircle className="mr-2 h-5 w-5 text-blue-500" />
                     <span className="font-medium">{excludeFile.name}</span>
                   </div>
                   <Button
@@ -464,7 +464,7 @@ export function AddLeadsDomainUploadModal({
 
         <div className="space-y-4">
           <div className="rounded-lg border border-zinc-800 p-4">
-            <h4 className="mb-2 font-medium text-green-500">Include Domains</h4>
+            <h4 className="mb-2 font-medium text-blue-500">Include Domains</h4>
             <p className="text-sm text-zinc-400">
               {includeFile?.name} - {includeData.length} domains
             </p>

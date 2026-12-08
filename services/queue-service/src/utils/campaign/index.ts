@@ -5,7 +5,7 @@ import {
 import config from "@/config";
 import dayjs from "@/utils/dayjs";
 import log from "@/utils/log";
-import { CampaignLeadInfo, CampaignRow, Weekday } from "@instasdr/db";
+import { CampaignLeadInfo, CampaignRow, Weekday } from "@reachpilot-ai/db";
 
 export async function getEmailAndDomainInclusivity(
     leadInfo: CampaignLeadInfo,

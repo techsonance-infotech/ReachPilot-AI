@@ -16,7 +16,7 @@ import {
     companyDetailsRow,
     campaignAccountFitAnalysis,
     genericStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 export const generateDemoCampaignBody = z.object({
     url: z

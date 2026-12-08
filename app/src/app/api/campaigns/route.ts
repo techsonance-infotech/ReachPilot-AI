@@ -1,3 +1,3 @@
 export const dynamic = "force-dynamic";
 
-export { GET } from "@/server/components/campaigns/router";
+export { GET, createCampaignPost as POST } from "@/server/components/campaigns/router";

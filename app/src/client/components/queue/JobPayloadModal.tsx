@@ -105,7 +105,7 @@ export function JobPayloadModal({
                 className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white"
               >
                 {copiedError ? (
-                  <Check className="h-3 w-3 text-emerald-400" />
+                  <Check className="h-3 w-3 text-blue-400" />
                 ) : (
                   <Copy className="h-3 w-3" />
                 )}
@@ -128,14 +128,14 @@ export function JobPayloadModal({
               className="flex items-center gap-1 text-[11px] text-zinc-400 hover:text-white"
             >
               {copiedPayload ? (
-                <Check className="h-3 w-3 text-emerald-400" />
+                <Check className="h-3 w-3 text-blue-400" />
               ) : (
                 <Copy className="h-3 w-3" />
               )}
               {copiedPayload ? "Copied" : "Copy JSON"}
             </button>
           </div>
-          <pre className="max-h-60 overflow-auto rounded-lg bg-zinc-950 border border-zinc-800/80 p-3 font-mono text-xs text-emerald-400">
+          <pre className="max-h-60 overflow-auto rounded-lg bg-zinc-950 border border-zinc-800/80 p-3 font-mono text-xs text-blue-400">
             {JSON.stringify(job.payload, null, 2)}
           </pre>
         </div>

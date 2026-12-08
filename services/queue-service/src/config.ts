@@ -29,6 +29,11 @@ function getNumber(key: string, defaultValue: number) {
     return value && !isNaN(Number(value)) ? Number(value) : defaultValue;
 }
 
+function getCronExpr(key: string, defaultCron: string): string {
+    const value = env[key]?.trim();
+    return value ? value : defaultCron;
+}
+
 checkEnv("AWS_REGION", false);
 checkEnv("AWS_SQS_ENDPOINT", false);
 const disableLinker = !isFalsy(env.DISABLE_LINKER);
@@ -61,7 +66,7 @@ checkEnv("GEMINI_MODEL", isGeminiProvider);
 checkEnv("APOLLO_API_KEY");
 checkEnv("SUPABASE_URL");
 checkEnv("SUPABASE_SERVICE_ROLE_KEY");
-checkEnv("INSTASDR_CONTACT_EMAIL");
+checkEnv("REACHPILOT_CONTACT_EMAIL");
 checkEnv("PERPLEXITY_API_KEY", PROD);
 checkEnv("LANDING_PAGE_SERVICE_URL", false);
 checkEnv("ICY_PEAS_API_KEY");
@@ -74,7 +79,7 @@ const config = {
         AWS_SQS_ENDPOINT:
             env.AWS_SQS_ENDPOINT ?? `https://sqs.${awsRegion}.amazonaws.com`,
         AWS_LISTENER_QUEUE: env.AWS_LISTENER_QUEUE as string,
-        INSTASDR_CONTACT_EMAIL: env.INSTASDR_CONTACT_EMAIL as string,
+        REACHPILOT_CONTACT_EMAIL: env.REACHPILOT_CONTACT_EMAIL as string,
     },
     db: {
         URL: env.DATABASE_URL as string,
@@ -173,6 +178,56 @@ const config = {
     },
     esg: {
         DISABLED: disableESG,
+    },
+    scraper: {
+        enabled: !isFalsy(env.SCRAPER_ENABLED),
+        workspaceId: env.SCRAPER_WORKSPACE_ID?.trim() || "",
+        maxRawPerRun: getNumber("SCRAPER_MAX_RAW_PER_RUN", 100),
+        productHuntToken: env.PRODUCT_HUNT_TOKEN?.trim() || "",
+        reacherApiUrl: env.REACHER_API_URL?.trim() || "",
+        reacherApiKey: env.REACHER_API_KEY?.trim() || "",
+        reacherProxy: env.REACHER_PROXY_HOST?.trim()
+            ? {
+                  host: env.REACHER_PROXY_HOST.trim(),
+                  port: getNumber("REACHER_PROXY_PORT", 1080),
+                  username: env.REACHER_PROXY_USERNAME?.trim() || undefined,
+                  password: env.REACHER_PROXY_PASSWORD?.trim() || undefined,
+              }
+            : null,
+        emailVerifierProvider:
+            (env.EMAIL_VERIFIER_PROVIDER || "reacher").toLowerCase() ===
+            "million_verifier"
+                ? ("million_verifier" as const)
+                : ("reacher" as const),
+        crons: {
+            techCrunch: getCronExpr("SCRAPER_CRON_TECHCRUNCH", "15 */6 * * *"),
+            hnFreelancerEarly: getCronExpr(
+                "SCRAPER_CRON_HN_FREELANCER_EARLY",
+                "0 1,13 1-7 * *",
+            ),
+            hnFreelancerLate: getCronExpr(
+                "SCRAPER_CRON_HN_FREELANCER_LATE",
+                "0 13 8-31 * *",
+            ),
+            hnHiringEarly: getCronExpr(
+                "SCRAPER_CRON_HN_HIRING_EARLY",
+                "10 1,13 1-7 * *",
+            ),
+            hnHiringLate: getCronExpr(
+                "SCRAPER_CRON_HN_HIRING_LATE",
+                "10 13 8-31 * *",
+            ),
+            hnShow: getCronExpr("SCRAPER_CRON_HN_SHOW", "30 */6 * * *"),
+            productHuntDaily: getCronExpr(
+                "SCRAPER_CRON_PRODUCT_HUNT_DAILY",
+                "0 14 * * *",
+            ),
+            productHuntWeekly: getCronExpr(
+                "SCRAPER_CRON_PRODUCT_HUNT_WEEKLY",
+                "0 15 * * 0",
+            ),
+            pipeline: getCronExpr("SCRAPER_CRON_PIPELINE", "45 */6 * * *"),
+        },
     },
 };
 

@@ -4,7 +4,7 @@ import { createSupabaseServerClient } from "../supabase";
 import { getErrorMessage } from "@/server/utils/error";
 import { HubspotContactProperties } from "@/types";
 import config from "@/server/config";
-import { HubspotAuthInsert } from "@instasdr/db";
+import { HubspotAuthInsert } from "@reachpilot-ai/db";
 
 export async function getHubspotAuthDetails(workspaceId: string) {
     const supabase = await createSupabaseServerClient();

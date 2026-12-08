@@ -43,11 +43,11 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
-                    "Hi Akash,\n\nI'm Raja from InstaSDR.ai.\nSoftware engineering bottlenecks can cost 25% in development velocity.\nIf your company faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nWhat are your thoughts?",
+                    "Hi Akash,\n\nI'm Raja from reachpilot.ai.\nSoftware engineering bottlenecks can cost 25% in development velocity.\nIf your company faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nWhat are your thoughts?",
                 action: "message",
                 _id: "msg-1",
             },
@@ -85,7 +85,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "Marketing director at tech company",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date(
                     Date.now() - 7 * 24 * 60 * 60 * 1000,
@@ -154,7 +154,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.NEGATIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -205,7 +205,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -247,11 +247,11 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "Sales director at enterprise company",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
-                    "Hi Mike,\n\nI'm Raja from InstaSDR.ai.\nSales teams often struggle with lead qualification efficiency.\nIf your company faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nWhat are your thoughts?",
+                    "Hi Mike,\n\nI'm Raja from reachpilot.ai.\nSales teams often struggle with lead qualification efficiency.\nIf your company faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nWhat are your thoughts?",
                 action: "connect",
                 _id: "msg-5",
             },
@@ -298,13 +298,13 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date(
                     Date.now() - 6 * 24 * 60 * 60 * 1000,
                 ).toISOString(),
                 message:
-                    "Hi Stephen,\n\nI'm Raja from InstaSDR.ai.\nProduct development delays can cost 25% in time to market.\nIf your fintech startup faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.",
+                    "Hi Stephen,\n\nI'm Raja from reachpilot.ai.\nProduct development delays can cost 25% in time to market.\nIf your fintech startup faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.",
                 action: "message",
                 _id: "msg-6a",
             },
@@ -350,7 +350,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "CTO at enterprise software company",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date(
                     Date.now() - 5 * 24 * 60 * 60 * 1000,
@@ -411,7 +411,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.NEGATIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -461,7 +461,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -503,7 +503,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "HR director at tech company",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -552,13 +552,13 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date(
                     Date.now() - 8 * 24 * 60 * 60 * 1000,
                 ).toISOString(),
                 message:
-                    "Hi Larry,\n\nI'm Raja from InstaSDR.ai.\nFinancial inefficiencies can cost 25% in operational budget.\nIf your company faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.",
+                    "Hi Larry,\n\nI'm Raja from reachpilot.ai.\nFinancial inefficiencies can cost 25% in operational budget.\nIf your company faces maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.",
                 action: "message",
                 _id: "msg-11a",
             },
@@ -613,7 +613,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "Head of Design at design agency",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -663,7 +663,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.NEGATIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -714,7 +714,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -756,7 +756,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "CISO at financial services",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -805,7 +805,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -847,7 +847,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "Senior Software Engineer",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date(
                     Date.now() - 10 * 24 * 60 * 60 * 1000,
@@ -927,7 +927,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.NEGATIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -977,7 +977,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -1018,11 +1018,11 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "General Counsel",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
-                    "Hi Bill,\n\nI'm Raja from InstaSDR.ai.\nCompliance bottlenecks can cost 25% in legal efficiency.\nIf your legal team faces maximizing ROI on processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nWhat are your thoughts?",
+                    "Hi Bill,\n\nI'm Raja from reachpilot.ai.\nCompliance bottlenecks can cost 25% in legal efficiency.\nIf your legal team faces maximizing ROI on processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nWhat are your thoughts?",
                 action: "connect",
                 _id: "msg-20",
             },
@@ -1067,7 +1067,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -1108,7 +1108,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "Director of Customer Success",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -1159,7 +1159,7 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.NEGATIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -1210,11 +1210,11 @@ export const mockLinkedInProspects: Prospect[] = [
             },
         ],
         replySentimentStatus: ProspectSentimentStatus.POSITIVE,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
-                    "Hi Rajan,\n\nI'm Raja from InstaSDR.ai.\nInvestment inefficiencies can cost 25% in portfolio returns.\nIf your portfolio companies face maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nIs this something you'd be interested in discussing?",
+                    "Hi Rajan,\n\nI'm Raja from reachpilot.ai.\nInvestment inefficiencies can cost 25% in portfolio returns.\nIf your portfolio companies face maximizing ROI on sales processes, we can fix it.\nOur AI-driven sales solutions increase efficiency.\nWe've partnered with industry leaders to enhance sales productivity.\nI'd LOVE to share exclusive access to our AI-driven sales platform for a limited time.\nIs this something you'd be interested in discussing?",
                 action: "inmail",
                 _id: "msg-24",
             },
@@ -1251,7 +1251,7 @@ export const mockLinkedInProspects: Prospect[] = [
         notes: "Supply Chain Director",
         customFields: {},
         replySentimentStatus: ProspectSentimentStatus.UNANSWERED,
-        messagesSentFromInstaSDR: [
+        messagesSentFromReachPilot: [
             {
                 time: new Date().toISOString(),
                 message:
@@ -1331,7 +1331,7 @@ export const mockLinkedInCampaign: LinkedInCampaign = {
         Weekday.Fri,
     ],
     current_workspace_id: "mock-workspace",
-    instaSDRCampaignId: "mock-instasdr-campaign",
+    reachPilotCampaignId: "mock-reachpilot-campaign",
     senderName: "Raja Rao DV",
     senderProfileImage:
         "https://media.licdn.com/dms/image/v2/D5603AQEvPpAi5LixVw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1712881564573?e=2147483647&v=beta&t=jEhGaV3vXoyCAgt5MuX23FgCwsRFistUWAG7zaN-uj8",

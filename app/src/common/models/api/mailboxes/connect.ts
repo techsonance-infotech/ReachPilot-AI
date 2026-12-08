@@ -1,4 +1,4 @@
-import { mailboxProvider } from "@instasdr/db";
+import { mailboxProvider } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const connectMailboxBody = z.object({

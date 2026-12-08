@@ -19,7 +19,7 @@ import {
     EmailSentiment,
     EmailStatus,
     emailStatus,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import addressparser from "nodemailer/lib/addressparser";
 import * as hubspot from "@/services/hubspot";
 import * as salesforce from "@/services/salesforce";

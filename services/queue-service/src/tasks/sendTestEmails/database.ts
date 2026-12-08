@@ -1,4 +1,4 @@
-import { CampaignMetadata } from "@instasdr/db";
+import { CampaignMetadata } from "@reachpilot-ai/db";
 import { EmailTests, EmailTestStatus } from "../../../../../db/src/types/knex";
 import log from "@/utils/log";
 import pg from "@/services/db";

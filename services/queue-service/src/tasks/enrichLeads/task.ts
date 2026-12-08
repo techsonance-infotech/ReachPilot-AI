@@ -11,7 +11,7 @@ import {
 } from "@/tasks/enrichLeads/controller";
 import { splitIntoChunks } from "@/utils/array";
 import { isVideoCampaign } from "@/tasks/base.task";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isIntentCampaign, isLinkedInCampaignType } from "@reachpilot-ai/db";
 
 const enrichLeadsPayload = z.object({
     campaignId: z.string().optional(),
@@ -29,6 +29,13 @@ export const enrichLeadsTask = task(
                 logger.error("Campaign not found", {
                     campaignId,
                 });
+                return;
+            }
+            if (isIntentCampaign(campaign.type)) {
+                logger.info(
+                    "Skipping legacy enrichLeadsTask for intent campaign",
+                    { campaignId },
+                );
                 return;
             }
             if (!isLinkedInCampaignType(campaign.type)) {
@@ -52,6 +59,9 @@ export const enrichLeadsTask = task(
         for (const campaignChunk of campaignChunks) {
             await Promise.allSettled(
                 campaignChunk.map(async (campaign) => {
+                    if (isIntentCampaign(campaign.type)) {
+                        return;
+                    }
                     if (!isLinkedInCampaignType(campaign.type)) {
                         await enrichLeadsForCampaign(campaign, logger);
                     }

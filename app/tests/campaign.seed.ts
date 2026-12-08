@@ -13,22 +13,22 @@ const user = {
 };
 
 const companyDetails = {
-    company_name: process.env.E2E_TEST_COMPANY_NAME || "InstaSDR",
+    company_name: process.env.E2E_TEST_COMPANY_NAME || "ReachPilot-AI",
     company_website:
-        process.env.E2E_TEST_COMPANY_WEBSITE || "https://instasdr.ai",
+        process.env.E2E_TEST_COMPANY_WEBSITE || "https://reachpilot.ai",
     company_overview:
         process.env.E2E_TEST_COMPANY_OVERVIEW ||
         "AI-powered sales development platform that automates outbound sales while maintaining a personal touch.",
     use_in_campaigns: true,
     company_description:
         process.env.E2E_TEST_COMPANY_DESCRIPTION ||
-        "InstaSDR is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, InstaSDR enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
+        "ReachPilot-AI is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, ReachPilot-AI enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
     offerings:
         process.env.E2E_TEST_OFFERINGS ||
         "AI sales development platform, automated email campaigns, buyer persona generation, sales intelligence tools, CRM integration.",
     competitive_advantage:
         process.env.E2E_TEST_COMPETITIVE_ADVANTAGE ||
-        "InstaSDR's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
+        "ReachPilot-AI's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
     competitors: ["Apollo.io", "Outreach.io", "SalesLoft", "Reply.io"],
     buyers: [
         "VP of Sales",
@@ -45,9 +45,9 @@ const companyDetails = {
     industries: ["B2B SaaS", "Technology", "Sales Tech", "AI Solutions"],
     linkedin_url:
         process.env.E2E_TEST_LINKEDIN_URL ||
-        "https://linkedin.com/company/instasdr",
+        "https://linkedin.com/company/reachpilot",
     twitter_url:
-        process.env.E2E_TEST_TWITTER_URL || "https://twitter.com/instasdr",
+        process.env.E2E_TEST_TWITTER_URL || "https://twitter.com/reachpilot",
     company_address:
         process.env.E2E_TEST_COMPANY_ADDRESS ||
         "525 Market St, San Francisco, CA 94105",
@@ -233,7 +233,7 @@ export async function seedE2ECampaignUser() {
         name: user.name,
         title: "Senior Sales Executive",
         company_name: "InstSDR",
-        company_url: "https://instasdr.ai",
+        company_url: "https://reachpilot.ai",
         signature_html: `<p>Best regards,<br>${user.name}<br>Senior Sales Executive<br>InstSDR</p>`,
         signature_text: `Best regards,\n${user.name}\nSenior Sales Executive\nInstSDR`,
         workspace_id: workspaceId,

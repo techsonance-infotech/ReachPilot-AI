@@ -32,7 +32,7 @@ const PROD = env.NODE_ENV === "production";
 // URL validation options for different types of services
 const defaultUrlOptions: URLValidationOptions = {
     allowHttp: !PROD, // Allow HTTP only in development
-    allowedDomains: ["instasdr.ai", "supabase.co", "supabase.com","onrender.com"],
+    allowedDomains: ["reachpilot.ai", "supabase.co", "supabase.com","onrender.com"],
     allowLocalhost: !PROD,
     allowPrivateNetworks: !PROD,
 };

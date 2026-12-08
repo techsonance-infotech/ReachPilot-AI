@@ -144,7 +144,7 @@ const CampaignProgress = ({
               hovered === "waiting"
                 ? "border-amber-400/50 bg-amber-500/90"
                 : hovered === "completed"
-                  ? "border-emerald-400/50 bg-emerald-500/90"
+                  ? "border-blue-400/50 bg-blue-500/90"
                   : hovered === "skipped"
                     ? "border-red-400/50 bg-red-500/90"
                     : "border-zinc-400/50 bg-zinc-500/90"
@@ -187,7 +187,7 @@ const CampaignProgress = ({
               {showAccounts && (
                 <div className="rounded-lg border border-zinc-600 bg-zinc-700/50 px-4 py-2">
                   <div className="flex items-center space-x-2">
-                    <div className="h-2 w-2 rounded-full bg-emerald-400" />
+                    <div className="h-2 w-2 rounded-full bg-blue-400" />
                     <span className="font-semibold text-white">
                       {accountTotal}
                     </span>
@@ -223,7 +223,7 @@ const CampaignProgress = ({
                 <span>In Progress</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="h-3 w-3 rounded-full bg-emerald-500"></div>
+                <div className="h-3 w-3 rounded-full bg-blue-500"></div>
                 <span>Completed</span>
               </div>
               {skipped !== undefined && (
@@ -280,7 +280,7 @@ const CampaignProgress = ({
               {/* Completed Segment */}
               {completedPct > 0 && (
                 <div
-                  className={`absolute top-0 h-full cursor-pointer bg-gradient-to-r from-emerald-500 to-emerald-600 transition-all duration-500 ease-out hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] ${
+                  className={`absolute top-0 h-full cursor-pointer bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-500 ease-out hover:shadow-[0_0_15px_rgba(59, 130, 246,0.3)] ${
                     waitingPct === 0 && inProgressPct === 0 && skippedPct === 0
                       ? "rounded-lg"
                       : waitingPct === 0 && inProgressPct === 0
@@ -434,12 +434,12 @@ const CampaignProgress = ({
               </div>
 
               {/* Completed Card */}
-              <div className="group relative overflow-hidden rounded-lg border border-zinc-800 transition-all duration-300 hover:border-emerald-500/40 hover:shadow-lg">
+              <div className="group relative overflow-hidden rounded-lg border border-zinc-800 transition-all duration-300 hover:border-blue-500/40 hover:shadow-lg">
                 <div className="p-4">
                   <div className="mb-3 flex items-center justify-between">
                     <div className="flex items-center">
-                      <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20">
-                        <CheckCircle className="h-4 w-4 text-emerald-400" />
+                      <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/20">
+                        <CheckCircle className="h-4 w-4 text-blue-400" />
                       </div>
                       <span className="text-base font-semibold text-white">
                         Completed
@@ -449,7 +449,7 @@ const CampaignProgress = ({
                       <Info className="h-4 w-4 cursor-pointer text-zinc-400" />
                     </INTooltip>
                   </div>
-                  <div className="mb-3 text-3xl font-bold text-emerald-400">
+                  <div className="mb-3 text-3xl font-bold text-blue-400">
                     {completed.toLocaleString()}
                   </div>
                   <div className="flex items-center justify-between">
@@ -458,7 +458,7 @@ const CampaignProgress = ({
                     </span>
                     <div className="h-1.5 w-16 rounded-full bg-zinc-600">
                       <div
-                        className="h-full rounded-full bg-emerald-400 transition-all duration-700 ease-out"
+                        className="h-full rounded-full bg-blue-400 transition-all duration-700 ease-out"
                         style={{ width: `${Math.min(completedPct * 2, 100)}%` }}
                       />
                     </div>
@@ -726,12 +726,12 @@ const CampaignProgress = ({
 
               {/* Completed Card */}
               <div
-                className={`group relative overflow-hidden rounded-lg border border-zinc-800 transition-all duration-300 hover:border-emerald-500/40 hover:shadow-lg ${showAccounts ? "p-3" : "p-4"}`}>
+                className={`group relative overflow-hidden rounded-lg border border-zinc-800 transition-all duration-300 hover:border-blue-500/40 hover:shadow-lg ${showAccounts ? "p-3" : "p-4"}`}>
                 <div className="relative z-10">
                   <div className="mb-3 flex items-center justify-between">
                     <div className="flex items-center">
-                      <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20">
-                        <CheckCircle className="h-4 w-4 text-emerald-400" />
+                      <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/20">
+                        <CheckCircle className="h-4 w-4 text-blue-400" />
                       </div>
                       <span
                         className={`font-semibold text-white ${showAccounts ? "text-sm" : "text-base"}`}>

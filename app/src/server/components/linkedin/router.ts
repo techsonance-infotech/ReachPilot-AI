@@ -1,6 +1,6 @@
 import { route } from "@/server/utils/routes";
 import * as db from "./database";
-import { linkedinAccountInsert, linkedinAccountRow } from "@instasdr/db";
+import { linkedinAccountInsert, linkedinAccountRow } from "@reachpilot-ai/db";
 import { assertCanCreateLinkedInSeat } from "@/server/components/subscription-usage/database";
 import { getActiveSubscriptionForWorkspace } from "@/server/components/subscriptions/database";
 import { deductCredits } from "../subscription-credits/credit-manager";

@@ -11,7 +11,7 @@ import {
     emailStatus,
     WorkspaceRow,
     ContactUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 export async function getEmailById(
     id: string,

@@ -47,9 +47,9 @@ import {
   DialogTitle,
 } from "@/client/components/ui/dialog";
 import toast from "react-hot-toast";
-import { ResponseHandlingRule, ResponseType } from "@instasdr/db";
+import { ResponseHandlingRule, ResponseType } from "@reachpilot-ai/db";
 import { useUpdateCampaignMetadataField } from "@/client/api/mutations/campaign";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 import { ResponseHandlingDisabled } from "./ResponseHandlingDisabled";
 
 // Response type configurations with icons and descriptions
@@ -541,7 +541,7 @@ export function ResponseHandlingStep() {
                   <span
                     className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${
                       rule.is_enabled
-                        ? "border-green-500/30 bg-green-900/30 text-green-300"
+                        ? "border-blue-500/30 bg-blue-900/30 text-blue-300"
                         : "border-red-500/30 bg-red-900/30 text-red-300"
                     }`}>
                     {rule.is_enabled ? "Enabled" : "Disabled"}
@@ -812,7 +812,7 @@ export function ResponseHandlingStep() {
                   </div>
                 )}
                 <div className="flex items-center gap-2">
-                  <div className="h-2 w-2 rounded-full bg-green-400" />
+                  <div className="h-2 w-2 rounded-full bg-blue-400" />
                   <span className="text-sm text-zinc-400">
                     {
                       rules.filter((rule) => {
@@ -883,7 +883,7 @@ export function ResponseHandlingStep() {
                 onClick={() => toggleSection("engagement")}
                 className="flex w-full items-center justify-between p-6 transition-colors hover:bg-zinc-800/50">
                 <div className="flex items-center gap-3">
-                  <div className="h-4 w-4 rounded-full border border-green-500/30 bg-green-500/20"></div>
+                  <div className="h-4 w-4 rounded-full border border-blue-500/30 bg-blue-500/20"></div>
                   <h3 className="text-xl font-semibold text-zinc-200">
                     Engagement Responses
                   </h3>

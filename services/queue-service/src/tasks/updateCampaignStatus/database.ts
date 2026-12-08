@@ -7,7 +7,7 @@ import {
     campaignType,
     campaignStatus,
     CampaignRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import dayjs from "@/utils/dayjs";
 import config from "@/config";
 import pg from "@/services/db";

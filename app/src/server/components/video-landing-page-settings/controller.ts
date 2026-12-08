@@ -4,7 +4,7 @@ import {
     VideoLandingPageSettingsInsert,
     VideoLandingPageSettingsRow,
     VideoLandingPageSettingsUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 export async function getVideoLandingPageSettings(
     workspaceId: string,

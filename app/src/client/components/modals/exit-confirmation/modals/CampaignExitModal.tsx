@@ -60,7 +60,7 @@ export function CampaignExitModal({
           <Button
             onClick={onClickSaveAndExit}
             isLoading={isLoading}
-            className="h-8 rounded-md bg-[#006139] px-3 py-1.5 text-xs font-normal text-white shadow-none transition-all duration-200 hover:bg-[#00512F]"
+            className="h-8 rounded-md bg-[#2563eb] px-3 py-1.5 text-xs font-normal text-white shadow-none transition-all duration-200 hover:bg-[#1d4ed8]"
             icon={<Save className="h-4 w-4" />}>
             Save & Exit
           </Button>

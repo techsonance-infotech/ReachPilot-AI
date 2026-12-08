@@ -28,7 +28,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { SquarePenIcon, Trash2 } from "lucide-react";
 import { DeleteLinkedinAccountAlertDialog } from "./DeleteLinkedinAccountAlertDialog";
-import { LinkedinAccountRow } from "@instasdr/db";
+import { LinkedinAccountRow } from "@reachpilot-ai/db";
 import { SellerPersonaRowWithMailboxes } from "@/common/models/api/sellerPersonas/relationships";
 import { AxiosError } from "axios";
 import { Spinner } from "../../ui/spinner";
@@ -45,10 +45,10 @@ const getStatusConfig = (status: string) => {
     case "active":
       return {
         icon: CheckCircleIcon,
-        textColor: "text-green-200",
-        iconColor: "text-green-200",
+        textColor: "text-blue-200",
+        iconColor: "text-blue-200",
         bgClass: "bg-transparent",
-        borderColor: "border-green-500/20",
+        borderColor: "border-blue-500/20",
         label: "Active",
       };
     case "Re-login":
@@ -156,7 +156,7 @@ const LiAccountList = ({ userId, current_workspace_id }: props) => {
         for (const campaign of campaignsToPause) {
           try {
             await pauseLinkedInCampaign({
-              campaignId: campaign.instaSDRCampaignId,
+              campaignId: campaign.reachPilotCampaignId,
               body: {
                 campaignId: campaign._id,
                 liEmail: campaign.liEmail,

@@ -9,7 +9,7 @@ import {
 import { decrypt } from "@/utils/encrypt";
 import log from "@/utils/log";
 import { ApiError } from "@/utils/routes/ApiError";
-import { mailboxProvider, MailboxRow } from "@instasdr/db";
+import { mailboxProvider, MailboxRow } from "@reachpilot-ai/db";
 import axios, { Axios, AxiosError } from "axios";
 
 class LeadwarmClient {

@@ -6,7 +6,7 @@ import {
     EmailActivityEventInsert,
     emailStatus,
     MailboxRow,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import config from "@/config";
 import dayjs from "@/utils/dayjs";
 import pg from "@/services/db";

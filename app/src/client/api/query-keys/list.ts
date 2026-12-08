@@ -1,6 +1,6 @@
 import apiClient from "@/client/services/api";
 import { ListRowWithCount } from "@/common/models/api/lists/relationships";
-import { ListRow, ListType } from "@instasdr/db";
+import { ListRow, ListType } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const listApi = createQueryKeys("lists", {

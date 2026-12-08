@@ -29,7 +29,7 @@ import {
   genericStatus,
   videoJobStatus,
   WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import React, {
   createContext,
@@ -406,7 +406,7 @@ export function CampaignCreationProvider({
   let isViewOnly;
   if (campaign && campaign.type == "LinkedIn") {
     const linkedinCampaignStatus = (linkedInCampaigns?.campaigns || []).find(
-      (camp) => camp.instaSDRCampaignId == campaign.id,
+      (camp) => camp.reachPilotCampaignId == campaign.id,
     );
     // Check if current step is editable even for launched campaigns
     const isEditableStep = editableCampaignSteps.linkedin.includes(stepName);
@@ -633,7 +633,7 @@ export function CampaignCreationProvider({
           current_workspace_id:
             user?.user?.app_metadata?.current_workspace_id || "",
           isDraftCampaign: true,
-          instaSDRCampaignId: campaignData.id,
+          reachPilotCampaignId: campaignData.id,
           total_recipients: campaignData.lead_count || 0,
           workflowId:
             campaignData?.metadata?.wizard?.steps?.linkedinsequence

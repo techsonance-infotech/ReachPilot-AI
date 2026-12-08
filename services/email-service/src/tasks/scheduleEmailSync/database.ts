@@ -4,7 +4,7 @@ import {
     MAILBOX_MAX_RETRIES,
 } from "@/tasks/syncEmails/controller";
 import log from "@/utils/log";
-import { MailboxRow, mailboxStatus } from "@instasdr/db";
+import { MailboxRow, mailboxStatus } from "@reachpilot-ai/db";
 
 export async function getAllConnectedMailboxes() {
     try {

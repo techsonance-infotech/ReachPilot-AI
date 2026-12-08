@@ -5,7 +5,7 @@ import {
     deleteSalesforceAuth,
     getAllSalesforceCampaignMembers,
 } from "./database";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import { PaginationSearchParam } from "@/common/models/common";
 import { json2csv } from "json-2-csv";
 

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useState, useCallback, useRef } from "react";
 import { useCampaignCreationContext } from "../campaigns/campaign-creation/CampaignCreationContext";
-import { campaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
 import {
   campaignTypeConfigs as _campaignTypeConfigs,
   getCampaignSteps,
@@ -97,7 +97,7 @@ export function CampaignFooter() {
                 variant="outline"
                 className={`border-zinc-700/60 transition-all duration-200 ${
                   hasUpdatedCampaign
-                    ? "border-emerald-800/40 bg-emerald-950 text-emerald-300 shadow-md shadow-emerald-900/20"
+                    ? "border-blue-800/40 bg-blue-950 text-blue-300 shadow-md shadow-blue-900/20"
                     : campaignUpdateError
                       ? "border-red-800/40 bg-red-950 text-red-300 shadow-md shadow-red-900/20"
                       : "bg-zinc-800 bg-opacity-90 text-zinc-300 shadow-md hover:bg-zinc-700 hover:text-white"
@@ -110,7 +110,7 @@ export function CampaignFooter() {
                   ) : campaignUpdateError ? (
                     <AlertCircle className="h-4 w-4 text-red-400" />
                   ) : hasUpdatedCampaign ? (
-                    <CheckCircle className="h-4 w-4 text-emerald-400" />
+                    <CheckCircle className="h-4 w-4 text-blue-400" />
                   ) : (
                     <Save className="h-4 w-4" />
                   )
@@ -132,7 +132,7 @@ export function CampaignFooter() {
 
         {nextStep && (
           <Button
-            className="rounded-md bg-[#006139] px-5 py-2.5 font-medium text-white shadow-sm hover:bg-[#00512F]"
+            className="rounded-md bg-[#2563eb] px-5 py-2.5 font-medium text-white shadow-sm hover:bg-[#1d4ed8]"
             onClick={goToNextStep}
             disabled={isUpdatingCampaign}>
             Continue to {nextStep?.title}

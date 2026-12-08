@@ -138,8 +138,8 @@ export function NotEnoughCreditsModal({
       <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
         <DialogHeader>
           <div className="flex flex-col items-center">
-            <div className="mb-1 rounded-full bg-[#0f2b23] p-2.5">
-              <FiArrowUpCircle className="h-6 w-6 text-green-500" />
+            <div className="mb-1 rounded-full bg-[#172554] p-2.5">
+              <FiArrowUpCircle className="h-6 w-6 text-blue-500" />
             </div>
           </div>
           <div className="bg-gradient-to-r from-yellow-200 to-yellow-400 bg-clip-text text-center text-xl font-bold text-transparent">
@@ -182,7 +182,7 @@ export function NotEnoughCreditsModal({
                           className={cn(
                             "rounded-md border border-red-700 bg-[rgba(239,68,68,0.1)] p-3",
                             {
-                              "border-green-700 bg-[rgba(0,0,0,0.16)]":
+                              "border-blue-700 bg-[rgba(0,0,0,0.16)]":
                                 hasEnough,
                             },
                           )}>
@@ -196,7 +196,7 @@ export function NotEnoughCreditsModal({
                               className={cn(
                                 "bg-red-300/10 text-red-500 hover:bg-red-300/15",
                                 {
-                                  "bg-green-500/10 text-green-500 hover:bg-green-500/10":
+                                  "bg-blue-500/10 text-blue-500 hover:bg-blue-500/10":
                                     hasEnough,
                                 },
                               )}>
@@ -216,7 +216,7 @@ export function NotEnoughCreditsModal({
                           <div className="relative h-2 w-full rounded-full bg-white/10">
                             <div
                               className={cn("absolute h-full rounded-full", {
-                                "bg-green-500": hasEnough,
+                                "bg-blue-500": hasEnough,
                                 "bg-red-500": !hasEnough,
                               })}
                               style={{
@@ -230,8 +230,8 @@ export function NotEnoughCreditsModal({
                   </div>
                 </div>
               )}
-              <div className="mb-4 flex-1 rounded-lg border border-solid border-[#224e3c] bg-[#17282d] p-4">
-                <Text className="mb-3 block font-bold text-green-200">
+              <div className="mb-4 flex-1 rounded-lg border border-solid border-[#1e40af] bg-[#17282d] p-4">
+                <Text className="mb-3 block font-bold text-blue-200">
                   Current Plan: {sub?.pricing_plan?.plan_name}
                 </Text>
 

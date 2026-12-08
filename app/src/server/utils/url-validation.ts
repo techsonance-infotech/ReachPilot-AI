@@ -21,7 +21,7 @@ export function validateUrl(
 ): boolean {
     const {
         allowHttp = false,
-        allowedDomains = ["instasdr.ai"],
+        allowedDomains = ["reachpilot.ai"],
         allowLocalhost = true,
         allowPrivateNetworks = false,
     } = options;
@@ -139,7 +139,7 @@ export function createSafeAxiosConfig(
         baseURL,
         timeout: 30000, // 30 second timeout
         headers: {
-            "User-Agent": "InstaSDR/1.0",
+            "User-Agent": "ReachPilot-AI/1.0",
         },
     };
 }

@@ -1,5 +1,5 @@
 {
-    "name": "@instasdr/sync-service",
+    "name": "@reachpilot-ai/sync-service",
     "version": "1.0.0",
     "description": "",
     "main": "index.js",

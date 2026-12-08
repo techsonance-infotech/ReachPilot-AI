@@ -1,4 +1,4 @@
-import { companyDetailsRow, companyDetailsInsert } from "@instasdr/db";
+import { companyDetailsRow, companyDetailsInsert } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const generateCompanyDetailsBody = z.object({

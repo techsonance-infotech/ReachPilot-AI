@@ -1,5 +1,5 @@
 import { useDeleteMailbox } from "@/client/api/mutations/mailbox";
-import { MailboxRow, campaignStatus } from "@instasdr/db";
+import { MailboxRow, campaignStatus } from "@reachpilot-ai/db";
 import { AlertTriangle, Mail, Users, Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -89,7 +89,7 @@ export function MailboxDeletionWarningDialog({
                     key={campaign.campaignId}
                     className="rounded border border-zinc-800 bg-zinc-900/50 p-3">
                     <div className="flex items-center gap-2 text-zinc-300">
-                      <Mail className="h-4 w-4 text-green-400" />
+                      <Mail className="h-4 w-4 text-blue-400" />
                       <span>Campaign:</span>
                       <span className="font-medium text-white">
                         {campaign.campaignName}
@@ -97,7 +97,7 @@ export function MailboxDeletionWarningDialog({
                       <span
                         className={`ml-auto rounded px-2 py-1 text-xs ${
                           campaign.status === campaignStatus.Values.Running
-                            ? "bg-green-500/20 text-green-400"
+                            ? "bg-blue-500/20 text-blue-400"
                             : "bg-gray-500/20 text-gray-400"
                         }`}>
                         {campaign.status}
@@ -118,7 +118,7 @@ export function MailboxDeletionWarningDialog({
                           </div>
 
                           {persona.hasValidReassignmentTargets ? (
-                            <div className="mt-1 text-xs text-green-400">
+                            <div className="mt-1 text-xs text-blue-400">
                               ✅ Emails will be reassigned to other mailboxes (
                               {persona.remainingMailboxes.length} available)
                             </div>

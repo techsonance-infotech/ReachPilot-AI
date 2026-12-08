@@ -6,6 +6,7 @@ import {
   CampaignSidebarItemType,
 } from "./CampaignSidebarItems";
 import Link from "next/link";
+import Image from "next/image";
 import config from "@/config";
 import { useCampaignExitModal } from "../modals/exit-confirmation/hooks/useCampaignExitModal";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -18,7 +19,7 @@ import {
   campaignTypeConfigs as _campaignTypeConfigs,
   getCampaignSteps,
 } from "@/client/components/campaigns/campaign-creation/campaignSteps";
-import { CampaignType, campaignType } from "@instasdr/db";
+import { CampaignType, campaignType } from "@reachpilot-ai/db";
 
 type CampaignSidebarProps = {
   steps?: CampaignSidebarItemType[];
@@ -103,10 +104,15 @@ export const CampaignSidebar = React.memo<CampaignSidebarProps>(({ steps }) => {
       <div className="relative flex h-[calc(100%-50px)] flex-col items-center justify-between overflow-y-auto">
         <div className="w-full">
           <div className="flex flex-col items-center p-4">
-            <Link href="/">
-              <div className="bg-gradient-to-r from-white to-gray-400 bg-clip-text text-xl font-bold text-transparent">
-                {config.appName}
-              </div>
+            <Link href="/dashboard">
+              <Image
+                src="/logo.png"
+                alt={config.appName || "ReachPilot-AI"}
+                width={175}
+                height={35}
+                className="h-auto w-[175px] object-contain"
+                priority
+              />
               <div className="mt-2 h-[2px] w-[60px] rounded-sm bg-gradient-to-r from-white/70 to-white/10"></div>
             </Link>
           </div>
@@ -143,7 +149,7 @@ export const CampaignSidebar = React.memo<CampaignSidebarProps>(({ steps }) => {
 
       <div className="fixed bottom-3 left-0 z-40 w-[220px] px-4">
         <div className="flex items-center text-[13px] text-zinc-300">
-          <span className="mr-2 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#006239]"></span>
+          <span className="mr-2 inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#2563eb]"></span>
           <span>= visited/completed</span>
         </div>
       </div>

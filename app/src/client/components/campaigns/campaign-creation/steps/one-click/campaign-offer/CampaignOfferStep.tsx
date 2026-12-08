@@ -11,7 +11,7 @@ import { useCampaignCreationContext } from "@/client/components/campaigns/campai
 import { Tuple } from "@/common/utils/types";
 import { useFormikWithContext } from "@/client/components/campaigns/campaign-creation/hooks/useFormikWithContext";
 import { CampaignCreationHeader } from "@/client/components/campaigns/campaign-creation/CampaignCreationHeader";
-import { CampaignOffer, isLinkedInCampaignType } from "@instasdr/db";
+import { CampaignOffer, isLinkedInCampaignType } from "@reachpilot-ai/db";
 import { useGenerateBulkTestEmails } from "@/client/api/mutations/email-test-prompts";
 import { campaignApi } from "@/client/api/query-keys/campaign";
 import { useQuery } from "@tanstack/react-query";

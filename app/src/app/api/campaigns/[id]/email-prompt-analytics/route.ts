@@ -61,7 +61,7 @@ export const GET = route<never, "id">(
                     )
                     .eq("campaign_id", campaignId)
                     .eq("workspace_id", workspace.id)
-                    .not("from_email", "eq", "hello@instasdr.ai")
+                    .not("from_email", "eq", "hello@reachpilot.ai")
                     .in("status", ["Sent", "Bounced", "Received"]);
 
             if (sequenceError) {
@@ -431,7 +431,7 @@ export const GET = route<never, "id">(
                 campaign: {
                     id: campaign.id,
                     name: campaign.name,
-                    instaSDRCampaignId: campaign.id,
+                    reachPilotCampaignId: campaign.id,
                 },
                 summary,
                 promptAnalytics,

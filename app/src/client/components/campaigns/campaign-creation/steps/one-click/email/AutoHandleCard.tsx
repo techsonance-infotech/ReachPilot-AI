@@ -23,9 +23,9 @@ export function AutoHandleCard({
 }: AutoHandleCardProps) {
   const colorClasses = {
     green: {
-      card: "border-green-100/10 bg-green-50/10 hover:bg-green-50/15",
-      title: "text-green-200",
-      icon: "border-green-300/20 text-green-300",
+      card: "border-blue-100/10 bg-blue-50/10 hover:bg-blue-50/15",
+      title: "text-blue-200",
+      icon: "border-blue-300/20 text-blue-300",
     },
     purple: {
       card: "border-purple-100/10 bg-purple-50/10 hover:bg-purple-50/15",

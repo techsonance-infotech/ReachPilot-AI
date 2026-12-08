@@ -19,7 +19,7 @@ import {
   genericStatus,
   campaignType,
   CampaignEmailSequence,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useQueryClient } from "@tanstack/react-query";
 import { campaignApi } from "@/client/api/query-keys/campaign";
 import toast from "react-hot-toast";

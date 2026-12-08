@@ -15,10 +15,10 @@ export const getPersonaColor = (index: number) => {
       bg: "bg-purple-500/10",
     },
     {
-      header: "bg-green-500",
-      border: "border-green-500/30",
-      text: "text-green-500",
-      bg: "bg-green-500/10",
+      header: "bg-blue-500",
+      border: "border-blue-500/30",
+      text: "text-blue-500",
+      bg: "bg-blue-500/10",
     },
     {
       header: "bg-amber-500",
@@ -41,7 +41,7 @@ export const getPersonaGradient = (index: number) => {
   const gradients = [
     "from-blue-500 to-blue-700",
     "from-purple-500 to-purple-700",
-    "from-green-500 to-green-700",
+    "from-blue-500 to-blue-700",
     "from-amber-500 to-amber-700",
     "from-rose-500 to-rose-700",
   ];

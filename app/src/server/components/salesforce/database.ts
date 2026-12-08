@@ -3,7 +3,7 @@ import { SalesforceCampaignRowWithCount } from "@/common/models/api/salesforceCa
 import { PaginationSearchParam } from "@/common/models/common";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import { getPagination } from "@/server/utils/pagination";
-import { SalesforceAuthUpdate, WithId } from "@instasdr/db";
+import { SalesforceAuthUpdate, WithId } from "@reachpilot-ai/db";
 
 export const getAllSalesforceCampaigns = async (
     workspaceId: string,

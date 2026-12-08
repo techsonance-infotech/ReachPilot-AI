@@ -9,7 +9,7 @@ import {
     updateMailboxEmailProxyId,
 } from "@/server/components/mailboxes/controller";
 import { getMailboxSummaryStats } from "./database";
-import { mailboxUpdate } from "@instasdr/db";
+import { mailboxUpdate } from "@reachpilot-ai/db";
 import { paginationSearchParam } from "@/common/models/common";
 import { z } from "zod";
 

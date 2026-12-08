@@ -41,15 +41,15 @@ export default function List() {
             <Link href="/settings/csv-import/domains" className="group">
               <Button
                 variant="outline"
-                className="flex h-32 w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-zinc-700 bg-gradient-to-br from-zinc-900/80 to-zinc-800/40 transition-all duration-300 hover:border-emerald-500/60 hover:from-emerald-950/40 hover:to-emerald-900/20 group-hover:scale-105 group-hover:shadow-xl group-hover:shadow-emerald-500/20">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-emerald-500/30 bg-emerald-500/20 transition-all duration-300 group-hover:border-emerald-400/50 group-hover:bg-emerald-500/30">
-                  <Globe className="h-6 w-6 text-emerald-400 group-hover:text-emerald-300" />
+                className="flex h-32 w-full flex-col items-center justify-center gap-3 rounded-xl border-2 border-zinc-700 bg-gradient-to-br from-zinc-900/80 to-zinc-800/40 transition-all duration-300 hover:border-blue-500/60 hover:from-blue-950/40 hover:to-blue-900/20 group-hover:scale-105 group-hover:shadow-xl group-hover:shadow-blue-500/20">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-blue-500/30 bg-blue-500/20 transition-all duration-300 group-hover:border-blue-400/50 group-hover:bg-blue-500/30">
+                  <Globe className="h-6 w-6 text-blue-400 group-hover:text-blue-300" />
                 </div>
                 <div className="space-y-1 text-center">
-                  <div className="text-sm font-semibold text-white group-hover:text-emerald-100">
+                  <div className="text-sm font-semibold text-white group-hover:text-blue-100">
                     Upload Domains List
                   </div>
-                  <div className="text-xs leading-tight text-zinc-400 group-hover:text-emerald-300">
+                  <div className="text-xs leading-tight text-zinc-400 group-hover:text-blue-300">
                     Import company domains from CSV
                   </div>
                 </div>

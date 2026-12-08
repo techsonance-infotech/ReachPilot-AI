@@ -1,6 +1,6 @@
 import dayjs from "@/common/utils/dayjs";
 import pg from "@/server/services/db";
-import { thirdPartyService, ThirdPartyServiceEndpoint } from "@instasdr/db";
+import { thirdPartyService, ThirdPartyServiceEndpoint } from "@reachpilot-ai/db";
 
 export async function getCampaignApolloUsageForWorkspaces(
     workspaceIds: string[],

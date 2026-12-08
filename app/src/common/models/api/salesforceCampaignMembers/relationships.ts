@@ -1,4 +1,4 @@
-import { salesforceCampaignMemberRow } from "@instasdr/db";
+import { salesforceCampaignMemberRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const salesforceCampaignMembersRowsWithCount = z.object({

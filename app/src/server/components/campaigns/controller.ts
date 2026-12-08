@@ -37,6 +37,7 @@ import {
     AddLeadsToCampaignBody,
     AddLeadsToCampaignResponse,
     CloneCampaignResponse,
+    CreateIntentCampaignBody,
     TriggerCampaignBody,
     UpdateCampaignSellerPersonas,
 } from "@/common/models/api/campaigns/crud";
@@ -93,7 +94,7 @@ import {
     responseMode,
     ListRow,
     CampaignLeadListType,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { CampaignRowWithRelationships } from "@/common/models/api/campaigns/relationships";
 import { Person as ApolloPerson, EnrichedPerson } from "@/common/models/apollo";
 import {
@@ -124,14 +125,14 @@ import { deductCredits } from "../subscription-credits/credit-manager";
 import { CreditType, UnsubscribeType } from "../../../../../db/src/types/knex";
 import _ from "lodash";
 import { getAllImportedDomains } from "../domainsList/database";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isLinkedInCampaignType } from "@reachpilot-ai/db";
 import {
     ChannelType,
     generateEmail,
     GenerateEmailOptions,
     getCustomBodyPrompt,
     getCustomSubjectPrompt,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 import { getCustomDomainByDomain } from "@/server/components/custom-domains/database";
 import { extractDomainFromEmail } from "@/common/utils/emails/convert";
 import {
@@ -167,7 +168,7 @@ import { getWorkspace } from "@/server/components/workspaces/database";
 import {
     clearResearchCache,
     getCacheStats,
-} from "@instasdr/prompts/src/functions/emails/enhance-email";
+} from "@reachpilot-ai/prompts/src/functions/emails/enhance-email";
 import {
     createList,
     getNewListName,
@@ -5841,7 +5842,7 @@ export const handleLinkedInResponse = async (
         }
 
         // 4. Default fallback
-        return "https://instasdr.com/book-demo";
+        return "https://reachpilot.ai/book-demo";
     };
 
     const calendlyUrl = getCtaUrl();
@@ -6095,26 +6096,26 @@ export function getEmailDetails(
 ) {
     const contactDetails = `${toName(contact)} (${contact.email})`;
 
-    let subject = "InstaSDR - Response from a lead";
-    let bodyText = `${contactDetails} has responded to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
-    let bodyHtml = `<p>${contactDetails} has responded to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>InstaSDR Team</p><br><br><hr><br><br>${email.body_html}`;
+    let subject = "ReachPilot-AI - Response from a lead";
+    let bodyText = `${contactDetails} has responded to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
+    let bodyHtml = `<p>${contactDetails} has responded to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
 
     if (
         emailSentiment.email_sentiment ===
         responseType.Values.positive_interested
     ) {
-        subject = "InstaSDR - Positive response from a lead";
-        bodyText = `${contactDetails} has responded positively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
-        bodyHtml = `<p>${contactDetails} has responded positively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>InstaSDR Team</p><br><br><hr><br><br>${email.body_html}`;
+        subject = "ReachPilot-AI - Positive response from a lead";
+        bodyText = `${contactDetails} has responded positively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
+        bodyHtml = `<p>${contactDetails} has responded positively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 
     if (
         emailSentiment.email_sentiment ===
         responseType.Values.negative_nasty_unsubscribe
     ) {
-        subject = "InstaSDR - Negative response from a lead";
-        bodyText = `${contactDetails} has responded negatively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nInstaSDR Team\n-------------------------------\n${email.body_text}`;
-        bodyHtml = `<p>${contactDetails} has responded negatively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>InstaSDR Team</p><br><br><hr><br><br>${email.body_html}`;
+        subject = "ReachPilot-AI - Negative response from a lead";
+        bodyText = `${contactDetails} has responded negatively to one of our emails.\nPlease see below for the conversation.\n\nThanks,\nReachPilot AI Team\n-------------------------------\n${email.body_text}`;
+        bodyHtml = `<p>${contactDetails} has responded negatively to one of our emails.</p><p>Please see below for the conversation.</p><br><p>Thanks,<br>ReachPilot-AI Team</p><br><br><hr><br><br>${email.body_html}`;
     }
 
     return {
@@ -6761,4 +6762,160 @@ export async function addLeadsToExistingCampaign(
             message: "Failed to add leads to campaign",
         });
     }
+}
+
+const ALL_WEEKDAYS = [
+    weekday.Values.Mon,
+    weekday.Values.Tue,
+    weekday.Values.Wed,
+    weekday.Values.Thu,
+    weekday.Values.Fri,
+    weekday.Values.Sat,
+    weekday.Values.Sun,
+] as const;
+
+const REST_DAY_TO_WEEKDAY: Record<string, (typeof ALL_WEEKDAYS)[number]> = {
+    MON: weekday.Values.Mon,
+    TUE: weekday.Values.Tue,
+    WED: weekday.Values.Wed,
+    THU: weekday.Values.Thu,
+    FRI: weekday.Values.Fri,
+    SAT: weekday.Values.Sat,
+    SUN: weekday.Values.Sun,
+};
+
+export async function createIntentCampaign(
+    body: CreateIntentCampaignBody,
+    workspace: WorkspaceRow,
+    user: User,
+): Promise<CampaignRow> {
+    const workspaceId = workspace.id;
+    const { intent_config, seller_persona_id, status } = body;
+
+    const restWeekdaySet = new Set(
+        intent_config.rest_days
+            .map((day) => REST_DAY_TO_WEEKDAY[day])
+            .filter(Boolean),
+    );
+    const sendingSchedule = ALL_WEEKDAYS.filter((d) => !restWeekdaySet.has(d));
+
+    const defaultBaseName = `LinkedIn Intent Search - ${intent_config.keywords[0]}`;
+    const campaignName = await db.getNewCampaignName({
+        name: body.name || defaultBaseName,
+        workspace_id: workspaceId,
+    });
+
+    const sellerPersonas = await db.getSellerPersonasWithMailboxes(workspaceId);
+    const selectedPersona = seller_persona_id
+        ? sellerPersonas.find((p) => p.id === seller_persona_id)
+        : sellerPersonas.find(
+              (p) => (p.linkedin_accounts?.length ?? 0) > 0,
+          ) || sellerPersonas[0];
+
+    if (seller_persona_id && !selectedPersona) {
+        throw new ApiError({
+            status: 400,
+            message: "Selected seller persona does not belong to this workspace",
+        });
+    }
+
+    const emptyOffer: CampaignOffer = {
+        details: "",
+        cta_text: null,
+        cta_url: null,
+        benefits: null,
+        social_proof: null,
+        speaker_information: null,
+        event_location_and_timing: null,
+        event_information: null,
+        embed_image_url: null,
+        attach_file_url: null,
+        buyer_personas: [],
+        social_proof_points: [],
+        description: null,
+    };
+
+    const newCampaign = await db.insertCampaign({
+        name: campaignName,
+        status,
+        workspace_id: workspaceId,
+        type: campaignType.Values.LINKEDIN_INTENT_SEARCH,
+        intent_config,
+        safety_paused_until: null,
+        offer: [emptyOffer, emptyOffer, emptyOffer, emptyOffer],
+        lead_count: 0,
+        account_quantity: null,
+        recipient_timezone: campaignRecipientTimezoneSetting.Values.Automatic,
+        lead_info: { type: "New" },
+        sending_schedule: sendingSchedule,
+        add_video_to_emails: [false, false, false, false],
+        custom_signature: null,
+        auto_purchase_bundle_credit: false,
+        performance_tracking_enabled: true,
+        unsubscribe_type: UnsubscribeType.Signature,
+        campaign_owners: user.email ? [user.email] : [],
+        started_at:
+            status === campaignStatus.Values.Running
+                ? dayjs().toISOString()
+                : null,
+        metadata: {
+            wizard: {
+                visitedSteps: requiredCampaignWizardSteps,
+                lastVisitedStep: "launch-campaign",
+                steps: {
+                    buyerPersonas: { status: genericStatus.Values.Success },
+                    leadFitAnalysis: {
+                        status: genericStatus.Values.Ready,
+                        leads: [],
+                        signals: [],
+                        leadsCount: "0",
+                    },
+                    emails: {
+                        status: genericStatus.Values.Ready,
+                        emailSequences: [],
+                    },
+                    video: {
+                        preview: { status: genericStatus.Values.Ready },
+                    },
+                    accountFitAnalysis: {
+                        status: genericStatus.Values.Ready,
+                        companies: [],
+                    },
+                    abTesting: { preview: {} },
+                    responseHandling: {
+                        rules: DEFAULT_RESPONSE_HANDLING_RULES,
+                        enableResponseHandling: false,
+                    },
+                },
+            },
+        },
+    });
+
+    if (selectedPersona) {
+        await db.upsertCampaignSellerPersonas([
+            {
+                campaign_id: newCampaign.id,
+                seller_persona_id: selectedPersona.id,
+            },
+        ]);
+    }
+
+    const companyDetail = await getCompanyDetail(workspaceId);
+    if (companyDetail) {
+        await db.insertCampaignCompany({
+            company_name: companyDetail.company_name,
+            company_url: companyDetail.company_website,
+            company_overview: companyDetail.company_overview ?? null,
+            workspace_id: workspaceId,
+            campaign_id: newCampaign.id,
+            buyer_personas: [],
+            locations: intent_config.target_countries,
+            keywords: intent_config.keywords,
+            fit_scoring_filters: null,
+            include_similar_titles: true,
+            job_seniorities: [],
+        });
+    }
+
+    return newCampaign;
 }

@@ -33,21 +33,21 @@ export const SetupStep = ({ onClickNext }: SetupStepProps) => {
 
             {/* Simple Direct Link Approach */}
             <div className="my-6">
-              <div className="mb-6 rounded-lg border border-green-500/30 bg-green-500/10 p-4 shadow-[0_0_15px_rgba(34,197,94,0.15)]">
+              <div className="mb-6 rounded-lg border border-blue-500/30 bg-blue-500/10 p-4 shadow-[0_0_15px_rgba(59, 130, 246,0.15)]">
                 <div className="text-center">
-                  <h3 className="mb-3 text-lg font-semibold text-green-400">
+                  <h3 className="mb-3 text-lg font-semibold text-blue-400">
                     Quick Access
                   </h3>
                   <Link
                     href="https://mail.google.com/mail/u/0/#settings/fwdandpop"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-md border border-green-500/50 bg-zinc-800 px-6 py-3 font-semibold text-green-400 transition-all hover:border-green-400 hover:bg-green-500/20">
+                    className="flex items-center gap-2 rounded-md border border-blue-500/50 bg-zinc-800 px-6 py-3 font-semibold text-blue-400 transition-all hover:border-blue-400 hover:bg-blue-500/20">
                     <ExternalLink className="h-5 w-5" />
                     Direct Link for Steps 1-4 (Assuming you are logged in to
                     Gmail)
                   </Link>
-                  <p className="mt-3 text-sm text-green-300">
+                  <p className="mt-3 text-sm text-blue-300">
                     This will take you directly to Gmail's IMAP settings page.
                   </p>
                 </div>
@@ -73,7 +73,7 @@ export const SetupStep = ({ onClickNext }: SetupStepProps) => {
                         href="https://mail.google.com/mail/u/0/#settings/fwdandpop"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-green-400 hover:text-green-300">
+                        className="text-blue-400 hover:text-blue-300">
                         Forwarding and POP/IMAP
                       </Link>
                     </span>{" "}

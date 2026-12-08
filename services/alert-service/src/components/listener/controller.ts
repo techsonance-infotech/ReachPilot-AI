@@ -61,7 +61,7 @@ async function handleMailboxDisconnected(
             mailbox.workspace_id,
             `Mailbox ${mailbox.email} Disconnected`,
             `<p>Hi,</p>
-            <p>Your mailbox (${mailbox.email}) has been disconnected from InstaSDR for the following reason: ${payload.data.message}.</p>
+            <p>Your mailbox (${mailbox.email}) has been disconnected from ReachPilot-AI for the following reason: ${payload.data.message}.</p>
             <p><strong>What happened:</strong><br>
             Multiple emails failed to send in a row, which can negatively impact your sender reputation. To protect your email deliverability, we've temporarily paused this mailbox.</p>
             <p><strong>What you need to do:</strong></p>
@@ -69,13 +69,13 @@ async function handleMailboxDisconnected(
                 <li>Check your email provider settings (SMTP/IMAP configuration)</li>
                 <li>Verify your email password hasn't changed</li>
                 <li>Ensure your email provider allows third-party app access</li>
-                <li>Reconnect your mailbox in the InstaSDR dashboard</li>
+                <li>Reconnect your mailbox in the ReachPilot-AI dashboard</li>
             </ol>
             <p>In the meantime we will attempt to reconnect your mailbox and we will ensure that campaigns are running smoothly by using other available mailboxes.</p>
-            <p>Best regards,<br>The InstaSDR Team</p>`,
+            <p>Best regards,<br>The ReachPilot-AI Team</p>`,
             `Hi,
 
-Your mailbox (${mailbox.email}) has been disconnected from InstaSDR for the following reason: ${payload.data.message}.
+Your mailbox (${mailbox.email}) has been disconnected from ReachPilot-AI for the following reason: ${payload.data.message}.
 
 What happened:
 Multiple emails failed to send in a row, which can negatively impact your sender reputation. To protect your email deliverability, we've temporarily paused this mailbox.
@@ -84,19 +84,19 @@ What you need to do:
 1. Check your email provider settings (SMTP/IMAP configuration)
 2. Verify your email password hasn't changed
 3. Ensure your email provider allows third-party app access
-4. Reconnect your mailbox in the InstaSDR dashboard
+4. Reconnect your mailbox in the ReachPilot-AI dashboard
 
 In the meantime we will attempt to reconnect your mailbox and we will ensure that campaigns are running smoothly by using other available mailboxes.
 
 Best regards,
-The InstaSDR Team`,
+The ReachPilot-AI Team`,
         );
     } else if (payload.data.reasonForDisconnection === "sync_error") {
         await sendEmailToWorkspaceOwners(
             mailbox.workspace_id,
             `Mailbox ${mailbox.email} Disconnected`,
             `<p>Hi,</p>
-            <p>Your mailbox (${mailbox.email}) has been disconnected from InstaSDR due to a connection issue while synchronizing the mailbox.</p>
+            <p>Your mailbox (${mailbox.email}) has been disconnected from ReachPilot-AI due to a connection issue while synchronizing the mailbox.</p>
             <p><strong>What happened:</strong><br>
             We were unable to connect to your email provider to synchronize your emails. This could be due to authentication issues, network timeouts, or other connection problems.</p>
             <p><strong>What you need to do:</strong></p>
@@ -105,13 +105,13 @@ The InstaSDR Team`,
                 <li>Verify your email provider's server settings are correct</li>
                 <li>Ensure your email provider allows IMAP/SMTP access</li>
                 <li>Check if two-factor authentication is required</li>
-                <li>Reconnect your mailbox in the InstaSDR dashboard</li>
+                <li>Reconnect your mailbox in the ReachPilot-AI dashboard</li>
             </ol>
             <p>In the meantime we will attempt to reconnect your mailbox and we will ensure that campaigns are running smoothly by using other available mailboxes.</p>
-            <p>Best regards,<br>The InstaSDR Team</p>`,
+            <p>Best regards,<br>The ReachPilot-AI Team</p>`,
             `Hi,
 
-Your mailbox (${mailbox.email}) has been disconnected from InstaSDR due to a connection issue while synchronizing the mailbox.
+Your mailbox (${mailbox.email}) has been disconnected from ReachPilot-AI due to a connection issue while synchronizing the mailbox.
 
 What happened:
 We were unable to connect to your email provider to synchronize your emails. This could be due to authentication issues, network timeouts, or other connection problems.
@@ -121,12 +121,12 @@ What you need to do:
 2. Verify your email provider's server settings are correct
 3. Ensure your email provider allows IMAP/SMTP access
 4. Check if two-factor authentication is required
-5. Reconnect your mailbox in the InstaSDR dashboard
+5. Reconnect your mailbox in the ReachPilot-AI dashboard
 
 In the meantime we will attempt to reconnect your mailbox and we will ensure that campaigns are running smoothly by using other available mailboxes.
 
 Best regards,
-The InstaSDR Team`,
+The ReachPilot-AI Team`,
         );
     } else {
         await sendEmailToWorkspaceOwners(
@@ -162,17 +162,17 @@ async function handleMailboxReconnected(
         mailbox.workspace_id,
         "Mailbox Successfully Reconnected",
         `<p>Hi,</p>
-        <p>Great news! Your mailbox (${mailbox.email}) has been successfully reconnected to your InstaSDR account.</p>
+        <p>Great news! Your mailbox (${mailbox.email}) has been successfully reconnected to your ReachPilot-AI account.</p>
         <p>Your mailbox is now active and ready to send emails and campaigns will start using it to schedule emails.</p>
-        <p>Happy sending!<br>The InstaSDR Team</p>`,
+        <p>Happy sending!<br>The ReachPilot-AI Team</p>`,
         `Hi,
 
-Great news! Your mailbox (${mailbox.email}) has been successfully reconnected to your InstaSDR account.
+Great news! Your mailbox (${mailbox.email}) has been successfully reconnected to your ReachPilot-AI account.
 
 Your mailbox is now active and ready to send emails and campaigns will start using it to schedule emails.
 
 Happy sending!
-The InstaSDR Team`,
+The ReachPilot-AI Team`,
     );
 }
 

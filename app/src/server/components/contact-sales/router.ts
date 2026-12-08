@@ -54,7 +54,7 @@ ${message}
       `.trim();
 
             await sendEmail({
-                to: "antonio@instasdr.ai, raja@instasdr.ai",
+                to: "antonio@reachpilot.ai, raja@reachpilot.ai",
                 subject,
                 text: textBody,
                 html: htmlBody,

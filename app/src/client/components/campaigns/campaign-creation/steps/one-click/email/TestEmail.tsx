@@ -24,7 +24,7 @@ import { Form, Field, FieldProps, FormikProvider, useFormik } from "formik";
 import { z } from "zod";
 import { toFormikValidationSchema } from "zod-formik-adapter";
 import { useSendTestEmail } from "@/client/api/mutations/email-tests";
-import { videoJobStatus } from "@instasdr/db";
+import { videoJobStatus } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
 

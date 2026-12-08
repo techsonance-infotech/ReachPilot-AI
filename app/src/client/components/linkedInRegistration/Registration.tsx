@@ -19,7 +19,7 @@ import { useCreditCheckModal } from "@/client/components/modals/credit-check/hoo
 import { useQuery } from "@tanstack/react-query";
 import { linkedAccountApi } from "@/client/api/query-keys/linkedinAccounts";
 import { featureCheckApi } from "@/client/api/query-keys/featureCheck";
-import { LinkedinAccountType } from "@instasdr/db/src/types/knex";
+import { LinkedinAccountType } from "@reachpilot-ai/db/src/types/knex";
 import { X } from "lucide-react";
 import { linkedinApi } from "@/client/api/query-keys/linkedin";
 
@@ -517,7 +517,7 @@ export const LinkedInRegistration = () => {
                 <p className="text-muted-foreground mt-3 inline-block w-full text-center text-xs">
                   By continuing, you agree to {config.appName}&apos;s <br />
                   <Link
-                    href="https://instasdr.ai/terms-of-service"
+                    href="https://reachpilot.ai/terms-of-service"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline underline">
@@ -525,7 +525,7 @@ export const LinkedInRegistration = () => {
                   </Link>{" "}
                   and{" "}
                   <Link
-                    href="https://instasdr.ai/privacy-policy"
+                    href="https://reachpilot.ai/privacy-policy"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline underline">
@@ -533,7 +533,7 @@ export const LinkedInRegistration = () => {
                   </Link>{" "}
                   and{" "}
                   <Link
-                    href="https://instasdr.ai/linkedin-terms"
+                    href="https://reachpilot.ai/linkedin-terms"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline underline">
@@ -559,7 +559,7 @@ export const LinkedInRegistration = () => {
                       {verificationType === "google_authenticator" ? (
                         <div className="relative">
                           <svg
-                            className="h-8 w-8 text-green-400"
+                            className="h-8 w-8 text-blue-400"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24">
@@ -570,7 +570,7 @@ export const LinkedInRegistration = () => {
                               d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
                             />
                           </svg>
-                          <div className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-green-500">
+                          <div className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-500">
                             <svg
                               className="h-2.5 w-2.5 text-white"
                               fill="currentColor"
@@ -597,7 +597,7 @@ export const LinkedInRegistration = () => {
                               d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                             />
                           </svg>
-                          <div className="absolute -right-2 -top-2 rounded-lg bg-green-500 px-1.5 py-0.5">
+                          <div className="absolute -right-2 -top-2 rounded-lg bg-blue-500 px-1.5 py-0.5">
                             <svg
                               className="h-3 w-3 text-white"
                               fill="currentColor"
@@ -621,7 +621,7 @@ export const LinkedInRegistration = () => {
                               d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
                             />
                           </svg>
-                          <div className="absolute -right-2 -top-2 rounded-lg bg-green-500 px-1.5 py-0.5">
+                          <div className="absolute -right-2 -top-2 rounded-lg bg-blue-500 px-1.5 py-0.5">
                             <svg
                               className="h-3 w-3 text-white"
                               fill="currentColor"

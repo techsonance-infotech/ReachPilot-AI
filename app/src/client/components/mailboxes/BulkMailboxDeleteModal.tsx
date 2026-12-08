@@ -15,7 +15,7 @@ import { Badge } from "@/client/components/ui/badge";
 import { Search, Trash2, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { mailboxApi } from "@/client/api/query-keys/mailbox";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import { MailboxDeletionContext } from "@/server/components/mailboxes/database";
 import { useBulkDeleteMailboxes } from "@/client/api/mutations/mailbox";
 
@@ -233,7 +233,7 @@ export function BulkMailboxDeleteModal({
                         <div className="font-medium text-white truncate">
                           {mailbox.email}
                         </div>
-                        <Badge variant="secondary" className="bg-green-900 text-green-300">
+                        <Badge variant="secondary" className="bg-blue-900 text-blue-300">
                           <CheckCircle2 className="h-3 w-3 mr-1" />
                           Safe to Delete
                         </Badge>

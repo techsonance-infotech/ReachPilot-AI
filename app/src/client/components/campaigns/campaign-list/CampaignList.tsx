@@ -11,7 +11,7 @@ import {
   campaignType,
   CampaignWithStats,
   EnhancedCampaignWithStats,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 
 type CampaignListItem = CampaignRowWithSellerPersonas | CampaignRowLightweight;
 import {
@@ -72,7 +72,7 @@ import { LinkedInCampaign } from "@/types/linkedin";
 import { useDeleteLinkedInCampaign } from "@/client/api/mutations/linkedin";
 import { featureCheckApi } from "@/client/api/query-keys/featureCheck";
 import { useCreditCheckModal } from "../../modals/credit-check/hooks/useCreditCheckModal";
-import { isLinkedInCampaignType } from "@instasdr/db";
+import { isIntentCampaign, isLinkedInCampaignType } from "@reachpilot-ai/db";
 import { workspaceSettingsApi } from "@/client/api/query-keys/workspaceSettings";
 import { FeatureCheckResponse } from "@/server/components/feature-check/database";
 
@@ -100,7 +100,7 @@ interface ActionProps {
   name?: string;
   id?: string;
   IsLiCampaign?: boolean;
-  instaSDRCampaignId?: string;
+  reachPilotCampaignId?: string;
 }
 
 interface StatusBadgeProps {
@@ -350,7 +350,7 @@ export const StatCell: React.FC<StatCellProps> = ({
 // Reusable StatusBadge component
 const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {
   const statusStyles: Record<CampaignStatus, string> = {
-    Running: "border-[#0ebf74] text-[#0ebf74] bg-[#0cbd7442]",
+    Running: "border-[#3b82f6] text-[#3b82f6] bg-[#0cbd7442]",
     Paused: "border-[#fac87826] text-[#fadcaae6]",
     Completed: "border-[#64aafa26] text-[#96c8ffe6]",
     Draft: "border-zinc-500/20 text-[#aaaab4cc]",
@@ -391,7 +391,7 @@ export const CampaignList = ({
     name: "",
     id: "",
     IsLiCampaign: false,
-    instaSDRCampaignId: "",
+    reachPilotCampaignId: "",
   });
   const [isCampaignAction, setIsCampaignAction] = useState(false);
   const [isStopSequenceModalOpen, setIsStopSequenceModalOpen] = useState(false);
@@ -499,7 +499,7 @@ export const CampaignList = ({
         return {
           ...data,
           campaigns: data.campaigns.map((campaign) =>
-            campaign.instaSDRCampaignId ===
+            campaign.reachPilotCampaignId ===
             "b0f7295f-7ce4-407d-a00a-2a56940691af"
               ? (mockLinkedInResponse
                   .campaigns[0] as unknown as LinkedInCampaign)
@@ -509,7 +509,7 @@ export const CampaignList = ({
       },
     });
 
-  const instaSDRCampaigns = campaigns?.length
+  const reachPilotCampaigns = campaigns?.length
     ? campaigns.map(({ id, name, type }) => ({ campaignId: id, name, type }))
     : null;
 
@@ -695,16 +695,16 @@ export const CampaignList = ({
 
   async function handleDeleteCampaign(
     campaignId: string,
-    instaSDRCampaignId: string,
+    reachPilotCampaignId: string,
   ) {
     try {
-      if (instaSDRCampaignId) {
+      if (reachPilotCampaignId) {
         const existsInSupabase = (campaigns || []).some(
-          (c) => c.id === instaSDRCampaignId,
+          (c) => c.id === reachPilotCampaignId,
         );
         await deleteLinkedInCampaign({ campaignId });
         if (existsInSupabase) {
-          await deleteCampaign(instaSDRCampaignId);
+          await deleteCampaign(reachPilotCampaignId);
         }
       } else {
         await deleteCampaign(campaignId);
@@ -732,7 +732,7 @@ export const CampaignList = ({
   function onClickDeleteLinkedInCampaign(
     campaignId: string,
     campaignName: string,
-    instaSDRCampaignId: string,
+    reachPilotCampaignId: string,
   ) {
     // Close dropdown before opening confirmation modal
     setDropdownOpen(null);
@@ -742,7 +742,7 @@ export const CampaignList = ({
       id: campaignId,
       campaignName: campaignName,
       IsLiCampaign: true,
-      instaSDRCampaignId: instaSDRCampaignId,
+      reachPilotCampaignId: reachPilotCampaignId,
     });
     setIsCampaignAction(true);
   }
@@ -789,11 +789,13 @@ export const CampaignList = ({
     let filtered: CampaignListItem[] = [];
     if (type === "email") {
       filtered = campaigns.filter(
-        (c: CampaignListItem) => !isLinkedInCampaignType(c.type),
+        (c: CampaignListItem) =>
+          !isLinkedInCampaignType(c.type) && !isIntentCampaign(c.type),
       );
     } else if (type === "linkedin") {
-      filtered = campaigns.filter((c: CampaignListItem) =>
-        isLinkedInCampaignType(c.type),
+      filtered = campaigns.filter(
+        (c: CampaignListItem) =>
+          isLinkedInCampaignType(c.type) || isIntentCampaign(c.type),
       );
     } else {
       filtered = [...campaigns];
@@ -826,12 +828,15 @@ export const CampaignList = ({
               if (selectedTab === "email") {
                 return campaigns.filter(
                   (camp: CampaignListItem) =>
-                    !isLinkedInCampaignType(camp.type),
+                    !isLinkedInCampaignType(camp.type) &&
+                    !isIntentCampaign(camp.type),
                 ).length;
               }
               if (selectedTab === "linkedin") {
-                return campaigns.filter((camp: CampaignListItem) =>
-                  isLinkedInCampaignType(camp.type),
+                return campaigns.filter(
+                  (camp: CampaignListItem) =>
+                    isLinkedInCampaignType(camp.type) ||
+                    isIntentCampaign(camp.type),
                 ).length;
               }
               return 0;
@@ -872,7 +877,9 @@ export const CampaignList = ({
           )}
           {campaigns &&
             campaigns.filter(
-              (camp: CampaignListItem) => !isLinkedInCampaignType(camp.type),
+              (camp: CampaignListItem) =>
+                !isLinkedInCampaignType(camp.type) &&
+                !isIntentCampaign(camp.type),
             ).length == 0 &&
             selectedTab == "email" && (
               <div className="mt-20 flex flex-col items-center justify-center">
@@ -892,7 +899,8 @@ export const CampaignList = ({
             )
               .filter(
                 (campaign: CampaignListItem) =>
-                  !isLinkedInCampaignType(campaign.type),
+                  !isLinkedInCampaignType(campaign.type) &&
+                  !isIntentCampaign(campaign.type),
               )
               .map((campaign: CampaignListItem) => {
                 const cs = campaignStats?.find(
@@ -1327,6 +1335,69 @@ export const CampaignList = ({
         </div>
       )}
       {(selectedTab === "linkedin" || selectedTab === "all") &&
+        campaigns
+          ?.filter((c: CampaignListItem) => isIntentCampaign(c.type))
+          .map((intentCampaign: CampaignListItem) => (
+            <div
+              key={intentCampaign.id}
+              className="mb-6 overflow-hidden rounded-2xl border border-[#ffffff14] bg-[radial-gradient(circle_at_20%_30%,rgba(25,25,28,0.85),rgba(12,12,14,0.98))] shadow-lg">
+              <div className="flex items-center justify-between border-b border-zinc-800 bg-[#070709f7] p-3">
+                <div className="flex items-center space-x-3">
+                  <h3 className="font-medium text-white">
+                    {intentCampaign.name}
+                  </h3>
+                  <TypeBadge type={intentCampaign.type} platform="LinkedIn" />
+                  <StatusBadge status={intentCampaign.status} />
+                </div>
+                <div className="flex items-center space-x-2">
+                  {(intentCampaign.status === campaignStatus.Enum.Paused ||
+                    intentCampaign.status === campaignStatus.Enum.Running) &&
+                    user.canEdit && (
+                      <Button
+                        variant="outline"
+                        className="h-8"
+                        onClick={() =>
+                          onPauseAndStartCampaign(
+                            intentCampaign.id,
+                            intentCampaign.status,
+                            intentCampaign.name,
+                          )
+                        }>
+                        {intentCampaign.status ===
+                        campaignStatus.Values.Running ? (
+                          <PauseIcon className="mr-1 h-3.5 w-3.5" />
+                        ) : (
+                          <PlayIcon className="mr-1 h-3.5 w-3.5" />
+                        )}
+                        {intentCampaign.status === campaignStatus.Values.Running
+                          ? "Pause"
+                          : "Start"}
+                      </Button>
+                    )}
+                </div>
+              </div>
+              {intentCampaign.status === campaignStatus.Values.Paused &&
+                intentCampaign.pause_reason && (
+                  <div className="flex items-center gap-2 border-b border-amber-400/20 bg-amber-400/10 px-3 py-2 text-sm text-amber-400">
+                    <TriangleAlert className="h-4 w-4" />
+                    Campaign paused - {intentCampaign.pause_reason}
+                  </div>
+                )}
+              <div className="flex items-center justify-between px-4 py-3 text-xs text-zinc-400">
+                <span>
+                  Keywords:{" "}
+                  {intentCampaign.intent_config?.keywords?.join(", ") || "N/A"}
+                </span>
+                <span>
+                  Mode:{" "}
+                  {intentCampaign.intent_config?.dry_run === false
+                    ? "Live"
+                    : "Dry Run"}
+                </span>
+              </div>
+            </div>
+          ))}
+      {(selectedTab === "linkedin" || selectedTab === "all") &&
         linkedInCampaigns?.campaigns &&
         linkedInCampaigns?.campaigns.length > 0 && (
           <LinkedinCampaignList
@@ -1334,13 +1405,14 @@ export const CampaignList = ({
             setDropdownOpen={setDropdownOpen}
             linkedInCampaigns={linkedInCampaigns}
             areLinkedInCampaignsLoading={areLinkedInCampaignsLoading}
-            instaSDRCampaigns={instaSDRCampaigns}
+            reachPilotCampaigns={reachPilotCampaigns}
             onClickDeleteLinkedInCampaign={onClickDeleteLinkedInCampaign}
           />
         )}
       {selectedTab === "linkedin" &&
         (!linkedInCampaigns?.campaigns ||
-          linkedInCampaigns?.campaigns.length === 0) && (
+          linkedInCampaigns?.campaigns.length === 0) &&
+        !campaigns?.some((c: CampaignListItem) => isIntentCampaign(c.type)) && (
           <div className="mt-20 flex flex-col items-center justify-center">
             <h3 className="mb-10 text-3xl">No LinkedIn campaigns to display</h3>
             <Button
@@ -1418,7 +1490,7 @@ export const CampaignList = ({
           } else if (campaignAction.type === "delete") {
             handleDeleteCampaign(
               campaignAction.id || "",
-              campaignAction.instaSDRCampaignId || "",
+              campaignAction.reachPilotCampaignId || "",
             );
           } else if (
             campaignAction.type === "pause" ||

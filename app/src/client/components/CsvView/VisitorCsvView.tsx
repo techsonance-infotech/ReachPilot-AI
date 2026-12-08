@@ -13,7 +13,7 @@ import { visitorContactApi } from "@/client/api/query-keys/importedContacts";
 import Pagination from "@/client/components/salesforce/Pagination";
 import { useDebouncedCallback } from "use-debounce";
 // import { Spinner } from "../ui/spinner"; // Currently unused
-import type { Database } from "@instasdr/db";
+import type { Database } from "@reachpilot-ai/db";
 
 type VisitorContactRow = Database["public"]["Tables"]["visitor_contacts"]["Row"];
 

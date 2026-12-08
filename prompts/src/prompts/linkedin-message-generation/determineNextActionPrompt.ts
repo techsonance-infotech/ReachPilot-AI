@@ -1,7 +1,7 @@
 import { BaseMessageLike } from "@langchain/core/messages";
 
 export type determineNextActionPromptPromptInput = Record<
-    "lastConnectStatusCheckAt" | "messagesSentFromInstaSDR",
+    "lastConnectStatusCheckAt" | "messagesSentFromReachPilot",
     string
 >;
 export const determineNextActionPrompt: BaseMessageLike[] = [
@@ -10,7 +10,7 @@ export const determineNextActionPrompt: BaseMessageLike[] = [
         "You are tasked with analyzing the status of a LinkedIn outreach campaign. Based on the last message sent time, last connection status check time, and previously sent messages, determine whether to take the next action.",
     ],
     ["system", "Last Connection Status Check: {lastConnectStatusCheckAt}"],
-    ["system", "Previously Sent Messages: {messagesSentFromInstaSDR}"],
+    ["system", "Previously Sent Messages: {messagesSentFromReachPilot}"],
     [
         "system",
         `Decision Logic:

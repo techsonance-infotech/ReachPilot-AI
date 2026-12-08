@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2, Check, AlertCircle } from "lucide-react";
-import { genericStatus } from "@instasdr/db";
+import { genericStatus } from "@reachpilot-ai/db";
 import { useCampaignCreationContext } from "@/client/components/campaigns/campaign-creation/CampaignCreationContext";
 
 export function VideoStatus() {
@@ -39,12 +39,12 @@ export function VideoStatus() {
     genericStatus.Values.Success
   ) {
     return (
-      <div className="relative z-10 mb-6 rounded-lg border border-green-800/50 bg-green-900/30 p-4">
+      <div className="relative z-10 mb-6 rounded-lg border border-blue-800/50 bg-blue-900/30 p-4">
         <div className="flex items-center">
-          <Check className="mr-3 h-5 w-5 text-green-400" />
+          <Check className="mr-3 h-5 w-5 text-blue-400" />
           <div>
-            <h4 className="font-medium text-green-300">Video preview ready!</h4>
-            <p className="text-sm text-green-300/70">
+            <h4 className="font-medium text-blue-300">Video preview ready!</h4>
+            <p className="text-sm text-blue-300/70">
               Your personalized video preview is ready. You can view it{" "}
               <a
                 href={

@@ -6,7 +6,7 @@ import { Input } from "@/client/components/ui/input";
 import { useFormikContext } from "formik";
 import { CampaignLaunchFormValues } from "./CampaignEmailConfig";
 import { Edit3, Info } from "lucide-react";
-import { unsubscribeType } from "@instasdr/db";
+import { unsubscribeType } from "@reachpilot-ai/db";
 
 export const UnsubscribeSettingsSection = ({
   isViewOnly,

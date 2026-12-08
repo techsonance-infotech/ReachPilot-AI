@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { ImportedDomainsWithPageCount } from "@instasdr/db";
+import { ImportedDomainsWithPageCount } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const domainsListApi = createQueryKeys("importedDomains", {

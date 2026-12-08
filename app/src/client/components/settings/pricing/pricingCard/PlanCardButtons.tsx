@@ -62,7 +62,7 @@ export const PlanCardButton = ({
       }
       return (
         <button
-          className="plan-button contact-button bg-emerald-600 hover:bg-emerald-700"
+          className="plan-button contact-button bg-blue-600 hover:bg-blue-700"
           onClick={handleContactSales}>
           {cta}
         </button>
@@ -88,7 +88,7 @@ export const PlanCardButton = ({
         }
         return (
           <button
-            className="plan-button contact-button bg-emerald-600 hover:bg-emerald-700"
+            className="plan-button contact-button bg-blue-600 hover:bg-blue-700"
             onClick={handleContactSales}>
             {cta}
           </button>

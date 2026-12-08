@@ -5,7 +5,7 @@ import { Button } from "@/client/components/ui/button";
 import { Form, FieldArray, FormikProvider, FormikProps } from "formik";
 import { z } from "zod";
 import { toFormikValidationSchema } from "zod-formik-adapter";
-import { campaignOffer } from "@instasdr/db";
+import { campaignOffer } from "@reachpilot-ai/db";
 import { Textarea } from "@/client/components/forms/components/Textarea";
 import {
   MessageSquare,
@@ -695,7 +695,7 @@ export function CampaignOfferForm({
       className="flex cursor-pointer items-center justify-between rounded-t-xl border-b border-zinc-800/60 bg-gradient-to-r from-[#141419] to-[#0a0a0e] p-4"
       onClick={() => togglePersona(personaIndex)}>
       <h3 className="text-md flex items-center font-medium text-white">
-        <Target className="mr-2 h-4 w-4 text-emerald-500" />
+        <Target className="mr-2 h-4 w-4 text-blue-500" />
         Persona {personaIndex + 1} {title ? `- ${title}` : ""}
       </h3>
       <div className="flex items-center">
@@ -736,7 +736,7 @@ export function CampaignOfferForm({
                       variant="outline"
                       size="sm"
                       onClick={copyCampaignOfferData}
-                      className="border-emerald-500/50 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-300"
+                      className="border-blue-500/50 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-300"
                       disabled={isViewOnly}>
                       {copySuccess ? (
                         <>
@@ -814,7 +814,7 @@ export function CampaignOfferForm({
                     ? "bg-[#1e1e24] text-white"
                     : "text-zinc-400"
                 }`}>
-                <Mail className="mr-1.5 inline h-4 w-4 text-emerald-500" />
+                <Mail className="mr-1.5 inline h-4 w-4 text-blue-500" />
                 {campaignType.toLowerCase().includes("linkedin")
                   ? "Unique per message"
                   : "Unique per emails"}
@@ -841,7 +841,7 @@ export function CampaignOfferForm({
                         <Mail
                           className={`mr-2 h-3.5 w-3.5 ${
                             values.currentOfferIndex === index
-                              ? "text-emerald-500"
+                              ? "text-blue-500"
                               : "text-zinc-500"
                           }`}
                         />
@@ -878,7 +878,7 @@ export function CampaignOfferForm({
                         title="Campaign Information"
                         description="Add details about your campaign offer"
                         icon={
-                          <MessageSquare className="h-5 w-5 text-emerald-500" />
+                          <MessageSquare className="h-5 w-5 text-blue-500" />
                         }
                       />
 
@@ -887,7 +887,7 @@ export function CampaignOfferForm({
                           <Textarea
                             name={`offer.${currentOfferIndex}.details`}
                             label="Reason for running the Campaign"
-                            className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-emerald-400/60 focus:ring-emerald-400/30"
+                            className="min-h-[120px] resize-none border-zinc-700/60 bg-[#0a0a0e]/80 text-white focus:border-blue-400/60 focus:ring-blue-400/30"
                             placeholder="Describe your campaign and why leads should care about your product or service..."
                             disabled={isViewOnly}
                           />
@@ -902,7 +902,7 @@ export function CampaignOfferForm({
                           id="buyer-personas"
                           title="Buyer Personas"
                           description="Define who would buy your product and their challenges"
-                          icon={<Users className="h-5 w-5 text-emerald-500" />}
+                          icon={<Users className="h-5 w-5 text-blue-500" />}
                         />
 
                         {expandedSection === "buyer-personas" && (
@@ -974,7 +974,7 @@ export function CampaignOfferForm({
                                                   Job Titles
                                                 </label>
                                                 <div
-                                                  className={`flex min-h-[40px] w-full flex-wrap items-center gap-1.5 rounded-lg border border-zinc-700/60 bg-[#0a0a0e]/80 p-1.5 focus-within:border-emerald-400/60 focus-within:ring-2 focus-within:ring-emerald-400/30 ${isViewOnly ? "opacity-70" : ""}`}>
+                                                  className={`flex min-h-[40px] w-full flex-wrap items-center gap-1.5 rounded-lg border border-zinc-700/60 bg-[#0a0a0e]/80 p-1.5 focus-within:border-blue-400/60 focus-within:ring-2 focus-within:ring-blue-400/30 ${isViewOnly ? "opacity-70" : ""}`}>
                                                   {(
                                                     values.offer[
                                                       currentOfferIndex
@@ -1438,7 +1438,7 @@ export function CampaignOfferForm({
                         title="Call-To-Action & Media"
                         description="Configure your CTA and add media elements"
                         icon={
-                          <ExternalLink className="h-5 w-5 text-emerald-500" />
+                          <ExternalLink className="h-5 w-5 text-blue-500" />
                         }
                       />
 
@@ -1500,7 +1500,7 @@ export function CampaignOfferForm({
                               ) : (
                                 <div className="mt-5 border-t border-zinc-800/60 pt-4">
                                   <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                    <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                    <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                     <p className="text-xs text-zinc-400">
                                       You're using individual offers for each
                                       email. Please add CTA details for each
@@ -1523,7 +1523,7 @@ export function CampaignOfferForm({
 
                               <div className="mt-2 flex items-start">
                                 <div className="mr-2 mt-0.5 flex-shrink-0">
-                                  <Info className="h-4 w-4 text-emerald-500" />
+                                  <Info className="h-4 w-4 text-blue-500" />
                                 </div>
                                 <p className="text-xs text-zinc-400">
                                   {values.isSameOfferForAllEmails
@@ -1553,7 +1553,7 @@ export function CampaignOfferForm({
                                     values.isSameOfferForAllEmails ? (
                                       <div className="mt-5 space-y-4">
                                         <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                           <p className="text-xs text-zinc-400">
                                             Maximum file size: 500KB. Please
                                             ensure your image is optimized
@@ -1575,7 +1575,7 @@ export function CampaignOfferForm({
                                     ) : (
                                       <div className="mt-5 space-y-4">
                                         <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                           <p className="text-xs text-zinc-400">
                                             Maximum file size: 500KB. Please
                                             ensure your PDF is optimized before
@@ -1583,7 +1583,7 @@ export function CampaignOfferForm({
                                           </p>
                                         </div>
                                         <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                           <p className="text-xs text-zinc-400">
                                             You're using individual offers for
                                             each email. Please add images to
@@ -1608,7 +1608,7 @@ export function CampaignOfferForm({
                                     values.isSameOfferForAllEmails ? (
                                       <div className="mt-5 space-y-4">
                                         <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                           <p className="text-xs text-zinc-400">
                                             Maximum file size: 1MB. Please
                                             ensure your PDF is optimized before
@@ -1630,7 +1630,7 @@ export function CampaignOfferForm({
                                     ) : (
                                       <div className="mt-5 space-y-4">
                                         <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                           <p className="text-xs text-zinc-400">
                                             Maximum file size: 1MB. Please
                                             ensure your PDF is optimized before
@@ -1638,7 +1638,7 @@ export function CampaignOfferForm({
                                           </p>
                                         </div>
                                         <div className="flex items-start rounded-lg bg-zinc-800/40 p-3 backdrop-blur-sm">
-                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500/70" />
+                                          <Info className="mr-2 mt-0.5 h-4 w-4 flex-shrink-0 text-blue-500/70" />
                                           <p className="text-xs text-zinc-400">
                                             You're using individual offers for
                                             each email. Please add attachments

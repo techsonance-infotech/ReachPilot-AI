@@ -158,12 +158,12 @@ const ColumnMappingStep: React.FC<StepProps> = ({
             onValueChange={(value) =>
               handleMappingChange(row.index as number, value)
             }>
-            <SelectTrigger className="w-full border border-zinc-800 bg-zinc-900 text-white focus:border-emerald-500">
+            <SelectTrigger className="w-full border border-zinc-800 bg-zinc-900 text-white focus:border-blue-500">
               <SelectValue>
                 <div className="flex items-center">
                   <span>{selectedLabel}</span>
                   {isDefaultField && (
-                    <span className="ml-2 inline-flex items-center rounded-md bg-emerald-600/30 px-1.5 py-0.5 text-xs font-semibold text-emerald-300">
+                    <span className="ml-2 inline-flex items-center rounded-md bg-blue-600/30 px-1.5 py-0.5 text-xs font-semibold text-blue-300">
                       <Tag className="mr-1 inline-block h-3 w-3" />
                       default
                     </span>
@@ -302,7 +302,7 @@ const ColumnMappingStep: React.FC<StepProps> = ({
                   key={row.index}
                   className={
                     isDefaultField
-                      ? "bg-emerald-900/10"
+                      ? "bg-blue-900/10"
                       : "hover:bg-[#3c3c461a]"
                   }>
                   <td className="!white-space-normal min-w-[200px] max-w-[300px] px-4 py-3 text-sm text-zinc-300">
@@ -319,7 +319,7 @@ const ColumnMappingStep: React.FC<StepProps> = ({
                         handleMappingChange(row.index, value)
                       }>
                       <SelectTrigger
-                        className={`w-full border ${isDefaultField ? "border-emerald-800" : "border-zinc-800"} bg-zinc-900 text-white focus:border-emerald-500`}>
+                        className={`w-full border ${isDefaultField ? "border-blue-800" : "border-zinc-800"} bg-zinc-900 text-white focus:border-blue-500`}>
                         <SelectValue>
                           <div className="flex items-center">
                             {isDefaultField ? (
@@ -329,7 +329,7 @@ const ColumnMappingStep: React.FC<StepProps> = ({
                                     (col) => col.value === row.mapToValue,
                                   )?.label || row.mapToValue}
                                 </span>
-                                <span className="ml-2 inline-flex items-center rounded-md bg-emerald-600/30 px-1.5 py-0.5 text-xs font-semibold text-emerald-300">
+                                <span className="ml-2 inline-flex items-center rounded-md bg-blue-600/30 px-1.5 py-0.5 text-xs font-semibold text-blue-300">
                                   <Tag className="mr-1 inline-block h-3 w-3" />
                                   default
                                 </span>
@@ -396,7 +396,7 @@ const ColumnMappingStep: React.FC<StepProps> = ({
               error.type !== "duplicate_domains") ||
             hasMissingLinkedInRows
           }
-          className="rounded-md border-0 bg-emerald-600 px-6 py-2">
+          className="rounded-md border-0 bg-blue-600 px-6 py-2">
           Continue
         </Button>
       </div>

@@ -95,8 +95,8 @@ const ReviewStep: React.FC<StepProps> = ({
   if (isSuccess) {
     return (
       <div className="flex flex-col items-center justify-center py-10">
-        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/20">
-          <CircleCheck className="h-10 w-10 text-emerald-500" />
+        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-blue-500/20">
+          <CircleCheck className="h-10 w-10 text-blue-500" />
         </div>
         <h3 className="mb-2 text-xl font-semibold text-white">
           Import Successful!
@@ -112,7 +112,7 @@ const ReviewStep: React.FC<StepProps> = ({
             <Button
               onClick={() => router.push(redirectUrl)}
               variant="link"
-              className="flex items-center text-emerald-500 hover:text-emerald-400">
+              className="flex items-center text-blue-500 hover:text-blue-400">
               Go now <ArrowRight className="ml-1 h-3 w-3" />
             </Button>
           )}
@@ -140,7 +140,7 @@ const ReviewStep: React.FC<StepProps> = ({
 
       <div className="mb-6 rounded-lg border border-zinc-800 bg-zinc-900/50 p-6">
         <h4 className="mb-4 flex items-center text-lg font-medium">
-          <CircleCheck className="mr-2 h-5 w-5 text-emerald-500" />
+          <CircleCheck className="mr-2 h-5 w-5 text-blue-500" />
           Import Summary
         </h4>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -199,7 +199,7 @@ const ReviewStep: React.FC<StepProps> = ({
               error.type !== "duplicate_domains") ||
             isDisable
           }
-          className="flex items-center rounded-md bg-emerald-600 px-6 py-2">
+          className="flex items-center rounded-md bg-blue-600 px-6 py-2">
           {isImporting ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />

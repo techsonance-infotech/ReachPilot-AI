@@ -8,7 +8,7 @@ import {
     EmailPromptInsert,
     EmailPromptRow,
     EmailPromptUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 
 export const useDeleteTestEmail = () => {

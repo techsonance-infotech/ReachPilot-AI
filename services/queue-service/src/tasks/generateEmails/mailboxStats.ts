@@ -1,4 +1,4 @@
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 
 export function calculateMailboxStats(
     mailboxes: MailboxRow[],

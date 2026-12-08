@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { emailQualityScore } from "./email";
-import { emailPsychology, responseType } from "@instasdr/db";
+import { emailPsychology, responseType } from "@reachpilot-ai/db";
 import { LinkedinNextActions } from "@/types/linkedin";
 
 export const sellerPersonaFromLLM = z.object({
@@ -440,7 +440,7 @@ export type LinkedInMessageBody = z.infer<typeof linkedinMessageBody>;
 
 export const determineNextActionData = z.object({
     lastConnectStatusCheckAt: z.string(),
-    messagesSentFromInstaSDR: z.array(
+    messagesSentFromReachPilot: z.array(
         z.object({
             time: z.string(),
             message: z.string(),

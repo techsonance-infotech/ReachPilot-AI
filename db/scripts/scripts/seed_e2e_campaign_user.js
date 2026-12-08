@@ -40,17 +40,17 @@ const user = {
 };
 
 const companyDetails = {
-    company_name: "InstaSDR",
-    company_website: "https://instasdr.ai",
+    company_name: "ReachPilot-AI",
+    company_website: "https://reachpilot.ai",
     company_overview:
         "AI-powered sales development platform that automates outbound sales while maintaining a personal touch.",
     use_in_campaigns: true,
     company_description:
-        "InstaSDR is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, InstaSDR enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
+        "ReachPilot-AI is an innovative AI-powered sales development platform that helps businesses automate their outbound sales processes without losing the human element. By leveraging cutting-edge AI technology, ReachPilot-AI enables companies to scale their sales efforts efficiently while maintaining personalized communication with potential customers.",
     offerings:
         "AI sales development platform, automated email campaigns, buyer persona generation, sales intelligence tools, CRM integration.",
     competitive_advantage:
-        "InstaSDR's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
+        "ReachPilot-AI's advanced AI technology can create highly personalized outreach at scale, improving response rates and sales efficiency compared to traditional SDR approaches or generic automation tools.",
     competitors: ["Apollo.io", "Outreach.io", "SalesLoft", "Reply.io"],
     buyers: [
         "VP of Sales",
@@ -65,8 +65,8 @@ const companyDetails = {
         "Sales Operations",
     ],
     industries: ["B2B SaaS", "Technology", "Sales Tech", "AI Solutions"],
-    linkedin_url: "https://linkedin.com/company/instasdr",
-    twitter_url: "https://twitter.com/instasdr",
+    linkedin_url: "https://linkedin.com/company/reachpilot",
+    twitter_url: "https://twitter.com/reachpilot",
     company_address: "525 Market St, San Francisco, CA 94105",
 };
 
@@ -302,7 +302,7 @@ async function main() {
                 user.name,
                 "Senior Sales Executive",
                 "InstSDR",
-                "https://instasdr.ai",
+                "https://reachpilot.ai",
                 `<p>Best regards,<br>${user.name}<br>Senior Sales Executive<br>InstSDR</p>`,
                 `Best regards,\n${user.name}\nSenior Sales Executive\nInstSDR`,
                 workspaceId,

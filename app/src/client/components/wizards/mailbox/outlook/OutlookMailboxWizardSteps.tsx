@@ -7,7 +7,7 @@ import { signIn } from "next-auth/react";
 import { mailboxWizardTree } from "../google/GsuiteMailboxWizard";
 import { OutlookAuthMethodStep } from "./steps/AuthMethodStep";
 import { outlookDomainSettings } from "@/common/utils/domainSettings";
-import { mailboxProvider } from "@instasdr/db";
+import { mailboxProvider } from "@reachpilot-ai/db";
 import { AppPasswordFormValues } from "@/client/components/forms/AppPasswordForm";
 import { AppPasswordStep } from "@/client/components/wizards/mailbox/outlook/steps/AppPasswordStep";
 import { useConnectMailbox } from "@/client/api/mutations/mailbox";

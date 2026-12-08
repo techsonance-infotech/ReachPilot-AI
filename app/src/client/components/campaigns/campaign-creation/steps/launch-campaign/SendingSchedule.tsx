@@ -1,6 +1,6 @@
 import { Label } from "@/client/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/client/components/ui/radio-group";
-import { campaignRecipientTimezoneSetting, weekday } from "@instasdr/db";
+import { campaignRecipientTimezoneSetting, weekday } from "@reachpilot-ai/db";
 import { Card } from "@/client/components/ui/card";
 import { Field, FieldProps } from "formik";
 import { Clock, Globe } from "lucide-react";
@@ -22,7 +22,7 @@ export const SendingSchedule = ({ isViewOnly }: { isViewOnly?: boolean }) => {
     <Card className="grid grid-cols-2 gap-6 shadow-none">
       <div>
         <Label className="flex items-center gap-2">
-          <Globe className="h-4 w-4 text-green-500" />
+          <Globe className="h-4 w-4 text-blue-500" />
           Recipient timezone
         </Label>
 
@@ -52,7 +52,7 @@ export const SendingSchedule = ({ isViewOnly }: { isViewOnly?: boolean }) => {
 
       <div>
         <Label className="flex items-center gap-2">
-          <Clock className="h-4 w-4 text-green-500" />
+          <Clock className="h-4 w-4 text-blue-500" />
           Days to send
         </Label>
         <div className="mt-4">

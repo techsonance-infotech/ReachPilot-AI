@@ -1,7 +1,7 @@
 "use client";
 import { NewCreateSelect } from "@/client/components/forms/components/NewCreateSelect";
 import { Card } from "@/client/components/ui/card";
-import { CampaignRow, CampaignRowLightweight } from "@instasdr/db";
+import { CampaignRow, CampaignRowLightweight } from "@reachpilot-ai/db";
 import { User, Users } from "lucide-react";
 
 export const CampaignTargeting = ({

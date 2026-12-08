@@ -45,7 +45,7 @@ export function AccountFitAnalysisLoading() {
     <div className="h-fit flex-1 space-y-6 rounded-lg bg-zinc-900 p-8">
       <div className="relative z-10 mb-4 flex items-center gap-4">
         <div className="icon-container-glow icon-container-emerald flex h-10 w-10 items-center justify-center rounded-full">
-          <Search className="h-5 w-5 text-[#006239]" />
+          <Search className="h-5 w-5 text-[#2563eb]" />
         </div>
         <div>
           <h3 className="text-lg font-medium">Researching Accounts</h3>
@@ -65,7 +65,7 @@ export function AccountFitAnalysisLoading() {
             <>
               <span className="text-zinc-700">•</span>
               <div className="flex items-center gap-2">
-                <Loader2 className="h-3 w-3 animate-spin text-emerald-400" />
+                <Loader2 className="h-3 w-3 animate-spin text-blue-400" />
                 Analyzing signals
               </div>
             </>

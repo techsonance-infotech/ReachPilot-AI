@@ -1,4 +1,4 @@
-import { hubspotContactListRow } from "@instasdr/db";
+import { hubspotContactListRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const hubspotContactListRowWithCount = hubspotContactListRow.extend({

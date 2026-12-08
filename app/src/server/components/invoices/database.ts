@@ -1,5 +1,5 @@
 import { getActiveSubscriptionForWorkspace } from "@/server/components/subscriptions/database";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 
 export async function getWorkspaceSubscriptionForInvoices(
     workspace: WorkspaceRow,

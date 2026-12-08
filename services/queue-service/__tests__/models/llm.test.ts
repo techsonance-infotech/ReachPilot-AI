@@ -5,9 +5,9 @@ import {
     EmailSentimentFromLLM,
     emailSentimentFromLLM,
 } from "../../src/models/llm";
-import { getEmailSentimentPrompt } from "@instasdr/prompts";
+import { getEmailSentimentPrompt } from "@reachpilot-ai/prompts";
 import model from "../../src/services/llm/openai";
-import { responseType } from "@instasdr/db";
+import { responseType } from "@reachpilot-ai/db";
 
 export async function getEmailSentiment(
     email: string,
@@ -63,11 +63,11 @@ open for data partnerships?
 Would you like to opt out?
 <https://contactout.salesloftlinks.com/t/104765/opt_out/3bea623a-a0b2-4df7-916c-490e4ad66560>
 
-On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
+On Mon, Sep 2, 2024 at 8:37 AM <raja@reachpilot.ai> wrote:
 
 > Hi Ekrem,
 >
-> I'm Raja Rao, CEO at InstaSDR.ai.
+> I'm Raja Rao, CEO at reachpilot.ai.
 >
 > At ContactOut, leading a sales team means you need efficient tools.
 >
@@ -77,7 +77,7 @@ On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
 > Curious if this could fit ContactOut's needs?
 >
 > Regards, Raja Rao DV, CEO https://www.linkedin.com/in/rajaraodv
-> https://instasdr.ai
+> https://reachpilot.ai
 > Unsubscribe
 > <https://xkme9jg7eu.us-west-2.awsapprunner.com/t/[JWT_TOKEN_REMOVED]>
 
@@ -130,11 +130,11 @@ open for data partnerships?
 
 Would you like to opt out?
 
-On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
+On Mon, Sep 2, 2024 at 8:37 AM <raja@reachpilot.ai> wrote:
 
 > Hi Ekrem,
 >
-> I'm Raja Rao, CEO at InstaSDR.ai.
+> I'm Raja Rao, CEO at reachpilot.ai.
 >
 > At ContactOut, leading a sales team means you need efficient tools.
 >
@@ -144,7 +144,7 @@ On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
 > Curious if this could fit ContactOut's needs?
 >
 > Regards, Raja Rao DV, CEO https://www.linkedin.com/in/rajaraodv
-> https://instasdr.ai
+> https://reachpilot.ai
 > Unsubscribe
 > <https://xkme9jg7eu.us-west-2.awsapprunner.com/t/[JWT_TOKEN_REMOVED]>
 
@@ -193,11 +193,11 @@ Personalize messages automatically and get 4x more replies with AI
             const email = `
 Unsubscribe
 
-On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
+On Mon, Sep 2, 2024 at 8:37 AM <raja@reachpilot.ai> wrote:
 
 > Hi Ekrem,
 >
-> I'm Raja Rao, CEO at InstaSDR.ai.
+> I'm Raja Rao, CEO at reachpilot.ai.
 >
 > At ContactOut, leading a sales team means you need efficient tools.
 >
@@ -207,7 +207,7 @@ On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
 > Curious if this could fit ContactOut's needs?
 >
 > Regards, Raja Rao DV, CEO https://www.linkedin.com/in/rajaraodv
-> https://instasdr.ai
+> https://reachpilot.ai
 > Unsubscribe
 > <https://xkme9jg7eu.us-west-2.awsapprunner.com/t/[JWT_TOKEN_REMOVED]>
 
@@ -256,11 +256,11 @@ Personalize messages automatically and get 4x more replies with AI
             const email = `
 Opt me out of receiving future emails.
 
-On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
+On Mon, Sep 2, 2024 at 8:37 AM <raja@reachpilot.ai> wrote:
 
 > Hi Ekrem,
 >
-> I'm Raja Rao, CEO at InstaSDR.ai.
+> I'm Raja Rao, CEO at reachpilot.ai.
 >
 > At ContactOut, leading a sales team means you need efficient tools.
 >
@@ -270,7 +270,7 @@ On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
 > Curious if this could fit ContactOut's needs?
 >
 > Regards, Raja Rao DV, CEO https://www.linkedin.com/in/rajaraodv
-> https://instasdr.ai
+> https://reachpilot.ai
 > Unsubscribe
 > <https://xkme9jg7eu.us-west-2.awsapprunner.com/t/[JWT_TOKEN_REMOVED]>
 
@@ -319,11 +319,11 @@ Personalize messages automatically and get 4x more replies with AI
             const email = `
 No dice
 
-On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
+On Mon, Sep 2, 2024 at 8:37 AM <raja@reachpilot.ai> wrote:
 
 > Hi Ekrem,
 >
-> I'm Raja Rao, CEO at InstaSDR.ai.
+> I'm Raja Rao, CEO at reachpilot.ai.
 >
 > At ContactOut, leading a sales team means you need efficient tools.
 >
@@ -333,7 +333,7 @@ On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
 > Curious if this could fit ContactOut's needs?
 >
 > Regards, Raja Rao DV, CEO https://www.linkedin.com/in/rajaraodv
-> https://instasdr.ai
+> https://reachpilot.ai
 > Unsubscribe
 > <https://xkme9jg7eu.us-west-2.awsapprunner.com/t/[JWT_TOKEN_REMOVED]>
 
@@ -382,11 +382,11 @@ Personalize messages automatically and get 4x more replies with AI
             const email = `
 Don't send me any more emails.
 
-On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
+On Mon, Sep 2, 2024 at 8:37 AM <raja@reachpilot.ai> wrote:
 
 > Hi Ekrem,
 >
-> I'm Raja Rao, CEO at InstaSDR.ai.
+> I'm Raja Rao, CEO at reachpilot.ai.
 >
 > At ContactOut, leading a sales team means you need efficient tools.
 >
@@ -396,7 +396,7 @@ On Mon, Sep 2, 2024 at 8:37 AM <raja@instasdr.com> wrote:
 > Curious if this could fit ContactOut's needs?
 >
 > Regards, Raja Rao DV, CEO https://www.linkedin.com/in/rajaraodv
-> https://instasdr.ai
+> https://reachpilot.ai
 > Unsubscribe
 > <https://xkme9jg7eu.us-west-2.awsapprunner.com/t/[JWT_TOKEN_REMOVED]>
 
@@ -443,7 +443,7 @@ Personalize messages automatically and get 4x more replies with AI
         "getEmailSentiment unsubscribe 7",
         async ({ expect, task }) => {
             const email =
-                "\ndon't ever message me again or i'll kill you\n\nOn Fri, Sep 27, 2024 at 3:00 PM Antonio Orct <antonio@instasdr.ai> wrote:\n\n> hi not interested\n>\n> On Fri, Sep 27, 2024 at 2:52 PM Antonio Orct <antonio@instasdr.ai> wrote:\n>\n>> hey no thanks\n>>\n>> On Fri, Sep 27, 2024 at 2:47 PM Antonio Orct <antonio@instasdr.ai> wrote:\n>>\n>>> Hey no thanks\n>>>\n>>> On Fri, Sep 27, 2024 at 2:46 PM Antonio Orct <antonio@instasdr.ai>\n>>> wrote:\n>>>\n>>>> Hey, that sounds great, I'm interested\n>>>>\n>>>> When can we meet?\n>>>>\n>>>> On Fri, Sep 27, 2024 at 2:39 PM Antonio Orct <antonio.orct@hotmail.com>\n>>>> wrote:\n>>>>\n>>>>> Hey Antonio,\n>>>>>\n>>>>> I'm Antonio from InstaSDR, and I wanted to share something exciting\n>>>>> with you. I know managing personalized outreach can be quite the challenge,\n>>>>> especially when you're aiming for high engagement rates. With our AI-driven\n>>>>> platform, we've helped teams like yours see a 40% increase in engagement\n>>>>> within just a month of launching campaigns.\n>>>>>\n>>>>> Our users have also reported a 50% boost in lead conversion rates\n>>>>> after using our service. Imagine what that could mean for your team!\n>>>>>\n>>>>> What do you think about hopping on a quick 15-minute call to chat more\n>>>>> about it?\n>>>>>\n>>>>> Cheers,\n>>>>> Antonio\n>>>>>\n>>>>> *Antonio Orct*\n>>>>> CEO\n>>>>> InstaSDR.ai\n>>>>> Address: InstaSDR HQ\n>>>>> If you're not interested, reply with the words \"No dice\" and we'll no\n>>>>> longer email you.\n>>>>>\n>>>>";
+                "\ndon't ever message me again or i'll kill you\n\nOn Fri, Sep 27, 2024 at 3:00 PM Antonio Orct <antonio@reachpilot.ai> wrote:\n\n> hi not interested\n>\n> On Fri, Sep 27, 2024 at 2:52 PM Antonio Orct <antonio@reachpilot.ai> wrote:\n>\n>> hey no thanks\n>>\n>> On Fri, Sep 27, 2024 at 2:47 PM Antonio Orct <antonio@reachpilot.ai> wrote:\n>>\n>>> Hey no thanks\n>>>\n>>> On Fri, Sep 27, 2024 at 2:46 PM Antonio Orct <antonio@reachpilot.ai>\n>>> wrote:\n>>>\n>>>> Hey, that sounds great, I'm interested\n>>>>\n>>>> When can we meet?\n>>>>\n>>>> On Fri, Sep 27, 2024 at 2:39 PM Antonio Orct <antonio.orct@hotmail.com>\n>>>> wrote:\n>>>>\n>>>>> Hey Antonio,\n>>>>>\n>>>>> I'm Antonio from ReachPilot-AI, and I wanted to share something exciting\n>>>>> with you. I know managing personalized outreach can be quite the challenge,\n>>>>> especially when you're aiming for high engagement rates. With our AI-driven\n>>>>> platform, we've helped teams like yours see a 40% increase in engagement\n>>>>> within just a month of launching campaigns.\n>>>>>\n>>>>> Our users have also reported a 50% boost in lead conversion rates\n>>>>> after using our service. Imagine what that could mean for your team!\n>>>>>\n>>>>> What do you think about hopping on a quick 15-minute call to chat more\n>>>>> about it?\n>>>>>\n>>>>> Cheers,\n>>>>> Antonio\n>>>>>\n>>>>> *Antonio Orct*\n>>>>> CEO\n>>>>> ReachPilot-AI\n>>>>> Address: ReachPilot-AI HQ\n>>>>> If you're not interested, reply with the words \"No dice\" and we'll no\n>>>>> longer email you.\n>>>>>\n>>>>";
 
             // Parse the email to get only the reply email text, not the original email
             const emailReplyParser = new EmailReplyParser();
@@ -531,11 +531,11 @@ something up for next week?
 
 Kyle
 
-On Thu, Jan 9, 2025 at 8:50 AM <rajarao@instasdr.co> wrote:
+On Thu, Jan 9, 2025 at 8:50 AM <rajarao@reachpilot.co> wrote:
 
 > Hi Kyle,
 >
-> I hope you're having a great day! I'm Raja Rao, the CEO of InstaSDR.ai
+> I hope you're having a great day! I'm Raja Rao, the CEO of ReachPilot-AI
 > <https://userprofileimage.com/t/ee7c9c5558e7eaef8dd8cf30cba972ffa40bcb058467f80b6a7c305dd9bdc5cf3136416d566baaaba12b736e0bdbc6572c4d750d1e2697e2f8bd43414fb886d425c5a6988f611d299799516f1cfe80658020d5a4b89593ccc6f085ef41d8b68954f7d3a4d9ac9776582fcd4c3f>.
 > We're all about making life easier for sales teams like yours by automating
 > the creation of personalized outreach sequences and handling all the
@@ -559,9 +559,9 @@ On Thu, Jan 9, 2025 at 8:50 AM <rajarao@instasdr.co> wrote:
 >
 > Best,
 > Raja Rao DV
-> CEO, InstaSDR.ai
+> CEO, ReachPilot-AI
 > <https://userprofileimage.com/t/ee7c9c5558e7eaef8dd8cf30cba972ffa40bcb058467f80b6a7c305dd9bdc5cf3136416d566baaaba12b736e0bdbc6572c4d750d1e2697e2f8bd43414fb886d425c5a6988f611d299799516f1cfe80658020d5a4b89593ccc6f085ef41d8b6a954f7d3a4d9ac9776582fcd4c3f>
-> (https://instasdr.ai
+> (https://reachpilot.ai
 > <https://userprofileimage.com/t/ee7c9c5558e7eaef8dd8cf30cba972ffa40bcb058467f80b6a7c305dd9bdc5cf3136416d566baaaba12b736e0bdbc6572c4d750d1e2697e2f8bd43414fb886d425c5a6988f611d299799516f1cfe80658020d5a4b89593ccc6f085ef41d8b6b74df389a9e386ae3d5d2f811f219ff592831f9156d599331f06b460bac7805c>
 > )
 > https://www.linkedin.com/in/rajaraodv
@@ -895,7 +895,7 @@ Team Teal`;
 
     test.concurrent("getEmailSentiment neutral 6", async ({ expect, task }) => {
         const email =
-            "Raja,\n\nWill you please tell me what you do?\n\nJohn Cook\nDirector of Business Development & Deployment\n512-708-0858\n2601 McHale Ct, STE 160\nAustin, TX 78758\n\nFrom: rajarao@instasdraisite.com <rajarao@instasdraisite.com>\nSent: Wednesday, October 15, 2025 8:24 AM\nTo: John Cook <John@contoro.com>\nSubject: Following up - InstaSDR\n\n\nHi John,\n\nI've reached out a couple of times already, and I know your inbox is packed.\n\nI’m Raja. I used to run growth at Redis and Semgrep. I built InstaSDR with input from Stripe, Brex, Datadog, and Denodo.\n\nHere’s why I keep following up:\n\nPlatform, setup, support, and unlimited LinkedIn seats - all at no cost\n\nYou only cover replies that turn into conversations, plus infra we manage\n\n4-month pilot, and if it doesn’t deliver meetings, you walk away\n\nIf it’s not a fit right now, no worries. But if booking more meetings without adding headcount is still on your list, this could be worth a quick chat.\n\nBook a live demo from the CEO<https://calendly.com/raja-instasdr/demo-2>\n\nBest Regards,\nRaja Rao D.V,\nFounder, CEO InstaSDR dot ai\nAddress: 2625 Foster Street, San Mateo, CA, 94403\n\nSent from my iPhone\n";
+            "Raja,\n\nWill you please tell me what you do?\n\nJohn Cook\nDirector of Business Development & Deployment\n512-708-0858\n2601 McHale Ct, STE 160\nAustin, TX 78758\n\nFrom: rajarao@reachpilotaisite.com <rajarao@reachpilotaisite.com>\nSent: Wednesday, October 15, 2025 8:24 AM\nTo: John Cook <John@contoro.com>\nSubject: Following up - ReachPilot-AI\n\n\nHi John,\n\nI've reached out a couple of times already, and I know your inbox is packed.\n\nI’m Raja. I used to run growth at Redis and Semgrep. I built ReachPilot-AI with input from Stripe, Brex, Datadog, and Denodo.\n\nHere’s why I keep following up:\n\nPlatform, setup, support, and unlimited LinkedIn seats - all at no cost\n\nYou only cover replies that turn into conversations, plus infra we manage\n\n4-month pilot, and if it doesn’t deliver meetings, you walk away\n\nIf it’s not a fit right now, no worries. But if booking more meetings without adding headcount is still on your list, this could be worth a quick chat.\n\nBook a live demo from the CEO<https://calendly.com/raja-reachpilot/demo-2>\n\nBest Regards,\nRaja Rao D.V,\nFounder, CEO ReachPilot-AI dot ai\nAddress: 2625 Foster Street, San Mateo, CA, 94403\n\nSent from my iPhone\n";
 
         // Parse the email to get only the reply email text, not the original email
         const emailReplyParser = new EmailReplyParser();

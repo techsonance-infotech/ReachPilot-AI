@@ -1,5 +1,5 @@
 import { MailOptions } from "nodemailer/lib/json-transport";
-import { EmailRow, MailboxRow } from "@instasdr/db";
+import { EmailRow, MailboxRow } from "@reachpilot-ai/db";
 import { Logger } from "winston";
 
 // The id of the email in the database is added for linking

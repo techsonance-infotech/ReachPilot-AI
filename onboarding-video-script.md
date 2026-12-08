@@ -73,7 +73,7 @@ For personal Gmail with 2FA:
 1. Go to Google Account Security Settings
 2. Enable 2-step verification first
 3. Go to App Passwords: https://myaccount.google.com/apppasswords
-4. Create new app password - name it 'InstaSDR'
+4. Create new app password - name it 'ReachPilot-AI'
 5. Copy the generated 16-character password
 6. Enter your email and this app password in InstаSDR
 

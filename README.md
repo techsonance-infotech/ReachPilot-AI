@@ -1,6 +1,6 @@
 # Table of Contents
 
--   [InstaSDR](#instasdr)
+-   [ReachPilot-AI](#ReachPilot-AI)
 
     -   [Getting Started](#getting-started)
         -   [Installation using Docker (Linux / Mac / (maybe) Windows)](#installation-using-docker-linux--mac--maybe-windows)
@@ -14,13 +14,13 @@
 
     -   [Additional Docs and FAQs](#additional-docs-and-faqs)
 
-# InstaSDR
+# ReachPilot-AI
 
 <details>
 <summary>Click here to expand and see the details</summary>
 
 <p>
-InstaSDR is an innovative AI-powered platform designed to revolutionize your outreach and lead generation strategies.
+ReachPilot-AI is an innovative AI-powered platform designed to revolutionize your outreach and lead generation strategies.
 </p>
 
 Features:
@@ -72,8 +72,8 @@ This is a monorepo with the following main folders:
 1.  Clone the repository:
 
     ```
-    git clone https://github.com/promarsal/instasdr.git
-    cd instasdr
+    git clone https://github.com/promarsal/reachpilot-ai.git
+    cd ReachPilot-AI
     ```
 
 1.  Install dependencies
@@ -153,13 +153,13 @@ This is a monorepo with the following main folders:
         **If it started successfully, you should see the following output which shows keys and URLs for the local database instance (the `anon` and `secret_role` keys are already in the `.env` files):**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:start
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:start
 
-        > instasdr@1.0.0 db:start
-        > npm run -w @instasdr/db db:start
+        > ReachPilot-AI@1.0.0 db:start
+        > npm run -w @reachpilot-ai/db db:start
 
 
-        > @instasdr/db@1.0.0 db:start
+        > @reachpilot-ai/db@1.0.0 db:start
         > supabase start
 
         Started supabase local development setup.
@@ -180,14 +180,14 @@ This is a monorepo with the following main folders:
 
         ```
         Stopping containers...
-        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_instasdr-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
+        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_reachpilot-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
 
-        Try stopping the running project with supabase stop --project-id instasdr
+        Try stopping the running project with supabase stop --project-id ReachPilot-AI
         ```
 
         You need to stop that other supabase instance by running the following command:
 
-        1. `supabase stop --project-id instasdr`
+        1. `supabase stop --project-id ReachPilot-AI`
         2. `npm run db:stop`
         3. After running the two above commands, re-run `npm run db:start`.
 
@@ -208,13 +208,13 @@ This is a monorepo with the following main folders:
         **Output:**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:migrate-up
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:migrate-up
 
-        > instasdr@1.0.0 db:migrate-up
-        > npm run -w @instasdr/db db:migrate-up
+        > ReachPilot-AI@1.0.0 db:migrate-up
+        > npm run -w @reachpilot-ai/db db:migrate-up
 
 
-        > @instasdr/db@1.0.0 db:migrate-up
+        > @reachpilot-ai/db@1.0.0 db:migrate-up
         > supabase migration up --local
 
         Connecting to local database...
@@ -284,8 +284,8 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
 1.  Clone the repository:
 
     ```
-    git clone https://github.com/promarsal/instasdr.git
-    cd instasdr
+    git clone https://github.com/promarsal/reachpilot-ai.git
+    cd ReachPilot-AI
     ```
 
 1.  Install dependencies
@@ -360,13 +360,13 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
         **If it started successfully, you should see the following output which shows keys and URLs for the local database instance (the `anon` and `secret_role` keys are already in the `.env` files):**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:start
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:start
 
-        > instasdr@1.0.0 db:start
-        > npm run -w @instasdr/db db:start
+        > ReachPilot-AI@1.0.0 db:start
+        > npm run -w @reachpilot-ai/db db:start
 
 
-        > @instasdr/db@1.0.0 db:start
+        > @reachpilot-ai/db@1.0.0 db:start
         > supabase start
 
         Started supabase local development setup.
@@ -382,15 +382,15 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     service_role key: [REMOVED FOR SECURITY] ```
 
         If you get an error that the port is already in use (like below) that means that there is another supabase instance running.
-        You need to stop that other supabase instance by running the command listed in the output (for the below example: `supabase stop --project-id instasdr`).
+        You need to stop that other supabase instance by running the command listed in the output (for the below example: `supabase stop --project-id ReachPilot-AI`).
         Also run `npm run db:stop`.
         After running the two above commands, re-run `npm run db:start`.
 
         ```
         Stopping containers...
-        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_instasdr-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
+        failed to start docker container: Error response from daemon: driver failed programming external connectivity on endpoint supabase_db_reachpilot-db (c32b38394bef58f2041345694fe0aa02b855e2212b6d6b8a2418e986f7db8a4e): Bind for 0.0.0.0:5432 failed: port is already allocated
 
-        Try stopping the running project with supabase stop --project-id instasdr
+        Try stopping the running project with supabase stop --project-id ReachPilot-AI
         ```
 
         If you get a message that `supabase start is already running` then continue to the next step.
@@ -404,13 +404,13 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
         **Output:**
 
         ```
-        ➜  instasdr git:(main) ✗ npm run db:migrate-up
+        ➜  ReachPilot-AI git:(main) ✗ npm run db:migrate-up
 
-        > instasdr@1.0.0 db:migrate-up
-        > npm run -w @instasdr/db db:migrate-up
+        > ReachPilot-AI@1.0.0 db:migrate-up
+        > npm run -w @reachpilot-ai/db db:migrate-up
 
 
-        > @instasdr/db@1.0.0 db:migrate-up
+        > @reachpilot-ai/db@1.0.0 db:migrate-up
         > supabase migration up --local
 
         Connecting to local database...
@@ -458,7 +458,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     **Output:**
 
     ```
-    ➜  instasdr git:(main) ✗ localstack status
+    ➜  ReachPilot-AI git:(main) ✗ localstack status
     ┌─────────────────┬───────────────────────────────────────────────────────┐
     │ Runtime version │ 3.6.1.dev                                             │
     │ Docker image    │ tag: latest, id: d16e70dc5962, 📆 2024-08-02T13:10:51 │
@@ -491,7 +491,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     **Output:**
 
     ```
-    ➜  instasdr git:(main) ✗ awslocal sqs create-queue --queue-name launcher --region us-east-1
+    ➜  ReachPilot-AI git:(main) ✗ awslocal sqs create-queue --queue-name launcher --region us-east-1
           awslocal sqs create-queue --queue-name follower --region us-east-1
           awslocal sqs create-queue --queue-name linker --region us-east-1
           awslocal sqs create-queue --queue-name syncer --region us-east-1
@@ -520,7 +520,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     **Output (You should see all 10 queues):**
 
     ```
-    ➜  instasdr git:(main) ✗ awslocal sqs list-queues --region us-east-1
+    ➜  ReachPilot-AI git:(main) ✗ awslocal sqs list-queues --region us-east-1
     {
         "QueueUrls": [
             "http://sqs.us-east-1.localhost.localstack.cloud:4566/000000000000/launcher",
@@ -536,7 +536,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
 
 1.  Start the app and all services
 
-    Open 4 terminals in the root of the project (`instasdr`) and run each set of commands in a separate terminal.
+    Open 4 terminals in the root of the project (`ReachPilot-AI`) and run each set of commands in a separate terminal.
 
     **App:**
 
@@ -548,7 +548,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  app git:(main) ✗ npm run dev:turbo
 
-    > @instasdr/app@1.0.0 dev:turbo
+    > @reachpilot-ai/app@1.0.0 dev:turbo
     > next dev --turbo
 
       ▲ Next.js 14.2.13 (turbo)
@@ -570,7 +570,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  queue-service git:(main) ✗ npm run dev
 
-    > @instasdr/queue-service@1.0.0 dev
+    > @reachpilot-ai/queue-service@1.0.0 dev
     > tsx watch src/index.ts
 
     info: Starting linker consumer {"function":"start","location":"dr/services/queue-service/src/components/linker/consumer.ts:2","timestamp":"2024-10-03T10:45:01.622Z"}
@@ -591,7 +591,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  email-service git:(main) ✗ npm run dev
 
-    > @instasdr/email-service@1.0.0 dev
+    > @reachpilot-ai/email-service@1.0.0 dev
     > tsx watch src/index.ts
 
     info: Starting mailbox sync {"timestamp":"2024-10-02T16:11:33.174Z"}
@@ -611,7 +611,7 @@ These steps are for Windows and Mac users where you'll use very little Docker fo
     ```
     ➜  sync-service git:(main) ✗ npm run dev
 
-    > @instasdr/sync-service@1.0.0 dev
+    > @reachpilot-ai/sync-service@1.0.0 dev
     > tsx watch src/index.ts
 
     info: Server started on port 3003 {"function":null,"location":"dr/services/sync-service/src/index.ts:2","timestamp":"2024-10-03T10:46:13.813Z"}
@@ -680,7 +680,7 @@ You have 2 options.
 
     - Go to the Settings page (<a href="http://localhost:3000/settings" target="_blank">http://localhost:3000/settings</a>)
     - Go to the Company tab
-    - Fill in "Company name", "Company website" and "Company address" fields and save at the bottom of the page (you can use "InstaSDR" as the company)
+    - Fill in "Company name", "Company website" and "Company address" fields and save at the bottom of the page (you can use "ReachPilot-AI" as the company)
     - You need to fill in only the required (red asterisk) fields  
        ![image](https://github.com/user-attachments/assets/ec28a9f9-dba1-4fb0-bc82-8a6f9b005fcb)
 
@@ -697,7 +697,7 @@ You have 2 options.
     - NOTE: If you missed any of the above steps, after clicking on the 1-click campaign button, you will see a modal showing what you've missed so you can go back and fill in the missing information
     - Go to the Campaigns page (<a href="http://localhost:3000/campaigns" target="_blank">http://localhost:3000/campaigns</a>)
     - Click on the 1-click campaign button (first button)
-    - Enter a url e.g. instasdr.ai and then click Create
+    - Enter a url e.g. reachpilot.ai and then click Create
     - After the generation is complete, you should see the campaign  
       ![image](docs/images/campaigns.png)
 
@@ -963,9 +963,9 @@ NOTE: If you're using a remote instance of Supabase, you won't be able to use Go
 There are 4 active branches:
 
 -   `main` - stable branch
--   `dev` - testing branch (<a href="https://dev.instasdr.ai" target="_blank">https://dev.instasdr.ai</a>; auto-deploying)
--   `demo` - branch for showcasing to other customers (<a href="https://demo.instasdr.ai" target="_blank">https://demo.instasdr.ai</a>; auto-deploying)
--   `prod` - production branch that has all live code, all must be perfectly working BEFORE pushing to this branch (<a href="https://app.instasdr.ai" target="_blank">https://app.instasdr.ai</a>; auto-deploying)
+-   `dev` - testing branch (<a href="https://dev.reachpilot.ai" target="_blank">https://dev.reachpilot.ai</a>; auto-deploying)
+-   `demo` - branch for showcasing to other customers (<a href="https://demo.reachpilot.ai" target="_blank">https://demo.reachpilot.ai</a>; auto-deploying)
+-   `prod` - production branch that has all live code, all must be perfectly working BEFORE pushing to this branch (<a href="https://app.reachpilot.ai" target="_blank">https://app.reachpilot.ai</a>; auto-deploying)
 
 Note: Before contributing, please read the [Additional Docs and FAQs](#additional-docs-and-faqs)
 
@@ -1182,8 +1182,8 @@ When the project updates its Supabase CLI version (in package.json), it may depl
 1. Once done, push your branch to remote
     - Before pushing, make sure you've got the latest changes from `dev` by merging from `dev` to your branch and then test your feature again if there are changes
 1. Open a PR into `dev` and merge it (assuming you've checked out from `dev`)
-    - `dev` is automatically deployed to <a href="https://dev.instasdr.ai" target="_blank">https://dev.instasdr.ai</a>, the process takes about 10-15 minutes
-1. Test that the feature fully works in the `dev` environment (<a href="https://dev.instasdr.ai" target="_blank">https://dev.instasdr.ai</a>)
+    - `dev` is automatically deployed to <a href="https://dev.reachpilot.ai" target="_blank">https://dev.reachpilot.ai</a>, the process takes about 10-15 minutes
+1. Test that the feature fully works in the `dev` environment (<a href="https://dev.reachpilot.ai" target="_blank">https://dev.reachpilot.ai</a>)
     - If the feature doesn't work live, go back to your branch and fix the issue and re-merge into `dev`
 1. If the feature works, open a PR from your branch into `main` and then wait for a review & merge
 1. After the PR is merged, it will be merged into `staging` for final testing, and after that to `prod`
@@ -1199,7 +1199,7 @@ When the project updates its Supabase CLI version (in package.json), it may depl
 4. Once done, push your branch to remote
     - Before pushing, make sure you've got the latest changes from `prod` by merging from `prod` to your branch and then test your feature again if there are changes
 5. Open a PR into `prod` and wait for a review
-    - `prod` is automatically deployed to <a href="https://app.instasdr.ai" target="_blank">https://app.instasdr.ai</a>, the process takes about 10-15 minutes
+    - `prod` is automatically deployed to <a href="https://app.reachpilot.ai" target="_blank">https://app.reachpilot.ai</a>, the process takes about 10-15 minutes
 6. Once merged and deployed, test the hotfix in production
 
 ### Scenario 10: Restarting Everything After Machine Restart

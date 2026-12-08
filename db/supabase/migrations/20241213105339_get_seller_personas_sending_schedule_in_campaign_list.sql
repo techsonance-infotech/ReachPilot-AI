@@ -127,7 +127,7 @@ FROM
 LEFT JOIN
             emails e ON
 	e.campaign_id = c.id
-	AND e.from_email != 'hello@instasdr.ai'
+	AND e.from_email != 'hello@reachpilot.ai'
 LEFT JOIN
             unique_events ue ON
 	ue.email_id = e.id

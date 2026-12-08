@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/server/services/supabase";
 import { User } from "@supabase/supabase-js";
-import { WorkspaceRole } from "@instasdr/db";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRole } from "@reachpilot-ai/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export interface RouteConfig<S extends z.ZodType | undefined = undefined> {

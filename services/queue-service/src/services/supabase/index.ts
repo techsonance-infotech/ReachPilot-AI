@@ -1,5 +1,5 @@
 import config from "@/config";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 import { createClient } from "@supabase/supabase-js";
 
 export const supabase = createClient<Database>(

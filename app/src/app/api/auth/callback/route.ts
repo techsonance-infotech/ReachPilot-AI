@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
         const redirectUrl = new URL("signin", origin);
         redirectUrl.searchParams.append(
             "error",
-            "Only business emails are allowed to prevent spam. Contact help@instasdr.ai if you need to sign in.",
+            "Only business emails are allowed to prevent spam. Contact help@reachpilot.ai if you need to sign in.",
         );
 
         return NextResponse.redirect(redirectUrl);

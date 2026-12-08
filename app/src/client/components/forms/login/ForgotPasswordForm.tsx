@@ -33,7 +33,7 @@ export const ForgotPasswordForm = (props: Props) => {
             <Button
               variant="outline"
               size="xl"
-              className="mt-6 w-full transform border-none bg-gradient-to-b from-[#007a42] to-[#005533] py-4 text-base text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:from-[#006239] hover:to-[#004429] hover:shadow-xl"
+              className="mt-6 w-full transform border-none bg-gradient-to-b from-[#3b82f6] to-[#2563eb] py-4 text-base text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:from-[#2563eb] hover:to-[#1d4ed8] hover:shadow-xl"
               type="submit"
               disabled={!isValid || !dirty}
               isLoading={isSubmitting}>

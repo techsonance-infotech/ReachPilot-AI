@@ -3,7 +3,7 @@ import {
     MailboxStatsBody,
     MailboxStatsResponse,
 } from "@/common/models/api/mailboxes/stats";
-import { MailboxCampaignRow, MailboxRow } from "@instasdr/db";
+import { MailboxCampaignRow, MailboxRow } from "@reachpilot-ai/db";
 import type { LeadwarmEmail } from "@/server/services/leadwarm/types";
 import type { MailboxDeletionContext } from "@/server/components/mailboxes/database";
 import type {

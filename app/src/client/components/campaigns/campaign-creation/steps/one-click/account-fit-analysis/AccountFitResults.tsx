@@ -6,7 +6,7 @@ import { cn } from "@/client/utils/cn";
 import {
   genericStatus,
   OrganizationWithAccountFitAnalysis,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { useQueryClient } from "@tanstack/react-query";
 import { campaignApi } from "@/client/api/query-keys/campaign";
 import { useCampaignCreationContext } from "@/client/components/campaigns/campaign-creation/CampaignCreationContext";
@@ -50,7 +50,7 @@ function CompanyCard({ company }: CompanyCardProps) {
 
     const score = company.account_fit_analysis.score;
     if (score >= 50) {
-      return "border-[#3ecf8e] bg-[#006239]/20 text-[#3ecf8e] font-medium";
+      return "border-[#60a5fa] bg-[#2563eb]/20 text-[#60a5fa] font-medium";
     }
     return "border-zinc-600 bg-zinc-800/50 text-zinc-400 font-medium";
   };
@@ -392,11 +392,11 @@ export function AccountFitResults({ companies }: AccountFitResultsProps) {
             {getAnalyzedCount()}
           </div>
         </div>
-        <div className="rounded-lg border border-[#3ecf8e]/30 bg-[#006239]/10 p-4">
-          <div className="text-sm font-medium text-[#3ecf8e]/80">
+        <div className="rounded-lg border border-[#60a5fa]/30 bg-[#2563eb]/10 p-4">
+          <div className="text-sm font-medium text-[#60a5fa]/80">
             High Match (≥50%)
           </div>
-          <div className="mt-1 text-2xl font-semibold text-[#3ecf8e]">
+          <div className="mt-1 text-2xl font-semibold text-[#60a5fa]">
             {getHighScoreCount()}
           </div>
         </div>

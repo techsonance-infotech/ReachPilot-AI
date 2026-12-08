@@ -111,7 +111,7 @@ export function CouponList({
       return (
         <Badge
           variant="default"
-          className="w-full justify-center bg-green-400/10 text-green-400 hover:bg-green-400/10">
+          className="w-full justify-center bg-blue-400/10 text-blue-400 hover:bg-blue-400/10">
           Active
         </Badge>
       );
@@ -166,7 +166,7 @@ export function CouponList({
                     }
                     className="h-7 w-7">
                     {copiedId === promotionCode.id ? (
-                      <Check className="h-4 w-4 text-green-600" />
+                      <Check className="h-4 w-4 text-blue-600" />
                     ) : (
                       <Copy className="text-muted-foreground h-4 w-4" />
                     )}
@@ -199,7 +199,7 @@ export function CouponList({
                     "h-7",
                     promotionCode.active
                       ? "text-orange-500 hover:bg-orange-400/20 hover:text-orange-500/80"
-                      : "text-green-500 hover:bg-green-400/20 hover:text-green-500/80",
+                      : "text-blue-500 hover:bg-blue-400/20 hover:text-blue-500/80",
                   )}
                   title={
                     promotionCode.active

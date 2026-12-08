@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { Database } from "@instasdr/db/src/types/supabase";
+import { Database } from "@reachpilot-ai/db/src/types/supabase";
 import dotenv from "dotenv";
 
 dotenv.config();

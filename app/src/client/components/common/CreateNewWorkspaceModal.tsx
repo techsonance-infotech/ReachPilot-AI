@@ -77,7 +77,7 @@ const CreateNewWorkspaceModal = ({
         if (encodedKey) {
           window.localStorage.setItem(encodedKey, encodedYesValue);
         }
-        router.push("/");
+        router.push("/dashboard");
       }
     } catch (error) {
       setError((error as AxiosError).message);
@@ -123,7 +123,7 @@ const CreateNewWorkspaceModal = ({
               </button>
             </DialogClose>
             <button
-              className="flex items-center rounded-md bg-[#006239] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#00733e]"
+              className="flex items-center rounded-md bg-[#2563eb] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
               disabled={!name.trim() || isPending || !!error}>
               <Plus className="mr-2 h-5 w-5" />
               {isPending ? <Loader position="relative" /> : "Create Workspace"}

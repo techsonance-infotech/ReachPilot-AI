@@ -1,5 +1,5 @@
 import { FormikProps } from "formik";
-import { emailPsychology } from "@instasdr/db";
+import { emailPsychology } from "@reachpilot-ai/db";
 import { z } from "zod";
 import { urlRegex } from "@/common/utils/assert";
 

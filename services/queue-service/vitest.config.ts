@@ -8,8 +8,8 @@ export default defineConfig({
     resolve: {
         alias: {
             "@": path.resolve(__dirname, "./src"),
-            "@instasdr/db": path.resolve(__dirname, "../../db/src"),
-            "@instasdr/prompts": path.resolve(__dirname, "../../prompts/src"),
+            "@reachpilot-ai/db": path.resolve(__dirname, "../../db/src"),
+            "@reachpilot-ai/prompts": path.resolve(__dirname, "../../prompts/src"),
         },
     },
 });

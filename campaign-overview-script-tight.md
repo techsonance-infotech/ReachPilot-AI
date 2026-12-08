@@ -1,4 +1,4 @@
-InstaSDR handles both your outbound and inbound campaigns. Plus, you can use the built-in CRM to easily score leads, manage opportunities, and build your pipeline.
+ReachPilot-AI handles both your outbound and inbound campaigns. Plus, you can use the built-in CRM to easily score leads, manage opportunities, and build your pipeline.
 
 By the way, you can watch other videos to go deep into each one of the campaigns.
 

@@ -167,7 +167,7 @@ async function testImprovedComeBackLaterRule() {
                         sellerName: "Raja Rao",
                         sellerTitle: "CEO",
                         companyContext:
-                            "InstaSDR - AI-powered sales automation",
+                            "ReachPilot-AI - AI-powered sales automation",
                         ctaUrl: "", // Intentionally no CTA for timing responses
                     });
 

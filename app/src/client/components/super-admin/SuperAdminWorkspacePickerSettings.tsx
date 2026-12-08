@@ -6,7 +6,7 @@ import { workspaceApi } from "@/client/api/query-keys/workspace";
 import { superAdminApi } from "@/client/api/query-keys/super-admin";
 import { useSuperAdminChangeWorkspace } from "@/client/api/mutations/super-admin";
 import { useSuperAdmin } from "@/client/hooks/useSuperAdmin";
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { Badge } from "@/client/components/ui/badge";
@@ -62,7 +62,7 @@ export function SuperAdminWorkspacePickerSettings() {
       await switchWorkspace(workspace.id);
       toast.success(`Switched to workspace: ${workspace.name}`);
       setIsOpen(false);
-      router.push("/");
+      router.push("/dashboard");
     } catch (_error) {
       toast.error("Failed to switch workspace");
     }
@@ -144,7 +144,7 @@ export function SuperAdminWorkspacePickerSettings() {
                           {isCurrentWorkspace && (
                             <Badge
                               variant="outline"
-                              className="border-green-500/50 text-xs text-green-400">
+                              className="border-blue-500/50 text-xs text-blue-400">
                               Current
                             </Badge>
                           )}
@@ -179,7 +179,7 @@ export function SuperAdminWorkspacePickerSettings() {
                         disabled={isCurrentWorkspace || isPending}
                         className={`rounded-md px-6 py-2 text-sm font-medium transition-colors ${
                           isCurrentWorkspace
-                            ? "cursor-default border border-green-800 bg-green-900/30 text-green-400"
+                            ? "cursor-default border border-blue-800 bg-blue-900/30 text-blue-400"
                             : "bg-yellow-600 text-white hover:bg-yellow-500 disabled:opacity-50"
                         }`}>
                         {isCurrentWorkspace

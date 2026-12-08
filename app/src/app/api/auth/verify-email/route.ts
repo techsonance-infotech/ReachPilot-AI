@@ -9,7 +9,7 @@ import { checkEmailInBypassList } from "@/server/components/bypass-email-verific
 
 async function handleEmailVerification(email: string) {
     const freeEmailDomainErrMessage =
-        "Only business emails are allowed to prevent spam. Contact help@instasdr.ai if you need to sign in.";
+        "Only business emails are allowed to prevent spam. Contact help@reachpilot.ai if you need to sign in.";
 
     // First check if email is in bypass list - if so, allow immediately
     const isInBypassList = await checkEmailInBypassList(email);

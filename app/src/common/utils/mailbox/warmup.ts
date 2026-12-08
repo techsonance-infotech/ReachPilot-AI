@@ -1,5 +1,5 @@
-import { mailboxProvider } from "@instasdr/db";
-import { MailboxRow } from "@instasdr/db";
+import { mailboxProvider } from "@reachpilot-ai/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 
 export function isMailboxSupportedForWarmup(
     mailbox: Pick<MailboxRow, "provider">,

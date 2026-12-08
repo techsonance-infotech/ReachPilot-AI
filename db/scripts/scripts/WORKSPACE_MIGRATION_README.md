@@ -237,7 +237,7 @@ To find workspace IDs, you can:
 ### Export Process
 
 ```
-🚀 InstaSdr Workspace Migration Tool
+🚀 ReachPilot-AI Workspace Migration Tool
 ====================================
 1. Export workspace to file
 2. Import workspace from file

@@ -1,5 +1,5 @@
 import { sellerPersonaTraitsFromLLM } from "@/common/models/llm/seller-persona";
-import { sellerPersonaRow, sellerPersonaInsert } from "@instasdr/db";
+import { sellerPersonaRow, sellerPersonaInsert } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 interface LinkedinSellerPersona {

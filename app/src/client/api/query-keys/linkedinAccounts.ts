@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { LinkedinAccountRow } from "@instasdr/db";
+import { LinkedinAccountRow } from "@reachpilot-ai/db";
 import { createQueryKeys } from "@lukemorales/query-key-factory";
 
 export const linkedAccountApi = createQueryKeys("linkedinAccount", {

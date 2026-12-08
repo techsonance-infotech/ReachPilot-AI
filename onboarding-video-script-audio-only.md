@@ -22,11 +22,11 @@ Alternatively, you can follow these detailed steps: Open Gmail on your computer.
 
 Back in InstаSDR, choose your authentication method. You have two options:
 
-Option A is App Password method for personal Gmail accounts or if OAuth isn't approved. You'll need two-factor authentication enabled first. Go to your Google Account Security Settings, enable two-step verification, then visit App Passwords at https://myaccount.google.com/apppasswords. Create a new app password named "InstaSDR." Copy the sixteen-character password and enter it in InstаSDR along with your email.
+Option A is App Password method for personal Gmail accounts or if OAuth isn't approved. You'll need two-factor authentication enabled first. Go to your Google Account Security Settings, enable two-step verification, then visit App Passwords at https://myaccount.google.com/apppasswords. Create a new app password named "ReachPilot AI." Copy the sixteen-character password and enter it in InstаSDR along with your email.
 
 After clicking Connect, your mailbox will appear in the list.
 
-Option B is OAuth for Google Workspace accounts. Note that: Your Google Workspace Admin must first approve InstаSDR before you can use OAuth. This only needs to be done once per domain. The admin should go to the Google Workspace Admin Panel, navigate to Security, Access and data control, API Controls, then MANAGE THIRD-PARTY APP ACCESS CONTROL. Click "Configure New App" and enter the Client ID shown in the app. Then choose InstaSDR from the list, select the units to configure access for, choose "Trusted" as the access type, and approve InstаSDR to access your Google Workspace. Once approved, you can click "Connect with Google," sign in, and authorize InstаSDR to access your email.
+Option B is OAuth for Google Workspace accounts. Note that: Your Google Workspace Admin must first approve InstаSDR before you can use OAuth. This only needs to be done once per domain. The admin should go to the Google Workspace Admin Panel, navigate to Security, Access and data control, API Controls, then MANAGE THIRD-PARTY APP ACCESS CONTROL. Click "Configure New App" and enter the Client ID shown in the app. Then choose ReachPilot-AI from the list, select the units to configure access for, choose "Trusted" as the access type, and approve InstаSDR to access your Google Workspace. Once approved, you can click "Connect with Google," sign in, and authorize InstаSDR to access your email.
 
 Now let's also show you how to connect Outlook and any other SMTP provider for additional mailbox options.
 

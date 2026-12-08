@@ -1,6 +1,6 @@
 import { createWorkerUtils } from "@/services/graphile";
 import { GraphileTasks } from "@/services/graphile/tasks";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 
 export async function scheduleSyncEmailJobsForMailboxes(
     mailboxes: MailboxRow[],

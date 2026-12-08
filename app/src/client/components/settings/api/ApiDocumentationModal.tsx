@@ -2,7 +2,7 @@ import { BookOpen, Check, Code, Copy, X } from "lucide-react";
 import { useState } from "react";
 
 // Supabase green color
-const supabaseGreen = "#006239";
+const supabaseGreen = "#2563eb";
 
 // Documentation code examples
 const codeExamples = {
@@ -97,7 +97,7 @@ export const ApiDocumentationModal = ({ onClose }: { onClose: () => void }) => {
                   className="flex items-center text-xs text-zinc-400 hover:text-white">
                   {copiedCodeBlock === "trigger" ? (
                     <>
-                      <Check className="mr-1 h-3.5 w-3.5 text-green-500" />
+                      <Check className="mr-1 h-3.5 w-3.5 text-blue-500" />
                       Copied!
                     </>
                   ) : (
@@ -207,8 +207,8 @@ export const ApiDocumentationModal = ({ onClose }: { onClose: () => void }) => {
                   </p>
                 </div>
 
-                <div className="mt-3 rounded-md border border-green-800/30 bg-green-900/20 p-3">
-                  <p className="text-sm text-green-300">
+                <div className="mt-3 rounded-md border border-blue-800/30 bg-blue-900/20 p-3">
+                  <p className="text-sm text-blue-300">
                     <strong>Data Enrichment:</strong> If optional contact fields
                     are not provided, our system will automatically enrich the
                     contact data using the email address to find additional
@@ -227,7 +227,7 @@ export const ApiDocumentationModal = ({ onClose }: { onClose: () => void }) => {
             className="rounded-md px-4 py-2 text-white transition-colors"
             style={{ backgroundColor: supabaseGreen }}
             onMouseOver={(e) =>
-              (e.currentTarget.style.backgroundColor = "#005230")
+              (e.currentTarget.style.backgroundColor = "#1d4ed8")
             }
             onMouseOut={(e) =>
               (e.currentTarget.style.backgroundColor = supabaseGreen)

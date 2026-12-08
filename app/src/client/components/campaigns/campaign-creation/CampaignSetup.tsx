@@ -3,14 +3,15 @@
 import { URLStep } from "@/client/components/campaigns/campaign-creation/steps/shared/url/URLStep";
 import { CampaignSidebar } from "@/client/components/sidebar/CampaignSidebar";
 import { formContent } from "@/client/config/campaignCreation";
-import { campaignType } from "@instasdr/db";
-import { CampaignType } from "@instasdr/db/src/types/knex";
+import { campaignType } from "@reachpilot-ai/db";
+import { CampaignType } from "@reachpilot-ai/db/src/types/knex";
 import { useSearchParams } from "next/navigation";
 import { ExistingLeadsCampaignCreationStep } from "./steps/existing-leads/ExistingLeadsCampaignCreationStep";
 import { EventLeadsCampaignCreationStep } from "./steps/event/EventLeadsCampaignCreationStep";
 import { ProductLeadsCampaignCreationStep } from "./steps/product/ProductLeadsCampaignCreationStep";
 import { LinkedInCampaignCreationStep } from "./steps/linkedin/LinkedInCampaignCreationStep";
 import { LinkedInLeadsCampaignCreationStep } from "./steps/linkedin/LinkedInLeadsCampaignCreationStep";
+import { LinkedInIntentCreationStep } from "./steps/linkedin/LinkedInIntentCreationStep";
 
 export function CampaignSetup() {
   return (
@@ -102,6 +103,10 @@ function CampaignCreationFirstStep() {
         campaignType={type as CampaignType.LinkedInPostEngagement}
       />
     );
+  }
+
+  if (type === campaignType.Values.LINKEDIN_INTENT_SEARCH) {
+    return <LinkedInIntentCreationStep />;
   }
 
   if (type === campaignType.Values["LinkedIn Sales Navigator"]) {

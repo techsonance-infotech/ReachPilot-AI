@@ -22,7 +22,7 @@ import {
     thirdPartyService,
     ThirdPartyServiceEndpoint,
     WithId,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import {
     sanitizeSubscriptionId,
     sanitizeStringArray,
@@ -130,7 +130,7 @@ export async function getUsedEmailCountForSubscription(
             )
             .where("created_at", ">=", startDate)
             .where("created_at", "<=", endDate)
-            .where("from_email", "!=", config.common.INSTASDR_CONTACT_EMAIL)
+            .where("from_email", "!=", config.common.REACHPILOT_CONTACT_EMAIL)
             .where("status", "=", emailStatus.Values.Sent)
             .first();
 
@@ -436,8 +436,8 @@ export async function getSubscriptionCredits(
                 ai_research_credits: "ai_research_credits",
                 one_time_setup_credits: "one_time_setup_credits",
                 uploaded_contacts_per_month: "uploaded_contacts_per_month",
-                instasdr_leads_per_month: "instasdr_leads_per_month",
-                instasdr_emails_per_month: "instasdr_emails_per_month",
+                reachpilot_leads_per_month: "reachpilot_leads_per_month",
+                reachpilot_emails_per_month: "reachpilot_emails_per_month",
                 ab_tests: "ab_tests",
                 // LinkedIn-specific credits
                 linkedin_campaigns: "linkedin_campaigns",
@@ -472,8 +472,8 @@ export async function getSubscriptionCredits(
                 ai_research_credits: 0,
                 one_time_setup_credits: 0,
                 uploaded_contacts_per_month: 0,
-                instasdr_leads_per_month: 0,
-                instasdr_emails_per_month: 0,
+                reachpilot_leads_per_month: 0,
+                reachpilot_emails_per_month: 0,
                 ab_tests: 0,
                 // LinkedIn-specific credits
                 linkedin_campaigns: 0,

@@ -275,7 +275,7 @@ const FileUploadStep: React.FC<ExtendedStepProps> = ({
       <div
         className={`rounded-lg border-2 border-dashed p-10 text-center transition-all ${
           dragActive
-            ? "border-emerald-500 bg-emerald-500/10"
+            ? "border-blue-500 bg-blue-500/10"
             : "border-zinc-700 hover:border-zinc-500"
         }`}
         onDragEnter={handleDrag}
@@ -301,7 +301,7 @@ const FileUploadStep: React.FC<ExtendedStepProps> = ({
             or click the button below to browse files
           </p>
           {file ? (
-            <div className="mb-4 text-sm text-emerald-300">
+            <div className="mb-4 text-sm text-blue-300">
               <Check className="mr-2 inline-block h-4 w-4" />
               File selected: <span className="font-medium">{file.name}</span>
               <div className="mt-3 flex justify-center">
@@ -312,7 +312,7 @@ const FileUploadStep: React.FC<ExtendedStepProps> = ({
                     e.stopPropagation();
                     fileInputRef.current?.click();
                   }}
-                  className="h-auto border-0 bg-emerald-600 px-20 py-3.5 hover:bg-emerald-700"
+                  className="h-auto border-0 bg-blue-600 px-20 py-3.5 hover:bg-blue-700"
                   disabled={isDisable}>
                   Change CSV
                 </Button>
@@ -340,7 +340,7 @@ const FileUploadStep: React.FC<ExtendedStepProps> = ({
             <Button
               type="button"
               onClick={() => setStep(2)}
-              className={`rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium transition-colors hover:bg-emerald-700 ${
+              className={`rounded-md bg-blue-600 px-4 py-2 text-sm font-medium transition-colors hover:bg-blue-700 ${
                 isDisable ? "pointer-events-none opacity-50" : ""
               } `}>
               Continue

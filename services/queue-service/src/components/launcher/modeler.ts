@@ -1,5 +1,5 @@
 import { EnrichedPerson } from "@/models/apollo";
-import { ContactInsert } from "@instasdr/db";
+import { ContactInsert } from "@reachpilot-ai/db";
 import { findApproximateTimezone } from "@/utils/timezone/search";
 import { validate as isUuid } from "uuid";
 

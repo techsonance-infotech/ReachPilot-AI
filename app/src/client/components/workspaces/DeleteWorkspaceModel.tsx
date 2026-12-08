@@ -1,6 +1,6 @@
 "use client";
 
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import { SubscriptionWithUsage } from "@/common/models/api/subscriptions";
 import { useConfirmationModal } from "../modals/confirmation/hooks/useConfirmationModal";
 import toast from "react-hot-toast";

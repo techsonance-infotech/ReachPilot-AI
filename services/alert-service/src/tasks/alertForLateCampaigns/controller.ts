@@ -7,7 +7,7 @@ import {
 } from "@/tasks/alertForLateCampaigns/database";
 import { sendEmailsToAdmins } from "@/services/mailgun";
 import dayjs from "@/utils/dayjs";
-import { CampaignRow, Weekday } from "@instasdr/db";
+import { CampaignRow, Weekday } from "@reachpilot-ai/db";
 import log from "@/utils/log";
 
 export async function alertForLateCampaigns() {

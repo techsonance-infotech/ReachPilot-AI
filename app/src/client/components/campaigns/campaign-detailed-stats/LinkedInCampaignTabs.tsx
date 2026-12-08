@@ -55,7 +55,7 @@ interface LinkedInCampaignTabsProps {
     total_recipients?: number;
     skipped_action_count?: number;
     campaignName?: string;
-    instaSDRCampaignId?: string;
+    reachPilotCampaignId?: string;
   };
 }
 
@@ -74,8 +74,8 @@ export const LinkedInCampaignTabs: React.FC<LinkedInCampaignTabsProps> = ({
   });
 
   const { data: campaignDetails } = useQuery({
-    ...campaignApi.single(campaignData.instaSDRCampaignId || ""),
-    enabled: !!campaignData.instaSDRCampaignId,
+    ...campaignApi.single(campaignData.reachPilotCampaignId || ""),
+    enabled: !!campaignData.reachPilotCampaignId,
   });
 
   // Navigation functions for accounts, prospects, and messages
@@ -104,7 +104,7 @@ export const LinkedInCampaignTabs: React.FC<LinkedInCampaignTabsProps> = ({
     const statement = ACTION_TO_STATEMENT[type] || "All";
 
     router.push(
-      `/lists/${campaignData?.instaSDRCampaignId}?type=CAMPAIGN&name=${campaignData.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20`,
+      `/lists/${campaignData?.reachPilotCampaignId}?type=CAMPAIGN&name=${campaignData.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20`,
     );
   };
 
@@ -112,7 +112,7 @@ export const LinkedInCampaignTabs: React.FC<LinkedInCampaignTabsProps> = ({
     const statement = ACTION_TO_STATEMENT[type] || "All";
 
     router.push(
-      `/lists/${campaignData?.instaSDRCampaignId}?type=CAMPAIGN&name=${campaignData.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20`,
+      `/lists/${campaignData?.reachPilotCampaignId}?type=CAMPAIGN&name=${campaignData.campaignName}&campaignType=${campaignDetails?.type}&statements=${statement}&page=0&page_size=20`,
     );
   };
 
@@ -356,7 +356,7 @@ export const LinkedInCampaignTabs: React.FC<LinkedInCampaignTabsProps> = ({
       <SkippedLeadsModal
         isOpen={isSkippedModalOpen}
         onClose={() => setIsSkippedModalOpen(false)}
-        campaignId={campaignData?.instaSDRCampaignId || ""}
+        campaignId={campaignData?.reachPilotCampaignId || ""}
       />
     </div>
   );

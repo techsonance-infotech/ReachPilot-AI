@@ -424,7 +424,7 @@ export default function WorkflowsPage() {
                         className={`text-xs font-medium ${
                           workflow.is_active
                             ? "border-yellow-500 bg-yellow-500 text-white hover:bg-yellow-600"
-                            : "bg-green-600 text-white hover:bg-green-700"
+                            : "bg-blue-600 text-white hover:bg-blue-700"
                         }`}>
                         {workflow.is_active ? "Pause" : "Activate"}
                       </Button>

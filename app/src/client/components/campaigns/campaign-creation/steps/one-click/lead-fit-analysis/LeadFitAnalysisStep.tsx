@@ -13,7 +13,7 @@ import { LeadFitResults } from "@/client/components/campaigns/campaign-creation/
 import { LeadFitAnalysisDisabled } from "@/client/components/campaigns/campaign-creation/steps/one-click/lead-fit-analysis/LeadFitAnalysisDisabled";
 import { Button } from "@/client/components/ui/button";
 import { subscriptionApi } from "@/client/api/query-keys/subscription";
-import { genericStatus } from "@instasdr/db";
+import { genericStatus } from "@reachpilot-ai/db";
 import { CampaignCreationHeader } from "@/client/components/campaigns/campaign-creation/CampaignCreationHeader";
 import { useCreditCheckModal } from "@/client/components/modals/credit-check/hooks/useCreditCheckModal";
 import { GenerateLeadFitAnalysisBody } from "@/common/models/api/campaigns/generate";
@@ -164,7 +164,7 @@ export function LeadFitAnalysisStep() {
                         variant="outline"
                         size="sm"
                         type="button"
-                        className="ml-2 h-6 border-orange-500/30 bg-transparent px-2 text-xs text-orange-400 hover:border-[#3ecf8e4d] hover:bg-[#006239]/10 hover:text-[#006239]">
+                        className="ml-2 h-6 border-orange-500/30 bg-transparent px-2 text-xs text-orange-400 hover:border-[#60a5fa4d] hover:bg-[#2563eb]/10 hover:text-[#2563eb]">
                         Buy credits
                       </Button>
                     </Link>

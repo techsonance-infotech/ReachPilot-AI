@@ -10,7 +10,7 @@ import {
     getSellerPersonaProfilePicBody,
     sellerPersonaProfilePicResponse,
 } from "@/common/models/api/sellerPersonas/generate";
-import { genericStatus, sellerPersonaRow } from "@instasdr/db";
+import { genericStatus, sellerPersonaRow } from "@reachpilot-ai/db";
 import {
     getAllSellerPersonas,
     getAllMailboxIdsForSellerPersona,

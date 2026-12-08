@@ -84,7 +84,7 @@ const initialLandingPage: LandingPageType = {
           id: "testimonial-1",
           data: {
             quote:
-              "InstaSDR transformed our sales outreach. We've seen a 37% increase in response rates and cut our sales cycle by half.",
+              "ReachPilot-AI transformed our sales outreach. We've seen a 37% increase in response rates and cut our sales cycle by half.",
             author: "Sarah Johnson",
             company: "Acme Technologies",
             rating: 5,
@@ -164,11 +164,11 @@ const initialLandingPage: LandingPageType = {
   background_color: "#ffffff",
   primary_button_color: "#ffffff",
   logo_image: "https://placehold.co/150x150/black/ffffff?text=LOGO",
-  logo_text: "InstaSDR.ai",
+  logo_text: "ReachPilot-AI",
   hero_banner_image: "",
-  embed_url: "https://calendly.com/raja-instasdr/demo-2",
+  embed_url: "https://calendly.com/raja-reachpilot/demo-2",
   call_to_action_text: "Schedule a Call",
-  call_to_action_url: "https://calendly.com/raja-instasdr/demo-2",
+  call_to_action_url: "https://calendly.com/raja-reachpilot/demo-2",
 };
 
 function LandingPageSettingsForm({
@@ -651,11 +651,11 @@ function LandingPageSettingsForm({
                     <button
                       className={`flex w-full cursor-pointer items-center rounded-xl border-2 ${
                         editorState.selectedSection === "hero"
-                          ? "border-green-400 bg-green-500/20 shadow-lg shadow-green-500/20"
-                          : "border-green-300/30 bg-green-500/10"
-                      } p-5 text-left text-base font-medium text-white transition-all duration-200 hover:border-green-400/60 hover:bg-green-500/15 hover:shadow-md hover:shadow-green-500/10`}
+                          ? "border-blue-400 bg-blue-500/20 shadow-lg shadow-blue-500/20"
+                          : "border-blue-300/30 bg-blue-500/10"
+                      } p-5 text-left text-base font-medium text-white transition-all duration-200 hover:border-blue-400/60 hover:bg-blue-500/15 hover:shadow-md hover:shadow-blue-500/10`}
                       onClick={() => toggleSection("hero")}>
-                      <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-green-500/30">
+                      <div className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/30">
                         <span className="text-lg">🎯</span>
                       </div>
                       <span className="section-button-text flex-1">
@@ -911,7 +911,7 @@ function LandingPageSettingsForm({
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2 text-sm font-medium text-gray-400">
                     <BsEnvelope size={18} />
-                    <p>From: support@instasdr.ai</p>
+                    <p>From: support@reachpilot.ai</p>
                   </div>
                   <div className="flex items-center gap-2 border-l border-gray-500 pl-4 text-sm font-medium text-gray-400">
                     <BsPerson size={18} />

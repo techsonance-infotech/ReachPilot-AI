@@ -1,6 +1,6 @@
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import log from "@/server/utils/log";
-import { EmailActivityEventInsert } from "@instasdr/db";
+import { EmailActivityEventInsert } from "@reachpilot-ai/db";
 
 export async function insertEmailActivityEvent(
     emailActivityEvent: EmailActivityEventInsert,

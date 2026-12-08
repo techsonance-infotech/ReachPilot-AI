@@ -64,7 +64,7 @@ export function AppPasswordStep({
                   href="https://myaccount.google.com/apppasswords"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-green-400 hover:text-green-300">
+                  className="text-blue-400 hover:text-blue-300">
                   https://myaccount.google.com/apppasswords
                 </Link>
               </span>
@@ -72,7 +72,7 @@ export function AppPasswordStep({
             <li className="listStyle">
               In the "To create a new app specific password, type a name for it
               below..." enter{" "}
-              <span className="font-bold text-white">InstaSDR</span> and click{" "}
+              <span className="font-bold text-white">ReachPilot-AI</span> and click{" "}
               <span className="font-bold text-white">"Create"</span>. This will
               show up the app password.
             </li>
@@ -82,7 +82,7 @@ export function AppPasswordStep({
           <div
             className="mb-10 mt-6 w-fit cursor-pointer text-lg font-semibold text-blue-400 hover:underline"
             onClick={open}>
-            View screenshot - Steps 3 & 4: Creating InstaSDR app password in
+            View screenshot - Steps 3 & 4: Creating ReachPilot-AI app password in
             Google
           </div>
 

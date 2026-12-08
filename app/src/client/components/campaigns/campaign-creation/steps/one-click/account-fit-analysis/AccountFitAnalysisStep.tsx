@@ -7,7 +7,7 @@ import {
   AccountFitAnalysisFormSchema,
   formSchema,
 } from "@/client/components/campaigns/campaign-creation/steps/one-click/account-fit-analysis/AccountFitAnalysisForm";
-import { genericStatus } from "@instasdr/db";
+import { genericStatus } from "@reachpilot-ai/db";
 import { AccountFitResults } from "@/client/components/campaigns/campaign-creation/steps/one-click/account-fit-analysis/AccountFitResults";
 import { AccountFitAnalysisLoading } from "@/client/components/campaigns/campaign-creation/steps/one-click/account-fit-analysis/AccountFitAnalysisLoading";
 import { AccountFitAnalysisDisabled } from "@/client/components/campaigns/campaign-creation/steps/one-click/account-fit-analysis/AccountFitAnalysisDisabled";
@@ -290,7 +290,7 @@ export function AccountFitAnalysisStep() {
                       <Button
                         variant="outline"
                         size="sm"
-                        className="ml-2 h-6 border-orange-500/30 bg-transparent px-2 text-xs text-orange-400 hover:border-[#3ecf8e4d] hover:bg-[#006239]/10 hover:text-[#006239]">
+                        className="ml-2 h-6 border-orange-500/30 bg-transparent px-2 text-xs text-orange-400 hover:border-[#60a5fa4d] hover:bg-[#2563eb]/10 hover:text-[#2563eb]">
                         Buy credits
                       </Button>
                     </Link>

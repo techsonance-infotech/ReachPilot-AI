@@ -18,9 +18,10 @@ import {
     EmailRow,
     EmailSentiment,
     campaignStatus,
+    campaignType,
     ContactUpdate,
     CampaignContactUpdate,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { DomainFilters, ExtendedContact } from "@/tasks/base.task";
 import pg from "@/services/db";
 
@@ -34,6 +35,7 @@ export async function getAllRunningCampaigns(
             campaignStatus.Values.Running,
             campaignStatus.Values["Waiting for mailboxes"],
         ])
+        .neq("type", campaignType.Values.LINKEDIN_INTENT_SEARCH)
         .order("started_at", { ascending: true });
 
     if (error) {

@@ -3,7 +3,7 @@ import {
     updateEmailWarmupBody,
     UpdateEmailWarmupBody,
 } from "@/common/models/api/mailboxes/warmup";
-import { MailboxRow } from "@instasdr/db";
+import { MailboxRow } from "@reachpilot-ai/db";
 import {
     getLeadwarmEmailSettings,
     leadwarmClient,

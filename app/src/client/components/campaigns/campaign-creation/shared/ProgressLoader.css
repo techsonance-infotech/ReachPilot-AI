@@ -172,9 +172,9 @@
 }
 
 .step-number.complete {
-    background-color: #10b981;
+    background-color: #3b82f6;
     border-color: transparent;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
 }
 
 .step-content {
@@ -210,7 +210,7 @@
     left: 0;
     right: 0;
     height: 0;
-    background: linear-gradient(to bottom, #10b981, rgba(16, 185, 129, 0.1));
+    background: linear-gradient(to bottom, #3b82f6, rgba(59, 130, 246, 0.1));
 }
 
 .generation-step.active .progress-fill,
@@ -230,7 +230,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background-color: #10b981;
+    background-color: #3b82f6;
     margin-right: 12px;
     animation: pulse 1.5s infinite;
 }
@@ -248,7 +248,7 @@
     display: block;
     height: 100%;
     width: 30%;
-    background: linear-gradient(to right, #10b981, #059669);
+    background: linear-gradient(to right, #3b82f6, #2563eb);
     animation: progressMove 2s infinite;
     border-radius: 2px;
 }

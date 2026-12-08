@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BuyerPersona, CampaignEmailSequence } from "@instasdr/db";
+import { BuyerPersona, CampaignEmailSequence } from "@reachpilot-ai/db";
 import { VideoPreview } from "@/client/components/campaigns/campaign-creation/steps/one-click/email/VideoPreview";
 import {
   Avatar,
@@ -150,7 +150,7 @@ export function EmailCard({
         : colorIndex === 1
           ? "bg-purple-100"
           : colorIndex === 2
-            ? "bg-green-100"
+            ? "bg-blue-100"
             : "bg-orange-100";
     const headerTextColor =
       colorIndex === 0
@@ -158,7 +158,7 @@ export function EmailCard({
         : colorIndex === 1
           ? "text-purple-800"
           : colorIndex === 2
-            ? "text-green-800"
+            ? "text-blue-800"
             : "text-orange-800";
     const headerBorderColor =
       colorIndex === 0
@@ -166,7 +166,7 @@ export function EmailCard({
         : colorIndex === 1
           ? "border-purple-200"
           : colorIndex === 2
-            ? "border-green-200"
+            ? "border-blue-200"
             : "border-orange-200";
 
     return (

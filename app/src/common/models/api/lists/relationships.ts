@@ -1,4 +1,4 @@
-import { listRow } from "@instasdr/db";
+import { listRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const listRowWithCount = listRow.extend({

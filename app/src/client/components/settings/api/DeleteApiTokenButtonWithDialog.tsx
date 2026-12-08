@@ -10,7 +10,7 @@ import {
   AlertDialogTrigger,
 } from "../../ui/alert-dialog";
 import { Button } from "../../ui/button";
-import { ApiTokenRow } from "@instasdr/db";
+import { ApiTokenRow } from "@reachpilot-ai/db";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useDeleteApiToken } from "@/client/api/mutations/api-token";

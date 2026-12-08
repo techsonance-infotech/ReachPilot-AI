@@ -29,7 +29,7 @@ import { useUser } from "@/client/hooks/useUser";
 import { isMissingAccountInfo } from "@/client/services/isMissingAccountInfo";
 import { GenerateCampaignResponse } from "@/common/models/api/campaigns/generate";
 import { cn } from "@/client/utils/cn";
-import { campaignType } from "@instasdr/db";
+import { campaignType } from "@reachpilot-ai/db";
 import { useQuery } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { FormikHelpers } from "formik";
@@ -41,7 +41,7 @@ import { URLForm, UrlFormValues } from "../shared/url/URLForm";
 import { useCampaignCreationContext } from "../../CampaignCreationContext";
 import { useRouter } from "next/navigation";
 import { Weekday } from "@/types/linkedin";
-import { CampaignType } from "@instasdr/db/src/types/knex";
+import { CampaignType } from "@reachpilot-ai/db/src/types/knex";
 import { formatCompanyDetails } from "../shared/url/URLStep";
 
 type CampaignCreationWizardProps = {
@@ -589,7 +589,7 @@ export const LinkedInCampaignCreationStep = ({
           ),
           current_workspace_id: user?.user?.app_metadata?.current_workspace_id,
           isDraftCampaign: true,
-          instaSDRCampaignId: generatedCampaign.id,
+          reachPilotCampaignId: generatedCampaign.id,
           total_recipients: generatedCampaign.lead_count,
           excludeLeadsFromCampaignIds:
             generatedCampaign.exclude_leads_from_campaign_ids,

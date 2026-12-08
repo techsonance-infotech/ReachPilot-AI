@@ -51,9 +51,9 @@ export const SubscriptionLimitWarningModal: React.FC<
 
         <DialogFooter className="mt-5 flex flex-row space-x-3">
           <Button
-            className="group relative flex h-10 w-full flex-1 items-center justify-center gap-2 overflow-hidden rounded-md border border-[#006239]/20 bg-[#006239] px-3 py-3 text-base font-medium text-white shadow-md shadow-[#006239]/20 transition-all duration-200 hover:bg-[#005230]"
+            className="group relative flex h-10 w-full flex-1 items-center justify-center gap-2 overflow-hidden rounded-md border border-[#2563eb]/20 bg-[#2563eb] px-3 py-3 text-base font-medium text-white shadow-md shadow-[#2563eb]/20 transition-all duration-200 hover:bg-[#1d4ed8]"
             onClick={handleRedirect}>
-            <span className="absolute inset-0 bg-gradient-to-r from-[#006239]/0 via-[#00794A]/30 to-[#006239]/0 transition-transform duration-1000 ease-in-out group-hover:translate-x-full"></span>
+            <span className="absolute inset-0 bg-gradient-to-r from-[#2563eb]/0 via-[#2563eb]/30 to-[#2563eb]/0 transition-transform duration-1000 ease-in-out group-hover:translate-x-full"></span>
             <span className="text-lg">🚀</span>
             <span>Go to pricing</span>
           </Button>

@@ -239,11 +239,15 @@ export default function PricingPage() {
 
   useEffect(() => {
     const paymentStatus = searchParams?.get("payment");
+    if (!paymentStatus) {
+      return;
+    }
+
     if (paymentStatus === "success") {
       toast("Payment successful. Changes will be reflected soon. 🎉", {
         duration: 5000,
         style: {
-          background: "#22c55e", // green-500
+          background: "#3b82f6", // green-500
           color: "#fff",
         },
       });
@@ -259,7 +263,10 @@ export default function PricingPage() {
     const params = new URLSearchParams(Array.from(searchParams?.entries() ?? []));
     params.delete("payment");
 
-    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    const queryString = params.toString();
+    const newUrl = queryString
+      ? `${window.location.pathname}?${queryString}`
+      : window.location.pathname;
     router.replace(newUrl);
   }, [router, searchParams]);
 
@@ -429,7 +436,7 @@ export default function PricingPage() {
         toast("Redirecting to checkout...", {
           duration: 5000,
           style: {
-            background: "#22c55e", // green-500
+            background: "#3b82f6", // green-500
             color: "#fff",
           },
         });

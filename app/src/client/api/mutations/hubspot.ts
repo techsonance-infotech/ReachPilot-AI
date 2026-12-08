@@ -1,5 +1,5 @@
 import apiClient from "@/client/services/api";
-import { HubspotAuthRow, HubspotAuthUpdate } from "@instasdr/db";
+import { HubspotAuthRow, HubspotAuthUpdate } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 
 export const useSyncHubspotData = () => {

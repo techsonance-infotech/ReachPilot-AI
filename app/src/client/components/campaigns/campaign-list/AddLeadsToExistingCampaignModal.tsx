@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CampaignRow, campaignStatus, campaignType } from "@instasdr/db";
+import { CampaignRow, campaignStatus, campaignType } from "@reachpilot-ai/db";
 import {
   Dialog,
   DialogContent,
@@ -770,7 +770,7 @@ export function AddLeadsToExistingCampaignModal({
                   {includeData && (
                     <Badge
                       variant="secondary"
-                      className="ml-2 bg-green-400/20 text-xs text-green-400 hover:bg-green-400/20">
+                      className="ml-2 bg-blue-400/20 text-xs text-blue-400 hover:bg-blue-400/20">
                       ✓ <span className="ml-1.5">Uploaded</span>
                     </Badge>
                   )}
@@ -786,7 +786,7 @@ export function AddLeadsToExistingCampaignModal({
                   {excludeData && (
                     <Badge
                       variant="secondary"
-                      className="ml-2 bg-green-400/20 text-xs text-green-400 hover:bg-green-400/20">
+                      className="ml-2 bg-blue-400/20 text-xs text-blue-400 hover:bg-blue-400/20">
                       ✓ <span className="ml-1.5">Uploaded</span>
                     </Badge>
                   )}
@@ -961,7 +961,7 @@ export function AddLeadsToExistingCampaignModal({
                 <div className="flex items-center space-x-2">
                   <Badge
                     variant="secondary"
-                    className="bg-green-400/20 text-green-400 hover:bg-green-400/20">
+                    className="bg-blue-400/20 text-blue-400 hover:bg-blue-400/20">
                     Include: {includeData.data.length} domains
                   </Badge>
                 </div>

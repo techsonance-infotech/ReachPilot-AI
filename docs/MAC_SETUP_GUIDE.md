@@ -1,6 +1,6 @@
-# InstaSDR - Mac Setup Guide
+# ReachPilot-AI - Mac Setup Guide
 
-This guide will help you set up the InstaSDR project locally on macOS. Follow these steps in order for a smooth installation process.
+This guide will help you set up the ReachPilot-AI project locally on macOS. Follow these steps in order for a smooth installation process.
 
 ## Table of Contents
 
@@ -83,8 +83,8 @@ stripe --version
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/promarsal/instasdr.git
-cd instasdr
+git clone https://github.com/promarsal/reachpilot-ai.git
+cd ReachPilot-AI
 ```
 
 ### Step 2: Install Dependencies
@@ -105,7 +105,7 @@ This will install all dependencies for the monorepo including:
 Your project should contain these key directories:
 
 ```
-instasdr/
+ReachPilot-AI/
 ├── app/                    # Next.js frontend & backend
 ├── db/                     # Database schemas and migrations
 ├── services/              # Backend microservices
@@ -235,7 +235,7 @@ Local database is up to date.
 
 ```bash
 # Stop any running Supabase instances
-supabase stop --project-id instasdr
+supabase stop --project-id ReachPilot-AI
 npm run db:stop
 
 # Then restart
@@ -359,4 +359,4 @@ If you encounter issues:
 
 ---
 
-**✅ Setup Complete!** You're now ready to explore InstaSDR's AI-powered outreach platform.
+**✅ Setup Complete!** You're now ready to explore ReachPilot-AI's AI-powered outreach platform.

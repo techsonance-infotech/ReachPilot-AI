@@ -1,4 +1,4 @@
-import { linkedinAccountRow, mailboxRow, sellerPersonaRow } from "@instasdr/db";
+import { linkedinAccountRow, mailboxRow, sellerPersonaRow } from "@reachpilot-ai/db";
 import { z } from "zod";
 
 export const sellerPersonaRowWithMailboxes = sellerPersonaRow.extend({

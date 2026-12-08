@@ -9,6 +9,7 @@ import config from "@/config";
 import { createSupabaseClient } from "@/client/services/supabase";
 import { getOrigin } from "@/common/utils/convert";
 import Link from "next/link";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import log from "@/client/utils/log";
@@ -256,12 +257,22 @@ export const Login = () => {
 
         <Card className="border-border/40 bg-gradient-to-br from-zinc-700/95 via-zinc-800/95 to-zinc-900/95 shadow-2xl shadow-black/60 backdrop-blur">
           <CardHeader className="pb-4">
+            <div className="mb-2 flex justify-center">
+              <Image
+                src="/logo.png"
+                alt={config.appName || "ReachPilot-AI"}
+                width={200}
+                height={40}
+                className="h-auto w-[200px] object-contain"
+                priority
+              />
+            </div>
             <CardTitle className="text-center text-2xl font-bold">
               {showForgotPasswordForm
                 ? "Reset your password"
                 : showOtpForm
                   ? "Confirm your email address"
-                  : "Sign into InstaSDR.ai"}
+                  : "Sign into ReachPilot-AI"}
             </CardTitle>
           </CardHeader>
 
@@ -304,7 +315,7 @@ export const Login = () => {
             {success && (
               <Alert
                 variant="default"
-                className="border-green-600/30 bg-green-600/10 text-green-600">
+                className="border-blue-600/30 bg-blue-600/10 text-blue-600">
                 <AlertDescription className="whitespace-pre-wrap">
                   {success}
                 </AlertDescription>
@@ -358,13 +369,13 @@ export const Login = () => {
                 <div className="text-muted-foreground pt-2 text-center text-xs">
                   By continuing, you agree to {config.appName}'s{" "}
                   <Link
-                    href="https://instasdr.ai/terms-of-service"
+                    href="https://reachpilot.ai/terms-of-service"
                     className="hover:text-primary underline">
                     Terms of Service
                   </Link>{" "}
                   and{" "}
                   <Link
-                    href="https://instasdr.ai/privacy-policy"
+                    href="https://reachpilot.ai/privacy-policy"
                     className="hover:text-primary underline">
                     Privacy Policy
                   </Link>

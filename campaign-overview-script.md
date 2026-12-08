@@ -2,7 +2,7 @@ Let me walk you through the different types of campaigns you can run to actually
 
 And hey, if you want to go deeper on any specific campaign type, we've got individual videos that show you exactly how to set them up step by step.
 
-So here's how this works: InstaSDR handles both your cold outbound and inbound follow-up campaigns. You've got two main options for leads. Either you already have your prospect lists sitting in a spreadsheet or CRM, or you want us to do all the prospecting for you from our 750 million contact database. Then you choose your campaign style - email sequences, account-based marketing, LinkedIn outreach, or even automated triggers.
+So here's how this works: ReachPilot-AI handles both your cold outbound and inbound follow-up campaigns. You've got two main options for leads. Either you already have your prospect lists sitting in a spreadsheet or CRM, or you want us to do all the prospecting for you from our 750 million contact database. Then you choose your campaign style - email sequences, account-based marketing, LinkedIn outreach, or even automated triggers.
 
 Let me give you some real examples of how people are actually using these.
 
@@ -40,7 +40,7 @@ And finally, Trigger Campaigns.
 
 Trigger Campaign: This is smart automation. Set rules like "if someone visits our pricing page but doesn't sign up, send them this email sequence" or "if response rates drop below 3 percent, pause the campaign." It's like having a sales ops person monitoring everything 24/7.
 
-So in summary, whether you're doing cold outbound prospecting, nurturing warm leads, running ABM plays, or following up on inbound activity, InstaSDR has a campaign type that fits your go-to-market strategy.
+So in summary, whether you're doing cold outbound prospecting, nurturing warm leads, running ABM plays, or following up on inbound activity, ReachPilot-AI has a campaign type that fits your go-to-market strategy.
 
 The bottom line? We handle the prospecting, personalization, and outreach automation so your sales team can focus on what they do best - closing deals.
 

@@ -1,5 +1,5 @@
 import { PaginationSearchParam } from "@/common/models/common";
-import { CampaignLeadListType } from "@instasdr/db";
+import { CampaignLeadListType } from "@reachpilot-ai/db";
 import { createSupabaseServiceClient } from "@/server/services/supabase";
 import log from "@/server/utils/log";
 import { getPagination } from "@/server/utils/pagination";
@@ -7,7 +7,7 @@ import {
     importedContactWithPageCount,
     ImportedContactWithPageCount,
 } from "@/common/models/api/importedContacts/relationships";
-import { Database } from "@instasdr/db";
+import { Database } from "@reachpilot-ai/db";
 import { PostgrestError } from "@supabase/supabase-js";
 
 type VisitorContactRow =

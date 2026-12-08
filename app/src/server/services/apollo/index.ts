@@ -20,7 +20,7 @@ import {
     ContactRow,
     ContactUpdate,
     thirdPartyServiceEndpoint,
-} from "@instasdr/db";
+} from "@reachpilot-ai/db";
 import { insertContacts } from "@/server/components/contacts/database";
 import { findApproximateTimezone } from "@/server/utils/timezone/search";
 import { toName } from "@/common/utils/text/convert";

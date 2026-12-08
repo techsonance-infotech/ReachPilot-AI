@@ -51,11 +51,11 @@ import {
     generateLinkedInFAQResponsePrompt,
     getFAQResponsePrompt,
     normalizeMessagesForGemini,
-} from "@instasdr/prompts";
+} from "@reachpilot-ai/prompts";
 import EmailReplyParser from "email-reply-parser";
 import { prepareInputForLLM } from "@/utils/convert";
 import perplexityPrompt from "@/services/llm/perplexity";
-import { CampaignRow, CustomDomainRow, UnsubscribeType } from "@instasdr/db";
+import { CampaignRow, CustomDomainRow, UnsubscribeType } from "@reachpilot-ai/db";
 import config from "@/config";
 
 /**

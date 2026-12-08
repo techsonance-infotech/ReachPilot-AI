@@ -3,11 +3,11 @@ import { toNumber } from "@/common/utils/convert";
 
 const config = {
     // REQUIRED
-    appName: "InstaSDR",
+    appName: "ReachPilot-AI",
     // REQUIRED: a short description of your app for SEO tags (can be overwritten)
     appDescription: "",
     // REQUIRED (no https://, not trialing slash at the end, just the naked domain)
-    domainName: "app.instasdr.ai",
+    domainName: "app.reachpilot.ai",
     campaigns: {
         startWorkingHours:
             toNumber(process.env.NEXT_PUBLIC_CAMPAIGNS_START_WORKING_HOURS) ??
@@ -19,7 +19,7 @@ const config = {
         // REQUIRED — the path to log in users. It's use to protect private routes. It's used in apiClient (/libs/api.js) upon 401 errors from our API
         loginUrl: "/signin",
         // REQUIRED — the path you want to redirect users after successful login (i.e. /private). This is normally a private page for users to manage their accounts. It's used in apiClient (/libs/api.js) upon 401 errors from our API & in ButtonSignin.js
-        callbackUrl: "/",
+        callbackUrl: "/dashboard",
     },
     environment: {
         isDemoOrDev:

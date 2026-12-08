@@ -1,4 +1,4 @@
-import { WorkspaceRow } from "@instasdr/db";
+import { WorkspaceRow } from "@reachpilot-ai/db";
 import { Copy, Edit } from "lucide-react";
 import toast from "react-hot-toast";
 import { useState } from "react";
@@ -137,7 +137,7 @@ const CurrentWorkspace = ({ currentWorkspace }: Props) => {
               </button>
               <button
                 type="submit"
-                className="flex items-center rounded-md bg-[#006239] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#00733e]"
+                className="flex items-center rounded-md bg-[#2563eb] px-4 py-2.5 font-medium text-white transition-colors hover:bg-[#1d4ed8]"
                 disabled={!name.trim() || isPending || !!error}>
                 {isPending ? "Updating..." : "Update Workspace"}
               </button>

@@ -172,7 +172,7 @@ export const LinkedInCreditsOverview: React.FC<
                             "bg-red-500": connectsPercent >= 100,
                             "bg-yellow-500":
                               connectsPercent > 80 && connectsPercent < 100,
-                            "bg-green-500": connectsPercent <= 80,
+                            "bg-blue-500": connectsPercent <= 80,
                           },
                         )}
                         style={{
@@ -198,7 +198,7 @@ export const LinkedInCreditsOverview: React.FC<
                             "bg-red-500": messagesPercent >= 100,
                             "bg-yellow-500":
                               messagesPercent > 80 && messagesPercent < 100,
-                            "bg-green-500": messagesPercent <= 80,
+                            "bg-blue-500": messagesPercent <= 80,
                           },
                         )}
                         style={{
@@ -224,7 +224,7 @@ export const LinkedInCreditsOverview: React.FC<
                             "bg-red-500": interactsPercent >= 100,
                             "bg-yellow-500":
                               interactsPercent > 80 && interactsPercent < 100,
-                            "bg-green-500": interactsPercent <= 80,
+                            "bg-blue-500": interactsPercent <= 80,
                           },
                         )}
                         style={{
@@ -250,7 +250,7 @@ export const LinkedInCreditsOverview: React.FC<
                             "bg-red-500": followsPercent >= 100,
                             "bg-yellow-500":
                               followsPercent > 80 && followsPercent < 100,
-                            "bg-green-500": followsPercent <= 80,
+                            "bg-blue-500": followsPercent <= 80,
                           },
                         )}
                         style={{
@@ -276,7 +276,7 @@ export const LinkedInCreditsOverview: React.FC<
                             "bg-red-500": leadsearchPercent >= 100,
                             "bg-yellow-500":
                               leadsearchPercent > 80 && leadsearchPercent < 100,
-                            "bg-green-500": leadsearchPercent <= 80,
+                            "bg-blue-500": leadsearchPercent <= 80,
                           },
                         )}
                         style={{

@@ -15,7 +15,7 @@ import {
     GrabSellerPersonaProfilePic,
     GrabSellerPersonaProfilePicResponse,
 } from "@/common/models/api/sellerPersonas/generate";
-import { SellerPersonaRow } from "@instasdr/db";
+import { SellerPersonaRow } from "@reachpilot-ai/db";
 import { useMutation } from "@tanstack/react-query";
 import { linkedinApi } from "@/client/api/query-keys/linkedin";
 import { linkedAccountApi } from "@/client/api/query-keys/linkedinAccounts";

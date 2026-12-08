@@ -1,5 +1,5 @@
 {
-    "name": "@instasdr/queue-service",
+    "name": "@reachpilot-ai/queue-service",
     "version": "1.0.0",
     "description": "",
     "main": "index.js",
@@ -42,8 +42,8 @@
     },
     "dependencies": {
         "@aws-sdk/client-sqs": "^3.614.0",
-        "@instasdr/db": "1.0.0",
-        "@instasdr/prompts": "1.0.0",
+        "@reachpilot-ai/db": "1.0.0",
+        "@reachpilot-ai/prompts": "1.0.0",
         "@langchain/core": "^0.3.3",
         "@langchain/google-genai": "^0.2.17",
         "@langchain/openai": "^0.3.0",

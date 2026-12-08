@@ -338,7 +338,7 @@ async function exportWorkspace() {
                     exportedAt: new Date().toISOString(),
                     workspaceId: workspaceId,
                     workspaceName: workspace.name,
-                    exportTool: "InstaSdr Workspace Migration Tool",
+                    exportTool: "ReachPilot-AI Workspace Migration Tool",
                     version: "1.0.0",
                 },
                 tables: {},
@@ -645,7 +645,7 @@ async function listExportFiles() {
 
 // Main function
 async function main() {
-    console.log("🚀 InstaSdr Workspace Migration Tool");
+    console.log("🚀 ReachPilot-AI Workspace Migration Tool");
     console.log("====================================");
     console.log("1. Export workspace to file");
     console.log("2. Import workspace from file");

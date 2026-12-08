@@ -6,7 +6,7 @@ import log from "@/server/utils/log";
 import config from "@/server/config";
 import { wait } from "@/common/utils/promise";
 import { deductCredits } from "@/server/components/subscription-credits/credit-manager";
-import { CreditType } from "@instasdr/db/src/types/knex";
+import { CreditType } from "@reachpilot-ai/db/src/types/knex";
 
 type PerplexityModel = "sonar";
 

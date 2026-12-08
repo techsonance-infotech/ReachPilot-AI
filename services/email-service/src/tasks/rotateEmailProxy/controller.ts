@@ -12,7 +12,7 @@ import {
 } from "@aws-sdk/client-ec2";
 import config from "@/config";
 import logger from "@/utils/log";
-import { EmailProxyRow } from "@instasdr/db";
+import { EmailProxyRow } from "@reachpilot-ai/db";
 
 async function rotateElasticIP(proxy: EmailProxyRow, log = logger) {
     if (!proxy.ec2_instance_id || !proxy.ip_address) {
