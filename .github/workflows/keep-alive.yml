@@ -1,0 +1,36 @@
+name: Keep Render Services Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-healthcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render healthcheck endpoints
+        env:
+          RENDER_APP_URL: ${{ vars.RENDER_APP_URL }}
+          RENDER_EMAIL_SERVICE_URL: ${{ vars.RENDER_EMAIL_SERVICE_URL }}
+          RENDER_QUEUE_SERVICE_URL: ${{ vars.RENDER_QUEUE_SERVICE_URL }}
+        run: |
+          ping_url() {
+            local base_url="${1%/}"
+            local path="$2"
+            if [ -z "$base_url" ]; then
+              return 0
+            fi
+            echo "Pinging ${base_url}${path}..."
+            curl --fail --silent --show-error --max-time 30 "${base_url}${path}"
+            echo ""
+          }
+
+          if [ -z "$RENDER_APP_URL" ] && [ -z "$RENDER_EMAIL_SERVICE_URL" ] && [ -z "$RENDER_QUEUE_SERVICE_URL" ]; then
+            echo "No Render URLs configured in GitHub repository variables."
+            exit 0
+          fi
+
+          ping_url "$RENDER_APP_URL" "/api/healthcheck"
+          ping_url "$RENDER_EMAIL_SERVICE_URL" "/healthcheck"
+          ping_url "$RENDER_QUEUE_SERVICE_URL" "/healthcheck"
